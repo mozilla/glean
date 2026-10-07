@@ -16,8 +16,7 @@ class RateMetricTypeTests: XCTestCase {
 
     func testRateSavesToStorage() {
         let rateMetric = RateMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "rate_metric",
+            identifier: "telemetry.rate_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -35,8 +34,7 @@ class RateMetricTypeTests: XCTestCase {
 
     func testRateMustNotRecordIfDisabled() {
         let rateMetric = RateMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "rate_metric",
+            identifier: "telemetry.rate_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: true
@@ -52,24 +50,21 @@ class RateMetricTypeTests: XCTestCase {
 
     func testRateWithExternalDenominator() {
         let meta1 = CommonMetricData(
-            category: "telemetry",
-            name: "rate1",
+            identifier: "telemetry.rate1",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
         )
 
         let meta2 = CommonMetricData(
-            category: "telemetry",
-            name: "rate2",
+            identifier: "telemetry.rate2",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
         )
 
         let denom = DenominatorMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "counter",
+            identifier: "telemetry.counter",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false

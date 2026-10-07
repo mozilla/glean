@@ -16,8 +16,7 @@ class MemoryDistributionTypeTests: XCTestCase {
 
     func testTiminingDistributionSavesToStorage() {
         let metric = MemoryDistributionMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "memory_distribution",
+            identifier: "telemetry.memory_distribution",
             sendInPings: ["store1"],
             lifetime: .ping,
             disabled: false
@@ -49,8 +48,7 @@ class MemoryDistributionTypeTests: XCTestCase {
 
     func testMemoryDistributionValuesAreTruncatedTo1Tb() {
         let metric = MemoryDistributionMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "memory_distribution",
+            identifier: "telemetry.memory_distribution",
             sendInPings: ["store1"],
             lifetime: .ping,
             disabled: false
@@ -71,8 +69,7 @@ class MemoryDistributionTypeTests: XCTestCase {
 
     func testMemoryDistributionMustNotRecordIfDisabled() {
         let metric = MemoryDistributionMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "memory_distribution",
+            identifier: "telemetry.memory_distribution",
             sendInPings: ["store1"],
             lifetime: .ping,
             disabled: true
@@ -85,8 +82,7 @@ class MemoryDistributionTypeTests: XCTestCase {
 
     func testMemoryDistributionGetValueReturnsNilIfNothingIsStored() {
         let metric = MemoryDistributionMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "memory_distribution",
+            identifier: "telemetry.memory_distribution",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -99,8 +95,7 @@ class MemoryDistributionTypeTests: XCTestCase {
     func testMemoryDistributionSavesToSecondaryPings() {
         // Define a memory distribution metric which will be stored in multiple stores
         let metric = MemoryDistributionMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "memory_distribution",
+            identifier: "telemetry.memory_distribution",
             sendInPings: ["store1", "store2", "store3"],
             lifetime: .application,
             disabled: false

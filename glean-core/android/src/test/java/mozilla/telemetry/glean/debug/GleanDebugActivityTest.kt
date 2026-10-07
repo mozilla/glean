@@ -132,9 +132,8 @@ class GleanDebugActivityTest {
         val booleanMetric = BooleanMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.boolean_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "boolean_metric",
                 sendInPings = listOf("metrics"),
             ),
         )
@@ -186,9 +185,8 @@ class GleanDebugActivityTest {
         val booleanMetric = BooleanMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.boolean_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "boolean_metric",
                 sendInPings = listOf("metrics"),
             ),
         )

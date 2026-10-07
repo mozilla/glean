@@ -31,9 +31,8 @@ class UuidMetricTypeTest {
         val uuidMetric = UuidMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.uuid_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "uuid_metric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -61,9 +60,8 @@ class UuidMetricTypeTest {
         val uuidMetric = UuidMetricType(
             CommonMetricData(
                 disabled = true,
-                category = "telemetry",
+                identifier = "telemetry.uuidMetric",
                 lifetime = Lifetime.APPLICATION,
-                name = "uuidMetric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -82,9 +80,8 @@ class UuidMetricTypeTest {
         val uuidMetric = UuidMetricType(
             CommonMetricData(
                 disabled = true,
-                category = "telemetry",
+                identifier = "telemetry.uuidMetric",
                 lifetime = Lifetime.APPLICATION,
-                name = "uuidMetric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -97,9 +94,8 @@ class UuidMetricTypeTest {
         val uuidMetric = UuidMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.uuid_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "uuid_metric",
                 sendInPings = listOf("store1", "store2"),
             ),
         )

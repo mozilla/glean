@@ -52,9 +52,8 @@ def test_pings_with_follows_false_follow_their_own_setting(tmpdir, helpers):
     counter_metric = CounterMetricType(
         CommonMetricData(
             disabled=False,
-            category="local",
+            identifier="local.counter",
             lifetime=Lifetime.PING,
-            name="counter",
             send_in_pings=["nofollows"],
             label=None,
         )
@@ -89,9 +88,8 @@ def test_loader_sets_flags(tmpdir, helpers):
     counter_metric = CounterMetricType(
         CommonMetricData(
             disabled=False,
-            category="local",
+            identifier="local.counter",
             lifetime=Lifetime.PING,
-            name="counter",
             send_in_pings=["nofollows-defined"],
             label=None,
         )

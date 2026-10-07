@@ -35,9 +35,8 @@ class TimingDistributionMetricTypeTest {
         val metric = TimingDistributionMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.timing_distribution",
                 lifetime = Lifetime.PING,
-                name = "timing_distribution",
                 sendInPings = listOf("store1"),
             ),
             timeUnit = TimeUnit.NANOSECOND,
@@ -69,9 +68,8 @@ class TimingDistributionMetricTypeTest {
         val metric = TimingDistributionMetricType(
             CommonMetricData(
                 disabled = true,
-                category = "telemetry",
+                identifier = "telemetry.timing_distribution",
                 lifetime = Lifetime.PING,
-                name = "timing_distribution",
                 sendInPings = listOf("store1"),
             ),
             timeUnit = TimeUnit.NANOSECOND,
@@ -93,9 +91,8 @@ class TimingDistributionMetricTypeTest {
         val metric = TimingDistributionMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.timing_distribution",
                 lifetime = Lifetime.PING,
-                name = "timing_distribution",
                 sendInPings = listOf("store1"),
             ),
             timeUnit = TimeUnit.NANOSECOND,
@@ -109,9 +106,8 @@ class TimingDistributionMetricTypeTest {
         val metric = TimingDistributionMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.timing_distribution",
                 lifetime = Lifetime.PING,
-                name = "timing_distribution",
                 sendInPings = listOf("store1", "store2", "store3"),
             ),
             timeUnit = TimeUnit.NANOSECOND,
@@ -154,9 +150,8 @@ class TimingDistributionMetricTypeTest {
         val metric = TimingDistributionMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.timing_distribution_samples",
                 lifetime = Lifetime.PING,
-                name = "timing_distribution_samples",
                 sendInPings = listOf("store1"),
             ),
             timeUnit = TimeUnit.SECOND,
@@ -202,8 +197,7 @@ class TimingDistributionMetricTypeTest {
 
         val metric = TimingDistributionMetricType(
             CommonMetricData(
-                category = "telemetry",
-                name = "timingdist1",
+                identifier = "telemetry.timingdist1",
                 lifetime = Lifetime.PING,
                 sendInPings = listOf("metrics"),
                 disabled = false,
@@ -225,8 +219,7 @@ class TimingDistributionMetricTypeTest {
 
         val metric = TimingDistributionMetricType(
             CommonMetricData(
-                category = "telemetry",
-                name = "timingdist2",
+                identifier = "telemetry.timingdist2",
                 lifetime = Lifetime.PING,
                 sendInPings = listOf("metrics"),
                 disabled = false,
@@ -246,9 +239,8 @@ class TimingDistributionMetricTypeTest {
         val metric = TimingDistributionMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.timing_distribution_samples",
                 lifetime = Lifetime.PING,
-                name = "timing_distribution_samples",
                 sendInPings = listOf("store1"),
             ),
             timeUnit = TimeUnit.SECOND,
@@ -263,9 +255,8 @@ class TimingDistributionMetricTypeTest {
         val metric = TimingDistributionMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.timing_distribution_samples",
                 lifetime = Lifetime.PING,
-                name = "timing_distribution_samples",
                 sendInPings = listOf("store1"),
             ),
             timeUnit = TimeUnit.NANOSECOND,
@@ -304,9 +295,8 @@ class TimingDistributionMetricTypeTest {
         val metric = TimingDistributionMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.inlined",
                 lifetime = Lifetime.PING,
-                name = "inlined",
                 sendInPings = listOf("store1"),
             ),
             timeUnit = TimeUnit.NANOSECOND,
@@ -339,9 +329,8 @@ class TimingDistributionMetricTypeTest {
         val metric = TimingDistributionMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.timing_distribution_samples",
                 lifetime = Lifetime.PING,
-                name = "timing_distribution_samples",
                 sendInPings = listOf("store1"),
             ),
             timeUnit = TimeUnit.SECOND,

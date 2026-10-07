@@ -10,9 +10,8 @@ def test_the_api_saves_to_its_storage_engine():
     metric = metrics.CustomDistributionMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.custom_distribution",
             lifetime=Lifetime.APPLICATION,
-            name="custom_distribution",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -36,9 +35,8 @@ def test_exponential_distribution():
     metric = metrics.CustomDistributionMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.custom_distribution",
             lifetime=Lifetime.APPLICATION,
-            name="custom_distribution",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -62,9 +60,8 @@ def test_get_value_throws_if_nothing_is_stored():
     metric = metrics.CustomDistributionMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.custom_distribution",
             lifetime=Lifetime.APPLICATION,
-            name="custom_distribution",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -81,9 +78,8 @@ def test_the_api_saves_to_secondary_pings():
     metric = metrics.CustomDistributionMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.custom_distribution",
             lifetime=Lifetime.APPLICATION,
-            name="custom_distribution",
             send_in_pings=["store1", "store2", "store3"],
             label=None,
         ),

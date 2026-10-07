@@ -15,8 +15,7 @@ ROOT = Path(__file__).parent
 def test_rate_smoke():
     metric = metrics.RateMetricType(
         CommonMetricData(
-            category="test",
-            name="rate",
+            identifier="test.rate",
             lifetime=Lifetime.PING,
             send_in_pings=["store1"],
             label=None,
@@ -45,8 +44,7 @@ def test_rate_smoke():
 def test_numerator_smoke():
     metric = metrics.NumeratorMetricType(
         CommonMetricData(
-            category="test",
-            name="numerator",
+            identifier="test.numerator",
             lifetime=Lifetime.PING,
             send_in_pings=["store1"],
             label=None,
@@ -73,8 +71,7 @@ def test_numerator_smoke():
 
 def test_denominator_smoke():
     meta1 = CommonMetricData(
-        category="test",
-        name="rate1",
+        identifier="test.rate1",
         lifetime=Lifetime.PING,
         send_in_pings=["store1"],
         label=None,
@@ -82,8 +79,7 @@ def test_denominator_smoke():
     )
 
     meta2 = CommonMetricData(
-        category="test",
-        name="rate2",
+        identifier="test.rate2",
         lifetime=Lifetime.PING,
         send_in_pings=["store1"],
         label=None,
@@ -93,8 +89,7 @@ def test_denominator_smoke():
     # This acts like a normal counter.
     denom = metrics.DenominatorMetricType(
         CommonMetricData(
-            category="test",
-            name="counter",
+            identifier="test.counter",
             lifetime=Lifetime.PING,
             send_in_pings=["store1"],
             label=None,

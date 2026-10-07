@@ -14,9 +14,8 @@ def test_labeled_counter_type():
         LabeledMetricData.COMMON(
             CommonMetricData(
                 disabled=False,
-                category="telemetry",
+                identifier="telemetry.labeled_counter_metric",
                 lifetime=Lifetime.APPLICATION,
-                name="labeled_counter_metric",
                 send_in_pings=["metrics"],
                 label=None,
             )
@@ -36,9 +35,8 @@ def test_labeled_counter_type_test_get_metrics():
         LabeledMetricData.COMMON(
             CommonMetricData(
                 disabled=False,
-                category="telemetry",
+                identifier="telemetry.labeled_counter_metric",
                 lifetime=Lifetime.APPLICATION,
-                name="labeled_counter_metric",
                 send_in_pings=["metrics"],
                 label=None,
             )
@@ -60,9 +58,8 @@ def test_labeled_boolean_type():
         LabeledMetricData.COMMON(
             CommonMetricData(
                 disabled=False,
-                category="telemetry",
+                identifier="telemetry.labeled_boolean_metric",
                 lifetime=Lifetime.APPLICATION,
-                name="labeled_boolean_metric",
                 send_in_pings=["metrics"],
                 label=None,
             )
@@ -82,9 +79,8 @@ def test_labeled_string_type():
         LabeledMetricData.COMMON(
             CommonMetricData(
                 disabled=False,
-                category="telemetry",
+                identifier="telemetry.labeled_string_metric",
                 lifetime=Lifetime.APPLICATION,
-                name="labeled_string_metric",
                 send_in_pings=["metrics"],
                 label=None,
             )
@@ -104,9 +100,8 @@ def test_labeled_quantity_type():
         LabeledMetricData.COMMON(
             CommonMetricData(
                 disabled=False,
-                category="telemetry",
+                identifier="telemetry.labeled_quantity_metric",
                 lifetime=Lifetime.APPLICATION,
-                name="labeled_quantity_metric",
                 send_in_pings=["metrics"],
                 label=None,
             )
@@ -125,9 +120,8 @@ def test_other_label_with_predefined_labels():
         LabeledMetricData.COMMON(
             CommonMetricData(
                 disabled=False,
-                category="telemetry",
+                identifier="telemetry.labeled_counter_metric",
                 lifetime=Lifetime.APPLICATION,
-                name="labeled_counter_metric",
                 send_in_pings=["metrics"],
                 label=None,
             )
@@ -153,9 +147,8 @@ def test_other_label_without_predefined_labels():
         LabeledMetricData.COMMON(
             CommonMetricData(
                 disabled=False,
-                category="telemetry",
+                identifier="telemetry.labeled_counter_metric",
                 lifetime=Lifetime.APPLICATION,
-                name="labeled_counter_metric",
                 send_in_pings=["metrics"],
                 label=None,
             )
@@ -178,9 +171,8 @@ def test_other_label_without_predefined_labels_before_glean_init():
         LabeledMetricData.COMMON(
             CommonMetricData(
                 disabled=False,
-                category="telemetry",
+                identifier="telemetry.labeled_counter_metric",
                 lifetime=Lifetime.APPLICATION,
-                name="labeled_counter_metric",
                 send_in_pings=["metrics"],
                 label=None,
             )
@@ -210,9 +202,8 @@ def test_labels_have_very_few_restrictions():
         LabeledMetricData.COMMON(
             CommonMetricData(
                 disabled=False,
-                category="telemetry",
+                identifier="telemetry.labeled_counter_metric",
                 lifetime=Lifetime.APPLICATION,
-                name="labeled_counter_metric",
                 send_in_pings=["metrics"],
                 label=None,
             )
@@ -234,9 +225,8 @@ def test_invalid_labels_go_to_other():
         LabeledMetricData.COMMON(
             CommonMetricData(
                 disabled=False,
-                category="telemetry",
+                identifier="telemetry.labeled_counter_metric",
                 lifetime=Lifetime.APPLICATION,
-                name="labeled_counter_metric",
                 send_in_pings=["metrics"],
                 label=None,
             )
@@ -262,8 +252,7 @@ def test_rapidly_recreating_labeled_metrics_does_not_crash():
     labeled_counter_metric = metrics.LabeledCounterMetricType(
         LabeledMetricData.COMMON(
             CommonMetricData(
-                category="telemetry",
-                name="labeled_nocrash",
+                identifier="telemetry.labeled_nocrash",
                 send_in_pings=["metrics"],
                 lifetime=Lifetime.APPLICATION,
                 disabled=False,
@@ -287,9 +276,8 @@ def test_labeled_custom_distribution():
         LabeledMetricData.CUSTOM_DISTRIBUTION(
             CommonMetricData(
                 disabled=False,
-                category="telemetry",
+                identifier="telemetry.labeled_counter_metric",
                 lifetime=Lifetime.APPLICATION,
-                name="labeled_counter_metric",
                 send_in_pings=["metrics"],
                 label=None,
             ),

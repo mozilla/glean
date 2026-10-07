@@ -31,9 +31,8 @@ class CounterMetricTypeTest {
         val counterMetric = CounterMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.counter_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "counter_metric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -60,9 +59,8 @@ class CounterMetricTypeTest {
         val counterMetric = CounterMetricType(
             CommonMetricData(
                 disabled = true,
-                category = "telemetry",
+                identifier = "telemetry.counter_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "counter_metric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -81,9 +79,8 @@ class CounterMetricTypeTest {
         val counterMetric = CounterMetricType(
             CommonMetricData(
                 disabled = true,
-                category = "telemetry",
+                identifier = "telemetry.counter_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "counter_metric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -96,9 +93,8 @@ class CounterMetricTypeTest {
         val counterMetric = CounterMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.counter_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "counter_metric",
                 sendInPings = listOf("store1", "store2"),
             ),
         )

@@ -14,8 +14,7 @@
 ///         /// Running ping counter for this ping. This works as a sequence number to allow
 ///         /// detecting for missing send_in_pings.
 ///         static let counts = CounterMetricType(
-///             category: "search",
-///             name: "counts",
+///             identifier: "search.counts",
 ///             sendInPings: ["metrics"],
 ///             lifetime: .application,
 ///             disabled: false

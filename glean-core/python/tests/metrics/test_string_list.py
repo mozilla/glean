@@ -11,9 +11,8 @@ def test_the_api_saves_to_its_storage_engine_by_first_adding_then_setting():
     metric = metrics.StringListMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.string_list_metric",
             lifetime=Lifetime.APPLICATION,
-            name="string_list_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -36,9 +35,8 @@ def test_the_api_saves_to_its_storage_engine_by_first_setting_then_adding():
     metric = metrics.StringListMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.string_list_metric",
             lifetime=Lifetime.APPLICATION,
-            name="string_list_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -59,9 +57,8 @@ def test_disabled_lists_must_not_record_data():
     metric = metrics.StringListMetricType(
         CommonMetricData(
             disabled=True,
-            category="telemetry",
+            identifier="telemetry.string_list_metric",
             lifetime=Lifetime.APPLICATION,
-            name="string_list_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -80,9 +77,8 @@ def test_test_get_value_throws():
     metric = metrics.StringListMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.string_list_metric",
             lifetime=Lifetime.APPLICATION,
-            name="string_list_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -95,9 +91,8 @@ def test_api_saves_to_secondary_pings():
     metric = metrics.StringListMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.string_list_metric",
             lifetime=Lifetime.APPLICATION,
-            name="string_list_metric",
             send_in_pings=["store1", "store2"],
             label=None,
         )
@@ -120,9 +115,8 @@ def test_long_string_lists_are_truncated():
     metric = metrics.StringListMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.string_list_metric",
             lifetime=Lifetime.APPLICATION,
-            name="string_list_metric",
             send_in_pings=["store1"],
             label=None,
         )

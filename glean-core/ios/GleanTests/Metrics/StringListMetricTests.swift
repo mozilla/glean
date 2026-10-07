@@ -16,8 +16,7 @@ class StringListMetricTests: XCTestCase {
 
     func testStringSavesToStorageByFirstAddingThenSetting() {
         let stringListMetric = StringListMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "string_list_metric",
+            identifier: "telemetry.string_list_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -46,8 +45,7 @@ class StringListMetricTests: XCTestCase {
 
     func testStringSavesToStorageByFirstSettingThenAdding() {
         let stringListMetric = StringListMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "string_list_metric",
+            identifier: "telemetry.string_list_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -75,8 +73,7 @@ class StringListMetricTests: XCTestCase {
 
     func testStringMustNotRecordIfDisabled() {
         let stringListMetric = StringListMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "string_list_metric",
+            identifier: "telemetry.string_list_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: true
@@ -93,8 +90,7 @@ class StringListMetricTests: XCTestCase {
 
     func testStringGetValueReturnsNilIfNothingIsStored() {
         let stringListMetric = StringListMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "string_list_metric",
+            identifier: "telemetry.string_list_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -105,8 +101,7 @@ class StringListMetricTests: XCTestCase {
 
     func testStringSavesToSecondaryPings() {
         let stringListMetric = StringListMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "string_list_metric",
+            identifier: "telemetry.string_list_metric",
             sendInPings: ["store1", "store2"],
             lifetime: .application,
             disabled: false
@@ -134,8 +129,7 @@ class StringListMetricTests: XCTestCase {
 
     func testLongStringListsAreTruncated() {
         let stringListMetric = StringListMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "string_list_metric",
+            identifier: "telemetry.string_list_metric",
             sendInPings: ["store1", "store2"],
             lifetime: .application,
             disabled: false

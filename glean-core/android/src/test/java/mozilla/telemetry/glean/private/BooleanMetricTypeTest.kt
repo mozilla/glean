@@ -31,9 +31,8 @@ class BooleanMetricTypeTest {
         val booleanMetric = BooleanMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.boolean_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "boolean_metric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -55,9 +54,8 @@ class BooleanMetricTypeTest {
         val booleanMetric = BooleanMetricType(
             CommonMetricData(
                 disabled = true,
-                category = "telemetry",
+                identifier = "telemetry.booleanMetric",
                 lifetime = Lifetime.APPLICATION,
-                name = "booleanMetric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -75,9 +73,8 @@ class BooleanMetricTypeTest {
         val booleanMetric = BooleanMetricType(
             CommonMetricData(
                 disabled = true,
-                category = "telemetry",
+                identifier = "telemetry.booleanMetric",
                 lifetime = Lifetime.APPLICATION,
-                name = "booleanMetric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -90,9 +87,8 @@ class BooleanMetricTypeTest {
         val booleanMetric = BooleanMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.boolean_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "boolean_metric",
                 sendInPings = listOf("store1", "store2"),
             ),
         )

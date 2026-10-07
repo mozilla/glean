@@ -31,9 +31,8 @@ class QuantityMetricTypeTest {
         val quantityMetric = QuantityMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.quantity_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "quantity_metric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -60,9 +59,8 @@ class QuantityMetricTypeTest {
         val quantityMetric = QuantityMetricType(
             CommonMetricData(
                 disabled = true,
-                category = "telemetry",
+                identifier = "telemetry.quantity_metric",
                 lifetime = Lifetime.PING,
-                name = "quantity_metric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -83,9 +81,8 @@ class QuantityMetricTypeTest {
         val quantityMetric = QuantityMetricType(
             CommonMetricData(
                 disabled = true,
-                category = "telemetry",
+                identifier = "telemetry.quantity_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "quantity_metric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -104,9 +101,8 @@ class QuantityMetricTypeTest {
         val quantityMetric = QuantityMetricType(
             CommonMetricData(
                 disabled = true,
-                category = "telemetry",
+                identifier = "telemetry.quantity_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "quantity_metric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -119,9 +115,8 @@ class QuantityMetricTypeTest {
         val quantityMetric = QuantityMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.quantity_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "quantity_metric",
                 sendInPings = listOf("store1", "store2"),
             ),
         )

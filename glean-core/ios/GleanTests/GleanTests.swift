@@ -140,8 +140,7 @@ class GleanTests: XCTestCase {
 
         func event(_ name: String) -> EventMetricType<NoExtras> {
             return EventMetricType<NoExtras>(CommonMetricData(
-                category: "onboarding",
-                name: name,
+                identifier: "onboarding.\(name)",
                 sendInPings: ["events"],
                 lifetime: .ping,
                 disabled: false,
@@ -316,8 +315,7 @@ class GleanTests: XCTestCase {
         )
 
         let counter = CounterMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "counter_metric",
+            identifier: "telemetry.counter_metric",
             sendInPings: ["custom"],
             lifetime: .application,
             disabled: false
@@ -347,8 +345,7 @@ class GleanTests: XCTestCase {
 
     func testSettingRemoteMetricConfiguration() {
         let counter = CounterMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "counter_metric",
+            identifier: "telemetry.counter_metric",
             sendInPings: ["custom"],
             lifetime: .application,
             disabled: true
@@ -459,8 +456,7 @@ class GleanTests: XCTestCase {
         )
 
         let counter = CounterMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "counter_metric",
+            identifier: "telemetry.counter_metric",
             sendInPings: ["custom"],
             lifetime: .application,
             disabled: false

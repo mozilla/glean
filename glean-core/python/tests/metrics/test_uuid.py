@@ -20,9 +20,8 @@ def test_the_api_saves_to_its_storage_engine():
     uuid_metric = metrics.UuidMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.uuid_metric",
             lifetime=Lifetime.APPLICATION,
-            name="uuid_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -48,9 +47,8 @@ def test_disabled_uuids_must_not_record_data():
     uuid_metric = metrics.UuidMetricType(
         CommonMetricData(
             disabled=True,
-            category="telemetry",
+            identifier="telemetry.uuid_metric",
             lifetime=Lifetime.PING,
-            name="uuid_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -64,9 +62,8 @@ def test_test_get_value_throws_exception_if_nothing_is_stored():
     uuid_metric = metrics.UuidMetricType(
         CommonMetricData(
             disabled=True,
-            category="telemetry",
+            identifier="telemetry.uuid_metric",
             lifetime=Lifetime.PING,
-            name="uuid_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -79,9 +76,8 @@ def test_the_api_saves_to_secondary_pings():
     uuid_metric = metrics.UuidMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.uuid_metric",
             lifetime=Lifetime.PING,
-            name="uuid_metric",
             send_in_pings=["store1", "store2"],
             label=None,
         )
@@ -103,9 +99,8 @@ def test_invalid_uuid_must_not_crash():
     uuid_metric = metrics.UuidMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.uuid_metric",
             lifetime=Lifetime.PING,
-            name="uuid_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -122,9 +117,8 @@ def test_invalid_uuid_string():
     uuid_metric = metrics.UuidMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.uuid_metric",
             lifetime=Lifetime.PING,
-            name="uuid_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -159,9 +153,8 @@ def test_what_looks_like_it_might_be_uuid(tmpdir, helpers):
     chksum_uuid = metrics.UuidMetricType(
         CommonMetricData(
             disabled=False,
-            category="c",
+            identifier="c.chksum",
             lifetime=Lifetime.PING,
-            name="chksum",
             send_in_pings=["metrics"],
             label=None,
         )
@@ -170,9 +163,8 @@ def test_what_looks_like_it_might_be_uuid(tmpdir, helpers):
     random_uuid = metrics.UuidMetricType(
         CommonMetricData(
             disabled=False,
-            category="c",
+            identifier="c.random",
             lifetime=Lifetime.PING,
-            name="random",
             send_in_pings=["metrics"],
             label=None,
         )
@@ -181,9 +173,8 @@ def test_what_looks_like_it_might_be_uuid(tmpdir, helpers):
     valid_uuid = metrics.UuidMetricType(
         CommonMetricData(
             disabled=False,
-            category="c",
+            identifier="c.valid",
             lifetime=Lifetime.PING,
-            name="valid",
             send_in_pings=["metrics"],
             label=None,
         )
