@@ -118,9 +118,8 @@ class GleanTest {
         val stringMetric = StringMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.string_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "string_metric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -201,8 +200,7 @@ class GleanTest {
         fun event(name: String) =
             EventMetricType<NoExtras>(
                 CommonMetricData(
-                    category = "onboarding",
-                    name = name,
+                    identifier = "onboarding.$name",
                     sendInPings = listOf("events"),
                     lifetime = Lifetime.PING,
                     disabled = false,
@@ -241,9 +239,8 @@ class GleanTest {
         val click = EventMetricType<NoExtras>(
             CommonMetricData(
                 disabled = false,
-                category = "ui",
+                identifier = "ui.click",
                 lifetime = Lifetime.PING,
-                name = "click",
                 sendInPings = listOf("events"),
             ),
             allowedExtraKeys = emptyList(),
@@ -415,9 +412,8 @@ class GleanTest {
         val counterMetric = CounterMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.counter_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "counter_metric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -580,9 +576,8 @@ class GleanTest {
         val stringMetric = StringMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.string_metric",
                 lifetime = Lifetime.PING,
-                name = "string_metric",
                 sendInPings = listOf(pingName),
             ),
         )
@@ -625,9 +620,8 @@ class GleanTest {
         val stringMetric = StringMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.string_metric",
                 lifetime = Lifetime.PING,
-                name = "string_metric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -738,9 +732,8 @@ class GleanTest {
         val counterMetric = CounterMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.repeatedly",
                 lifetime = Lifetime.APPLICATION,
-                name = "repeatedly",
                 sendInPings = listOf("metrics"),
             ),
         )
@@ -842,9 +835,8 @@ class GleanTest {
         val stringMetric = StringMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.app_lifetime",
                 lifetime = Lifetime.APPLICATION,
-                name = "app_lifetime",
                 sendInPings = listOf("baseline"),
             ),
         )
@@ -952,9 +944,8 @@ class GleanTest {
         val stringMetric = StringMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.string_metric",
                 lifetime = Lifetime.PING,
-                name = "string_metric",
                 sendInPings = listOf(pingName),
             ),
         )
@@ -1078,9 +1069,8 @@ class GleanTest {
         val stringMetric = StringMetricType(
             CommonMetricData(
                 disabled = true,
-                category = "telemetry",
+                identifier = "telemetry.string_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "string_metric",
                 sendInPings = listOf("store1"),
             ),
         )

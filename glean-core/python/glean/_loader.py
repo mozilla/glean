@@ -54,14 +54,13 @@ _TYPE_MAPPING = {
 _ARGS = [
     "allowed_extra_keys",
     "bucket_count",
-    "category",
+    "identifier",
     "disabled",
     "histogram_type",
     "include_client_id",
     "send_if_empty",
     "lifetime",
     "memory_unit",
-    "name",
     "range_max",
     "range_min",
     "reason_codes",
@@ -278,6 +277,9 @@ def _get_metric_objects(
         glean_metric = UnsupportedMetricType(metric.type)  # type: ignore
     elif metric.type == "ping":
         # Special-case Ping, doesn't take CommonMetricData
+        # We dropped category/name, so now we need to bring it back for pings only.
+        args["name"] = args["identifier"]
+        del args["identifier"]
         glean_metric = metrics.PingType(**args)  # type: ignore
     elif metric.type == "object":
         # Special-case object metric, it needs the type

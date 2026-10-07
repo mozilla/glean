@@ -11,9 +11,8 @@ def test_the_api_saves_to_its_storage_engine():
     metric = metrics.MemoryDistributionMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.memory_distribution",
             lifetime=Lifetime.APPLICATION,
-            name="memory_distribution",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -36,9 +35,8 @@ def test_values_are_truncated_to_1tb():
     metric = metrics.MemoryDistributionMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.memory_distribution",
             lifetime=Lifetime.APPLICATION,
-            name="memory_distribution",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -57,9 +55,8 @@ def test_disabled_memory_distributions_must_not_record_data():
     metric = metrics.MemoryDistributionMetricType(
         CommonMetricData(
             disabled=True,
-            category="telemetry",
+            identifier="telemetry.memory_distribution",
             lifetime=Lifetime.APPLICATION,
-            name="memory_distribution",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -75,9 +72,8 @@ def test_get_value_throws_if_nothing_is_stored():
     metric = metrics.MemoryDistributionMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.memory_distribution",
             lifetime=Lifetime.APPLICATION,
-            name="memory_distribution",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -91,9 +87,8 @@ def test_the_api_saves_to_secondary_pings():
     metric = metrics.MemoryDistributionMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.memory_distribution",
             lifetime=Lifetime.APPLICATION,
-            name="memory_distribution",
             send_in_pings=["store1", "store2", "store3"],
             label=None,
         ),

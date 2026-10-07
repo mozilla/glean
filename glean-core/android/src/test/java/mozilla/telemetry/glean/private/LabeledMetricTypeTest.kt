@@ -28,9 +28,8 @@ class LabeledMetricTypeTest {
         val counterMetric = CounterMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.labeled_counter_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "labeled_counter_metric",
                 sendInPings = listOf("metrics"),
             ),
         )
@@ -39,9 +38,8 @@ class LabeledMetricTypeTest {
             CommonLabeledMetricData(
                 cmd = CommonMetricData(
                     disabled = false,
-                    category = "telemetry",
+                    identifier = "telemetry.labeled_counter_metric",
                     lifetime = Lifetime.APPLICATION,
-                    name = "labeled_counter_metric",
                     sendInPings = listOf("metrics"),
                 ),
             ),
@@ -66,9 +64,8 @@ class LabeledMetricTypeTest {
         val counterMetric = CounterMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.labeled_counter_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "labeled_counter_metric",
                 sendInPings = listOf("metrics"),
             ),
         )
@@ -77,9 +74,8 @@ class LabeledMetricTypeTest {
             CommonLabeledMetricData(
                 cmd = CommonMetricData(
                     disabled = false,
-                    category = "telemetry",
+                    identifier = "telemetry.labeled_counter_metric",
                     lifetime = Lifetime.APPLICATION,
-                    name = "labeled_counter_metric",
                     sendInPings = listOf("metrics"),
                 ),
             ),
@@ -106,9 +102,8 @@ class LabeledMetricTypeTest {
         val counterMetric = CounterMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.labeled_counter_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "labeled_counter_metric",
                 sendInPings = listOf("metrics"),
             ),
         )
@@ -117,9 +112,8 @@ class LabeledMetricTypeTest {
             CommonLabeledMetricData(
                 cmd = CommonMetricData(
                     disabled = false,
-                    category = "telemetry",
+                    identifier = "telemetry.labeled_counter_metric",
                     lifetime = Lifetime.APPLICATION,
-                    name = "labeled_counter_metric",
                     sendInPings = listOf("metrics"),
                 ),
             ),
@@ -144,9 +138,8 @@ class LabeledMetricTypeTest {
         val counterMetric = CounterMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.labeled_counter_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "labeled_counter_metric",
                 sendInPings = listOf("metrics"),
             ),
         )
@@ -155,9 +148,8 @@ class LabeledMetricTypeTest {
             CommonLabeledMetricData(
                 cmd = CommonMetricData(
                     disabled = false,
-                    category = "telemetry",
+                    identifier = "telemetry.labeled_counter_metric",
                     lifetime = Lifetime.APPLICATION,
-                    name = "labeled_counter_metric",
                     sendInPings = listOf("metrics"),
                 ),
             ),
@@ -188,9 +180,8 @@ class LabeledMetricTypeTest {
         val counterMetric = CounterMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.labeled_counter_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "labeled_counter_metric",
                 sendInPings = listOf("metrics"),
             ),
         )
@@ -199,9 +190,8 @@ class LabeledMetricTypeTest {
             CommonLabeledMetricData(
                 cmd = CommonMetricData(
                     disabled = false,
-                    category = "telemetry",
+                    identifier = "telemetry.labeled_counter_metric",
                     lifetime = Lifetime.APPLICATION,
-                    name = "labeled_counter_metric",
                     sendInPings = listOf("metrics"),
                 ),
             ),
@@ -245,9 +235,8 @@ class LabeledMetricTypeTest {
         val booleanMetric = BooleanMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.labeled_boolean_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "labeled_boolean_metric",
                 sendInPings = listOf("metrics"),
             ),
         )
@@ -256,9 +245,8 @@ class LabeledMetricTypeTest {
             CommonLabeledMetricData(
                 cmd = CommonMetricData(
                     disabled = false,
-                    category = "telemetry",
+                    identifier = "telemetry.labeled_boolean_metric",
                     lifetime = Lifetime.APPLICATION,
-                    name = "labeled_boolean_metric",
                     sendInPings = listOf("metrics"),
                 ),
             ),
@@ -302,9 +290,8 @@ class LabeledMetricTypeTest {
         val stringMetric = StringMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.labeled_string_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "labeled_string_metric",
                 sendInPings = listOf("metrics"),
             ),
         )
@@ -313,9 +300,8 @@ class LabeledMetricTypeTest {
             CommonLabeledMetricData(
                 cmd = CommonMetricData(
                     disabled = false,
-                    category = "telemetry",
+                    identifier = "telemetry.labeled_string_metric",
                     lifetime = Lifetime.APPLICATION,
-                    name = "labeled_string_metric",
                     sendInPings = listOf("metrics"),
                 ),
             ),
@@ -359,9 +345,8 @@ class LabeledMetricTypeTest {
         val stringMetric = StringMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.labeled_string_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "labeled_string_metric",
                 sendInPings = listOf("metrics"),
             ),
         )
@@ -370,9 +355,8 @@ class LabeledMetricTypeTest {
             CommonLabeledMetricData(
                 cmd = CommonMetricData(
                     disabled = false,
-                    category = "telemetry",
+                    identifier = "telemetry.labeled_string_metric",
                     lifetime = Lifetime.APPLICATION,
-                    name = "labeled_string_metric",
                     sendInPings = listOf("metrics"),
                 ),
             ),
@@ -391,9 +375,8 @@ class LabeledMetricTypeTest {
         val booleanMetric = BooleanMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.labeled_boolean_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "labeled_boolean_metric",
                 sendInPings = listOf("metrics"),
             ),
         )
@@ -402,9 +385,8 @@ class LabeledMetricTypeTest {
             CommonLabeledMetricData(
                 cmd = CommonMetricData(
                     disabled = false,
-                    category = "telemetry",
+                    identifier = "telemetry.labeled_boolean_metric",
                     lifetime = Lifetime.APPLICATION,
-                    name = "labeled_boolean_metric",
                     sendInPings = listOf("metrics"),
                 ),
             ),
@@ -423,9 +405,8 @@ class LabeledMetricTypeTest {
         val quantityMetric = QuantityMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.labeled_quantity_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "labeled_quantity_metric",
                 sendInPings = listOf("metrics"),
             ),
         )
@@ -434,9 +415,8 @@ class LabeledMetricTypeTest {
             CommonLabeledMetricData(
                 cmd = CommonMetricData(
                     disabled = false,
-                    category = "telemetry",
+                    identifier = "telemetry.labeled_quantity_metric",
                     lifetime = Lifetime.APPLICATION,
-                    name = "labeled_quantity_metric",
                     sendInPings = listOf("metrics"),
                 ),
             ),
@@ -455,9 +435,8 @@ class LabeledMetricTypeTest {
         val eventMetric = EventMetricType<NoExtras>(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.labeled_event_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "labeled_event_metric",
                 sendInPings = listOf("metrics"),
             ),
             allowedExtraKeys = emptyList(),
@@ -467,9 +446,8 @@ class LabeledMetricTypeTest {
             CommonLabeledMetricData(
                 cmd = CommonMetricData(
                     disabled = false,
-                    category = "telemetry",
+                    identifier = "telemetry.labeled_event_metric",
                     lifetime = Lifetime.APPLICATION,
-                    name = "labeled_event_metric",
                     sendInPings = listOf("metrics"),
                 ),
             ),
@@ -487,9 +465,8 @@ class LabeledMetricTypeTest {
         val counterMetric = CounterMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.labeled_counter_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "labeled_counter_metric",
                 sendInPings = listOf("metrics"),
             ),
         )
@@ -498,9 +475,8 @@ class LabeledMetricTypeTest {
             CommonLabeledMetricData(
                 cmd = CommonMetricData(
                     disabled = false,
-                    category = "telemetry",
+                    identifier = "telemetry.labeled_counter_metric",
                     lifetime = Lifetime.APPLICATION,
-                    name = "labeled_counter_metric",
                     sendInPings = listOf("metrics"),
                 ),
             ),
@@ -533,9 +509,8 @@ class LabeledMetricTypeTest {
         val counterMetric = CounterMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.labeled_nocrash_counter",
                 lifetime = Lifetime.APPLICATION,
-                name = "labeled_nocrash_counter",
                 sendInPings = listOf("metrics"),
             ),
         )
@@ -544,9 +519,8 @@ class LabeledMetricTypeTest {
             CommonLabeledMetricData(
                 cmd = CommonMetricData(
                     disabled = false,
-                    category = "telemetry",
+                    identifier = "telemetry.labeled_nocrash",
                     lifetime = Lifetime.APPLICATION,
-                    name = "labeled_nocrash",
                     sendInPings = listOf("metrics"),
                 ),
             ),
@@ -569,9 +543,8 @@ class LabeledMetricTypeTest {
         val counterMetric = CounterMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.labeled_counter_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "labeled_counter_metric",
                 sendInPings = listOf("metrics"),
             ),
         )
@@ -580,9 +553,8 @@ class LabeledMetricTypeTest {
             CommonLabeledMetricData(
                 cmd = CommonMetricData(
                     disabled = false,
-                    category = "telemetry",
+                    identifier = "telemetry.labeled_counter_metric",
                     lifetime = Lifetime.APPLICATION,
-                    name = "labeled_counter_metric",
                     sendInPings = listOf("metrics"),
                 ),
             ),
@@ -603,9 +575,8 @@ class LabeledMetricTypeTest {
         val metric = MemoryDistributionMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.memory_distribution",
                 lifetime = Lifetime.PING,
-                name = "memory_distribution",
                 sendInPings = listOf("store1"),
             ),
             memoryUnit = MemoryUnit.KILOBYTE,
@@ -615,9 +586,8 @@ class LabeledMetricTypeTest {
             MemoryDistributionLabeledMetricData(
                 cmd = CommonMetricData(
                     disabled = false,
-                    category = "telemetry",
+                    identifier = "telemetry.labeled_memory_distribution",
                     lifetime = Lifetime.APPLICATION,
-                    name = "labeled_memory_distribution",
                     sendInPings = listOf("store1"),
                 ),
                 unit = MemoryUnit.KILOBYTE,

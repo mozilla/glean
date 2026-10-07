@@ -49,8 +49,7 @@ class PingTests: XCTestCase {
         )
 
         let counter = CounterMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "counter_metric",
+            identifier: "telemetry.counter_metric",
             sendInPings: ["custom"],
             lifetime: .application,
             disabled: false
@@ -100,8 +99,7 @@ class PingTests: XCTestCase {
         )
 
         let counter = CounterMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "counter_metric",
+            identifier: "telemetry.counter_metric",
             sendInPings: ["custom"],
             lifetime: .application,
             disabled: false
@@ -147,8 +145,7 @@ class PingTests: XCTestCase {
         // function.
         let experimentationId = StringMetric(
             CommonMetricData(
-                category: "glean.client.annotation",
-                name: "experimentation_id",
+                identifier: "glean.client.annotation.experimentation_id",
                 sendInPings: ["all-pings"],
                 lifetime: .application,
                 disabled: false
@@ -183,8 +180,7 @@ class PingTests: XCTestCase {
 
     func testSendingPingWithUnknownNameIsANoOp() {
         let counter = CounterMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "counter_metric",
+            identifier: "telemetry.counter_metric",
             sendInPings: ["unknown", "baseline"],
             lifetime: .application,
             disabled: false

@@ -16,8 +16,7 @@ class BooleanMetricTypeTests: XCTestCase {
 
     func testBooleanSavesToStorage() {
         let booleanMetric = BooleanMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "boolean_metric",
+            identifier: "telemetry.boolean_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -37,8 +36,7 @@ class BooleanMetricTypeTests: XCTestCase {
 
     func testBooleanMustNotRecordIfDisabled() {
         let booleanMetric = BooleanMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "boolean_metric",
+            identifier: "telemetry.boolean_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: true
@@ -53,8 +51,7 @@ class BooleanMetricTypeTests: XCTestCase {
 
     func testBooleanGetValueReturnsNilIfNothingIsStored() {
         let booleanMetric = BooleanMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "boolean_metric",
+            identifier: "telemetry.boolean_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -65,8 +62,7 @@ class BooleanMetricTypeTests: XCTestCase {
 
     func testBooleanSavesToSecondaryPings() {
         let booleanMetric = BooleanMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "boolean_metric",
+            identifier: "telemetry.boolean_metric",
             sendInPings: ["store1", "store2"],
             lifetime: .application,
             disabled: false

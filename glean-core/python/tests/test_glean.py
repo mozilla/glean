@@ -71,9 +71,8 @@ def test_submit_a_ping(safe_httpserver):
     counter_metric = CounterMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.counter_metric",
             lifetime=Lifetime.APPLICATION,
-            name="counter_metric",
             send_in_pings=["baseline"],
             label=None,
         )
@@ -100,9 +99,8 @@ def test_disabling_upload_should_disable_metrics_recording():
     counter_metric = CounterMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.counter_metric",
             lifetime=Lifetime.APPLICATION,
-            name="counter_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -193,9 +191,8 @@ def test_queued_recorded_metrics_correctly_during_init():
     counter_metric = CounterMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.counter_metric",
             lifetime=Lifetime.APPLICATION,
-            name="counter_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -231,9 +228,8 @@ def test_dont_schedule_pings_if_metrics_disabled(safe_httpserver):
     counter_metric = CounterMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.counter_metric",
             lifetime=Lifetime.APPLICATION,
-            name="counter_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -321,9 +317,8 @@ def test_ping_collection_must_happen_after_currently_scheduled_metrics_recording
     string_metric = StringMetricType(
         CommonMetricData(
             disabled=False,
-            category="category",
+            identifier="category.string_metric",
             lifetime=Lifetime.PING,
-            name="string_metric",
             send_in_pings=[ping_name],
             label=None,
         )
@@ -358,9 +353,8 @@ def test_basic_metrics_should_be_cleared_when_disabling_uploading():
     counter_metric = CounterMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.counter_metric",
             lifetime=Lifetime.APPLICATION,
-            name="counter_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -493,9 +487,8 @@ def test_configuration_property(safe_httpserver):
     counter_metric = CounterMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.counter_metric",
             lifetime=Lifetime.APPLICATION,
-            name="counter_metric",
             send_in_pings=["baseline"],
             label=None,
         )
@@ -666,9 +659,8 @@ def test_clear_application_lifetime_metrics(tmpdir):
     counter_metric = CounterMetricType(
         CommonMetricData(
             disabled=False,
-            category="test.telemetry",
+            identifier="test.telemetry.lifetime_reset",
             lifetime=Lifetime.APPLICATION,
-            name="lifetime_reset",
             send_in_pings=["store1"],
             label=None,
         )
@@ -874,9 +866,8 @@ def test_sending_of_custom_pings(safe_httpserver):
     counter_metric = CounterMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.counter_metric",
             lifetime=Lifetime.APPLICATION,
-            name="counter_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -945,9 +936,8 @@ def test_max_events_overflow(tmpdir, helpers):
     event = EventMetricType(
         CommonMetricData(
             disabled=False,
-            category="testing",
+            identifier="testing.event",
             lifetime=Lifetime.APPLICATION,
-            name="event",
             send_in_pings=["events"],
             label=None,
         ),
@@ -1001,9 +991,8 @@ def test_uploader_capabilities_reported(tmpdir, helpers):
     counter_metric = CounterMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.counter_metric",
             lifetime=Lifetime.APPLICATION,
-            name="counter_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -1052,9 +1041,8 @@ def test_uploader_capabilities_empty_not_reported(tmpdir, helpers):
     metric = StringListMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.stringlist_metric",
             lifetime=Lifetime.PING,
-            name="stringlist_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -1188,8 +1176,7 @@ def test_uploader_capabilities_in_events_ping(tmpdir, helpers):
     event = EventMetricType(
         CommonMetricData(
             disabled=False,
-            category="test",
-            name="custom",
+            identifier="test.custom",
             lifetime=Lifetime.PING,
             send_in_pings=["custom-events"],
             label=None,
@@ -1230,8 +1217,7 @@ def test_flow_ends_are_readable_in_tests():
     def event(name):
         return EventMetricType(
             CommonMetricData(
-                category="onboarding",
-                name=name,
+                identifier=f"onboarding.{name}",
                 send_in_pings=["events"],
                 lifetime=Lifetime.PING,
                 disabled=False,

@@ -16,8 +16,7 @@ class UuidMetricTypeTests: XCTestCase {
 
     func testUuidSavesToStorage() {
         let uuidMetric = UuidMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "uuid_metric",
+            identifier: "telemetry.uuid_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -41,8 +40,7 @@ class UuidMetricTypeTests: XCTestCase {
 
     func testUuidMustNotRecordIfDisabled() {
         let uuidMetric = UuidMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "uuid_metric",
+            identifier: "telemetry.uuid_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: true
@@ -57,8 +55,7 @@ class UuidMetricTypeTests: XCTestCase {
 
     func testUuidGetValueReturnsNilIfNothingIsStored() {
         let uuidMetric = UuidMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "uuid_metric",
+            identifier: "telemetry.uuid_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -69,8 +66,7 @@ class UuidMetricTypeTests: XCTestCase {
 
     func testUuidSavesToSecondaryPings() {
         let uuidMetric = UuidMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "uuid_metric",
+            identifier: "telemetry.uuid_metric",
             sendInPings: ["store1", "store2"],
             lifetime: .application,
             disabled: false

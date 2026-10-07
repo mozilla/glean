@@ -308,9 +308,8 @@ class MetricsPingSchedulerTest {
             val testMetric = StringMetricType(
                 CommonMetricData(
                     disabled = false,
-                    category = "telemetry",
+                    identifier = "telemetry.string_metric",
                     lifetime = Lifetime.APPLICATION,
-                    name = "string_metric",
                     sendInPings = listOf("metrics"),
                 ),
             )
@@ -558,9 +557,8 @@ class MetricsPingSchedulerTest {
             val expectedStringMetric = StringMetricType(
                 CommonMetricData(
                     disabled = false,
-                    category = "telemetry",
+                    identifier = "telemetry.expected_metric",
                     lifetime = Lifetime.PING,
-                    name = "expected_metric",
                     sendInPings = listOf("metrics"),
                 ),
             )
@@ -744,9 +742,8 @@ class MetricsPingSchedulerTest {
         val expectedStringMetric = StringMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.expected_metric",
                 lifetime = Lifetime.PING,
-                name = "expected_metric",
                 sendInPings = listOf("metrics"),
             ),
         )
@@ -764,9 +761,8 @@ class MetricsPingSchedulerTest {
         val stringMetric = StringMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.canary_metric",
                 lifetime = Lifetime.PING,
-                name = "canary_metric",
                 sendInPings = listOf("metrics"),
             ),
         )
@@ -842,9 +838,8 @@ class MetricsPingSchedulerTest {
         val testMetric = StringMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.test_applifetime_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "test_applifetime_metric",
                 sendInPings = listOf("metrics"),
             ),
         )
@@ -935,9 +930,8 @@ class MetricsPingSchedulerTest {
         val expectedStringMetric = StringMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.expected_metric",
                 lifetime = Lifetime.PING,
-                name = "expected_metric",
                 sendInPings = listOf("metrics"),
             ),
         )
@@ -965,9 +959,8 @@ class MetricsPingSchedulerTest {
         val stringMetric = StringMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.canary_metric",
                 lifetime = Lifetime.PING,
-                name = "canary_metric",
                 sendInPings = listOf("metrics"),
             ),
         )

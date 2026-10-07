@@ -95,9 +95,8 @@ class EventMetricTypeTest {
         val click = EventMetricType<ClickExtras>(
             CommonMetricData(
                 disabled = false,
-                category = "ui",
+                identifier = "ui.click",
                 lifetime = Lifetime.PING,
-                name = "click",
                 sendInPings = listOf("store1"),
             ),
             allowedExtraKeys = listOf("object_id", "other"),
@@ -138,9 +137,8 @@ class EventMetricTypeTest {
         val click = EventMetricType<ClickExtras>(
             CommonMetricData(
                 disabled = false,
-                category = "",
+                identifier = "click",
                 lifetime = Lifetime.PING,
-                name = "click",
                 sendInPings = listOf("store1"),
             ),
             allowedExtraKeys = listOf("object_id"),
@@ -178,9 +176,8 @@ class EventMetricTypeTest {
         val click = EventMetricType<NoExtras>(
             CommonMetricData(
                 disabled = true,
-                category = "ui",
+                identifier = "ui.click",
                 lifetime = Lifetime.PING,
-                name = "click",
                 sendInPings = listOf("store1"),
             ),
             allowedExtraKeys = emptyList(),
@@ -201,9 +198,8 @@ class EventMetricTypeTest {
         val testEvent = EventMetricType<NoExtras>(
             CommonMetricData(
                 disabled = false,
-                category = "ui",
+                identifier = "ui.testEvent",
                 lifetime = Lifetime.PING,
-                name = "testEvent",
                 sendInPings = listOf("store1"),
             ),
             allowedExtraKeys = emptyList(),
@@ -217,9 +213,8 @@ class EventMetricTypeTest {
         val click = EventMetricType<ClickExtras>(
             CommonMetricData(
                 disabled = false,
-                category = "ui",
+                identifier = "ui.click",
                 lifetime = Lifetime.PING,
-                name = "click",
                 sendInPings = listOf("store1", "store2"),
             ),
             allowedExtraKeys = listOf("object_id"),
@@ -257,9 +252,8 @@ class EventMetricTypeTest {
         val eventMetric = EventMetricType<EventMetricExtras>(
             CommonMetricData(
                 disabled = false,
-                category = "ui",
+                identifier = "ui.event_metric",
                 lifetime = Lifetime.PING,
-                name = "event_metric",
                 sendInPings = listOf("store1"),
             ),
             allowedExtraKeys = listOf("test_name"),
@@ -294,8 +288,7 @@ class EventMetricTypeTest {
         val event = EventMetricType<TestEventExtras>(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
-                name = "test_event",
+                identifier = "telemetry.test_event",
                 lifetime = Lifetime.PING,
                 sendInPings = listOf("events"),
             ),
@@ -355,8 +348,7 @@ class EventMetricTypeTest {
         val event = EventMetricType<TestEventExtras>(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
-                name = "test_event",
+                identifier = "telemetry.test_event",
                 lifetime = Lifetime.PING,
                 sendInPings = listOf("events"),
             ),
@@ -456,9 +448,8 @@ class EventMetricTypeTest {
         val click = EventMetricType<ClickExtras>(
             CommonMetricData(
                 disabled = false,
-                category = "ui",
+                identifier = "ui.click",
                 lifetime = Lifetime.PING,
-                name = "click",
                 sendInPings = listOf("store1"),
             ),
             allowedExtraKeys = listOf("object_id", "other"),
@@ -494,8 +485,7 @@ class EventMetricTypeTest {
         val event = EventMetricType<TestEventExtras>(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
-                name = "test_event",
+                identifier = "telemetry.test_event",
                 lifetime = Lifetime.PING,
                 sendInPings = listOf(pingName, "events"), // also send in builtin ping
             ),
@@ -555,9 +545,8 @@ class EventMetricTypeTest {
         val click1 = EventMetricType<ClickExtras>(
             CommonMetricData(
                 disabled = false,
-                category = "ui",
+                identifier = "ui.click1",
                 lifetime = Lifetime.PING,
-                name = "click1",
                 sendInPings = listOf("store1"),
             ),
             allowedExtraKeys = listOf(),
@@ -565,9 +554,8 @@ class EventMetricTypeTest {
         val click2 = EventMetricType<ClickExtras>(
             CommonMetricData(
                 disabled = false,
-                category = "ui",
+                identifier = "ui.click2",
                 lifetime = Lifetime.PING,
-                name = "click2",
                 sendInPings = listOf("store1"),
             ),
             allowedExtraKeys = listOf(),
@@ -575,9 +563,8 @@ class EventMetricTypeTest {
         val click3 = EventMetricType<ClickExtras>(
             CommonMetricData(
                 disabled = false,
-                category = "ui",
+                identifier = "ui.click3",
                 lifetime = Lifetime.PING,
-                name = "click3",
                 sendInPings = listOf("store1"),
             ),
             allowedExtraKeys = listOf(),
@@ -628,9 +615,8 @@ class EventMetricTypeTest {
         val click = EventMetricType<ClickExtras>(
             CommonMetricData(
                 disabled = false,
-                category = "ui",
+                identifier = "ui.click",
                 lifetime = Lifetime.PING,
-                name = "click",
                 sendInPings = listOf("store1"),
             ),
             allowedExtraKeys = listOf("object_id", "other"),

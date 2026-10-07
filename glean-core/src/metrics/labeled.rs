@@ -379,7 +379,7 @@ where
             StorageManager.snapshot_labels(
                 glean.storage(),
                 queried_ping_name,
-                &self.submetric.meta().base_identifier(),
+                self.submetric.meta().base_identifier(),
                 self.submetric.meta().inner.lifetime,
             )
         });

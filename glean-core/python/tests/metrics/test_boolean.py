@@ -10,9 +10,8 @@ def test_the_api_saves_to_its_storage_engine():
     boolean_metric = metrics.BooleanMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.boolean_metric",
             lifetime=Lifetime.APPLICATION,
-            name="boolean_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -31,9 +30,8 @@ def test_disabled_booleans_must_not_record_data():
     boolean_metric = metrics.BooleanMetricType(
         CommonMetricData(
             disabled=True,
-            category="telemetry",
+            identifier="telemetry.boolean_metric",
             lifetime=Lifetime.APPLICATION,
-            name="boolean_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -48,9 +46,8 @@ def test_get_value_throws_if_nothing_is_stored():
     boolean_metric = metrics.BooleanMetricType(
         CommonMetricData(
             disabled=True,
-            category="telemetry",
+            identifier="telemetry.boolean_metric",
             lifetime=Lifetime.APPLICATION,
-            name="boolean_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -63,9 +60,8 @@ def test_the_api_saves_to_secondary_pings():
     boolean_metric = metrics.BooleanMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.boolean_metric",
             lifetime=Lifetime.APPLICATION,
-            name="boolean_metric",
             send_in_pings=["store1", "store2"],
             label=None,
         )

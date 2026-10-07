@@ -162,8 +162,7 @@ where
 /// glean.register_ping_type(&ping);
 ///
 /// let call_counter: CounterMetric = CounterMetric::new(CommonMetricData {
-///     name: "calls".into(),
-///     category: "local".into(),
+///     identifier: "local.calls".into(),
 ///     send_in_pings: vec!["sample".into()],
 ///     ..Default::default()
 /// });
@@ -1612,9 +1611,7 @@ impl Glean {
 
     fn get_dirty_bit_metric(&self) -> metrics::BooleanMetric {
         metrics::BooleanMetric::new(CommonMetricData {
-            name: "dirtybit".into(),
-            // We don't need a category, the name is already unique
-            category: "".into(),
+            identifier: "dirtybit".into(),
             send_in_pings: vec![INTERNAL_STORAGE.into()],
             lifetime: Lifetime::User,
             ..Default::default()
@@ -1797,8 +1794,7 @@ impl Glean {
         sampled_in: bool,
     ) {
         let meta = CommonMetricData {
-            name: "session_start".into(),
-            category: "glean".into(),
+            identifier: "glean.session_start".into(),
             send_in_pings: vec!["events".into()],
             lifetime: Lifetime::Ping,
             ..Default::default()
@@ -1826,8 +1822,7 @@ impl Glean {
     /// Records a `glean.session_end` boundary event (always, regardless of sampling).
     fn record_session_end_event(&self, session_id: &str, seq: u64, reason: Option<&str>) {
         let meta = CommonMetricData {
-            name: "session_end".into(),
-            category: "glean".into(),
+            identifier: "glean.session_end".into(),
             send_in_pings: vec!["events".into()],
             lifetime: Lifetime::Ping,
             ..Default::default()
@@ -2196,7 +2191,7 @@ impl Glean {
                 _ = data.remove_single_metric(
                     meta.inner.lifetime,
                     &meta.storage_names()[0],
-                    &meta.base_identifier(),
+                    meta.base_identifier(),
                 );
             });
         }
@@ -2272,7 +2267,7 @@ impl Glean {
             _ = data.remove_single_metric(
                 meta.inner.lifetime,
                 &meta.storage_names()[0],
-                &meta.base_identifier(),
+                meta.base_identifier(),
             );
         }
     }

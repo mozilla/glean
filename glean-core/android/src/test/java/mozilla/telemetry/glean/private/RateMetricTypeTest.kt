@@ -29,9 +29,8 @@ class RateMetricTypeTest {
         val rateMetric = RateMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.rate_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "rate_metric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -53,9 +52,8 @@ class RateMetricTypeTest {
         val rateMetric = RateMetricType(
             CommonMetricData(
                 disabled = true,
-                category = "telemetry",
+                identifier = "telemetry.rate_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "rate_metric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -71,16 +69,14 @@ class RateMetricTypeTest {
     @Test
     fun `rate with external denominator`() {
         val meta1 = CommonMetricData(
-            category = "telemetry",
-            name = "rate1",
+            identifier = "telemetry.rate1",
             sendInPings = listOf("store1"),
             lifetime = Lifetime.APPLICATION,
             disabled = false,
         )
 
         val meta2 = CommonMetricData(
-            category = "telemetry",
-            name = "rate2",
+            identifier = "telemetry.rate2",
             sendInPings = listOf("store1"),
             lifetime = Lifetime.APPLICATION,
             disabled = false,
@@ -88,8 +84,7 @@ class RateMetricTypeTest {
 
         val denom = DenominatorMetricType(
             CommonMetricData(
-                category = "telemetry",
-                name = "counter",
+                identifier = "telemetry.counter",
                 sendInPings = listOf("store1"),
                 lifetime = Lifetime.APPLICATION,
                 disabled = false,

@@ -37,9 +37,8 @@ class DatetimeMetricTypeTest {
         val datetimeMetric = DatetimeMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.datetime_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "datetime_metric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -81,9 +80,8 @@ class DatetimeMetricTypeTest {
         val datetimeMetric = DatetimeMetricType(
             CommonMetricData(
                 disabled = true,
-                category = "telemetry",
+                identifier = "telemetry.datetimeMetric",
                 lifetime = Lifetime.APPLICATION,
-                name = "datetimeMetric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -101,9 +99,8 @@ class DatetimeMetricTypeTest {
         val datetimeMetric = DatetimeMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.datetimeMetric",
                 lifetime = Lifetime.PING,
-                name = "datetimeMetric",
                 sendInPings = listOf("store1"),
             ),
             timeUnit = TimeUnit.MILLISECOND,

@@ -13,9 +13,8 @@ def test_the_api_saves_to_its_storage_engine():
     datetime_metric = metrics.DatetimeMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.datetime_metric",
             lifetime=Lifetime.APPLICATION,
-            name="datetime_metric",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -65,9 +64,8 @@ def test_disabled_datetimes_must_not_record_data():
     datetime_metric = metrics.DatetimeMetricType(
         CommonMetricData(
             disabled=True,
-            category="telemetry",
+            identifier="telemetry.datetime_metric",
             lifetime=Lifetime.APPLICATION,
-            name="datetime_metric",
             send_in_pings=["store1"],
             label=None,
         ),

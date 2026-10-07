@@ -46,8 +46,7 @@ class DatetimeMetricTypeTests: XCTestCase {
 
     func testDatetimeSavesToStorage() {
         let datetimeMetric = DatetimeMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "datetime_metric",
+            identifier: "telemetry.datetime_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -71,8 +70,7 @@ class DatetimeMetricTypeTests: XCTestCase {
 
     func testDatetimeMustNotRecordIfDisabled() {
         let datetimeMetric = DatetimeMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "datetime_metric",
+            identifier: "telemetry.datetime_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: true
@@ -87,8 +85,7 @@ class DatetimeMetricTypeTests: XCTestCase {
 
     func testDatetimeGetValueReturnsNilIfNothingIsStored() {
         let datetimeMetric = DatetimeMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "datetime_metric",
+            identifier: "telemetry.datetime_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -99,8 +96,7 @@ class DatetimeMetricTypeTests: XCTestCase {
 
     func testDatetimeSavesToSecondaryPings() {
         let datetimeMetric = DatetimeMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "datetime_metric",
+            identifier: "telemetry.datetime_metric",
             sendInPings: ["store1", "store2"],
             lifetime: .application,
             disabled: false

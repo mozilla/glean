@@ -17,8 +17,7 @@ class LabeledMetricTypeTests: XCTestCase {
 
     func testLabeledCounterType() {
         let counterMetric = CounterMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "labeled_counter_metric",
+            identifier: "telemetry.labeled_counter_metric",
             sendInPings: ["metrics"],
             lifetime: .application,
             disabled: false
@@ -27,8 +26,7 @@ class LabeledMetricTypeTests: XCTestCase {
         let labeledCounterMetric = try! LabeledMetricType<CounterMetricType>(
             .common(
                 cmd: CommonMetricData(
-                    category: "telemetry",
-                    name: "labeled_counter_metric",
+                    identifier: "telemetry.labeled_counter_metric",
                     sendInPings: ["metrics"],
                     lifetime: .application,
                     disabled: false,
@@ -52,8 +50,7 @@ class LabeledMetricTypeTests: XCTestCase {
 
     func testOtherLabelWithPredefinedLabels() {
         let counterMetric = CounterMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "labeled_counter_metric",
+            identifier: "telemetry.labeled_counter_metric",
             sendInPings: ["metrics"],
             lifetime: .application,
             disabled: false
@@ -62,8 +59,7 @@ class LabeledMetricTypeTests: XCTestCase {
         let labeledCounterMetric = try! LabeledMetricType<CounterMetricType>(
             .common(
                 cmd: CommonMetricData(
-                    category: "telemetry",
-                    name: "labeled_counter_metric",
+                    identifier: "telemetry.labeled_counter_metric",
                     sendInPings: ["metrics"],
                     lifetime: .application,
                     disabled: false,
@@ -89,8 +85,7 @@ class LabeledMetricTypeTests: XCTestCase {
 
     func testOtherLabelWithoutPredefinedLabels() {
         let counterMetric = CounterMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "labeled_counter_metric",
+            identifier: "telemetry.labeled_counter_metric",
             sendInPings: ["metrics"],
             lifetime: .application,
             disabled: false
@@ -99,8 +94,7 @@ class LabeledMetricTypeTests: XCTestCase {
         let labeledCounterMetric = try! LabeledMetricType<CounterMetricType>(
             .common(
                 cmd: CommonMetricData(
-                    category: "telemetry",
-                    name: "labeled_counter_metric",
+                    identifier: "telemetry.labeled_counter_metric",
                     sendInPings: ["metrics"],
                     lifetime: .application,
                     disabled: false,
@@ -125,8 +119,7 @@ class LabeledMetricTypeTests: XCTestCase {
 
     func testEnsureInvalidLabelsGoToOther() {
         let counterMetric = CounterMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "labeled_counter_metric",
+            identifier: "telemetry.labeled_counter_metric",
             sendInPings: ["metrics"],
             lifetime: .application,
             disabled: false
@@ -135,8 +128,7 @@ class LabeledMetricTypeTests: XCTestCase {
         let labeledCounterMetric = try! LabeledMetricType<CounterMetricType>(
             .common(
                 cmd: CommonMetricData(
-                    category: "telemetry",
-                    name: "labeled_counter_metric",
+                    identifier: "telemetry.labeled_counter_metric",
                     sendInPings: ["metrics"],
                     lifetime: .application,
                     disabled: false,
@@ -171,8 +163,7 @@ class LabeledMetricTypeTests: XCTestCase {
 
     func testLabeledStringType() {
         let counterMetric = StringMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "labeled_counter_metric",
+            identifier: "telemetry.labeled_counter_metric",
             sendInPings: ["metrics"],
             lifetime: .application,
             disabled: false
@@ -181,8 +172,7 @@ class LabeledMetricTypeTests: XCTestCase {
         let labeledStringMetric = try! LabeledMetricType<StringMetricType>(
             .common(
                 cmd: CommonMetricData(
-                    category: "telemetry",
-                    name: "labeled_counter_metric",
+                    identifier: "telemetry.labeled_counter_metric",
                     sendInPings: ["metrics"],
                     lifetime: .application,
                     disabled: false,
@@ -200,8 +190,7 @@ class LabeledMetricTypeTests: XCTestCase {
 
     func testLabeledBooleanType() {
         let booleanMetric = BooleanMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "labeled_boolean_metric",
+            identifier: "telemetry.labeled_boolean_metric",
             sendInPings: ["metrics"],
             lifetime: .application,
             disabled: false
@@ -210,8 +199,7 @@ class LabeledMetricTypeTests: XCTestCase {
         let labeledBooleanMetric = try! LabeledMetricType<BooleanMetricType>(
             .common(
                 cmd: CommonMetricData(
-                    category: "telemetry",
-                    name: "labeled_boolean_metric",
+                    identifier: "telemetry.labeled_boolean_metric",
                     sendInPings: ["metrics"],
                     lifetime: .application,
                     disabled: false,
@@ -229,8 +217,7 @@ class LabeledMetricTypeTests: XCTestCase {
 
     func testLabeledQuantityType() {
         let quantityMetric = QuantityMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "labeled_quantity_metric",
+            identifier: "telemetry.labeled_quantity_metric",
             sendInPings: ["metrics"],
             lifetime: .application,
             disabled: false
@@ -239,8 +226,7 @@ class LabeledMetricTypeTests: XCTestCase {
         let labeledQuantityMetric = try! LabeledMetricType<QuantityMetricType>(
             .common(
                 cmd: CommonMetricData(
-                    category: "telemetry",
-                    name: "labeled_quantity_metric",
+                    identifier: "telemetry.labeled_quantity_metric",
                     sendInPings: ["metrics"],
                     lifetime: .application,
                     disabled: false,
@@ -258,8 +244,7 @@ class LabeledMetricTypeTests: XCTestCase {
 
     func testLabeledEventsThrowAnException() {
         let eventMetric = EventMetricType<NoExtras>(CommonMetricData(
-            category: "telemetry",
-            name: "labeled_event",
+            identifier: "telemetry.labeled_event",
             sendInPings: ["metrics"],
             lifetime: .application,
             disabled: false
@@ -268,8 +253,7 @@ class LabeledMetricTypeTests: XCTestCase {
         XCTAssertThrowsError(try LabeledMetricType<EventMetricType<NoExtras>>(
             .common(
                 cmd: CommonMetricData(
-                    category: "telemetry",
-                    name: "labeled_event_metric",
+                    identifier: "telemetry.labeled_event_metric",
                     sendInPings: ["metrics"],
                     lifetime: .application,
                     disabled: false,
@@ -283,8 +267,7 @@ class LabeledMetricTypeTests: XCTestCase {
 
     func testLabeledMetricTestGetLabeledValues() {
         let counterMetric = CounterMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "labeled_counter_metric",
+            identifier: "telemetry.labeled_counter_metric",
             sendInPings: ["metrics"],
             lifetime: .application,
             disabled: false
@@ -293,8 +276,7 @@ class LabeledMetricTypeTests: XCTestCase {
         let labeledCounterMetric = try! LabeledMetricType<CounterMetricType>(
             .common(
                 cmd: CommonMetricData(
-                    category: "telemetry",
-                    name: "labeled_counter_metric",
+                    identifier: "telemetry.labeled_counter_metric",
                     sendInPings: ["metrics"],
                     lifetime: .application,
                     disabled: false,
@@ -315,8 +297,7 @@ class LabeledMetricTypeTests: XCTestCase {
     func testLabeledMemoryDistribution() {
         let metric = MemoryDistributionMetricType(
             CommonMetricData(
-                category: "telemetry",
-                name: "labeled_memory_distribution_metric",
+                identifier: "telemetry.labeled_memory_distribution_metric",
                 sendInPings: ["metrics"],
                 lifetime: .application,
                 disabled: false
@@ -327,8 +308,7 @@ class LabeledMetricTypeTests: XCTestCase {
         let labeledMetric = try! LabeledMetricType<MemoryDistributionMetricType>(
             .memoryDistribution(
                 cmd: CommonMetricData(
-                    category: "telemetry",
-                    name: "labeled_memory_distribution_metric",
+                    identifier: "telemetry.labeled_memory_distribution_metric",
                     sendInPings: ["metrics"],
                     lifetime: .application,
                     disabled: false,
@@ -350,8 +330,7 @@ class LabeledMetricTypeTests: XCTestCase {
     func testLabeledTimingDistribution() {
         let metric = TimingDistributionMetricType(
             CommonMetricData(
-                category: "telemetry",
-                name: "labeled_timing_distribution_metric",
+                identifier: "telemetry.labeled_timing_distribution_metric",
                 sendInPings: ["metrics"],
                 lifetime: .application,
                 disabled: false
@@ -362,8 +341,7 @@ class LabeledMetricTypeTests: XCTestCase {
         let labeledMetric = try! LabeledMetricType<TimingDistributionMetricType>(
             .timingDistribution(
                 cmd: CommonMetricData(
-                    category: "telemetry",
-                    name: "labeled_timing_distribution_metric",
+                    identifier: "telemetry.labeled_timing_distribution_metric",
                     sendInPings: ["metrics"],
                     lifetime: .application,
                     disabled: false,
@@ -389,8 +367,7 @@ class LabeledMetricTypeTests: XCTestCase {
     func testLabeledCustomDistribution() {
         let metric = CustomDistributionMetricType(
             CommonMetricData(
-                category: "telemetry",
-                name: "labeled_custom_distribution_metric",
+                identifier: "telemetry.labeled_custom_distribution_metric",
                 sendInPings: ["metrics"],
                 lifetime: .application,
                 disabled: false
@@ -404,8 +381,7 @@ class LabeledMetricTypeTests: XCTestCase {
         let labeledMetric = try! LabeledMetricType<CustomDistributionMetricType>(
             .customDistribution(
                 cmd: CommonMetricData(
-                    category: "telemetry",
-                    name: "labeled_custom_distribution_metric",
+                    identifier: "telemetry.labeled_custom_distribution_metric",
                     sendInPings: ["metrics"],
                     lifetime: .application,
                     disabled: false,

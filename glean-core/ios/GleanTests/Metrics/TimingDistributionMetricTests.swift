@@ -16,8 +16,7 @@ class TimingDistributionTypeTests: XCTestCase {
 
     func testTiminingDistributionSavesToStorage() {
         let metric = TimingDistributionMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "timing_distribution",
+            identifier: "telemetry.timing_distribution",
             sendInPings: ["store1"],
             lifetime: .ping,
             disabled: false
@@ -41,8 +40,7 @@ class TimingDistributionTypeTests: XCTestCase {
 
     func testTimingDistributionMustNotRecordIfDisabled() {
         let metric = TimingDistributionMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "timing_distribution",
+            identifier: "telemetry.timing_distribution",
             sendInPings: ["store1"],
             lifetime: .ping,
             disabled: true
@@ -61,8 +59,7 @@ class TimingDistributionTypeTests: XCTestCase {
 
     func testTimingDistributionGetValueReturnsNilIfNothingIsStored() {
         let metric = TimingDistributionMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "timing_distribution",
+            identifier: "telemetry.timing_distribution",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -74,8 +71,7 @@ class TimingDistributionTypeTests: XCTestCase {
     func testTimingDistributionSavesToSecondaryPings() {
         // Define a timing distribution metric which will be stored in multiple stores
         let metric = TimingDistributionMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "timing_distribution",
+            identifier: "telemetry.timing_distribution",
             sendInPings: ["store1", "store2", "store3"],
             lifetime: .application,
             disabled: false
@@ -102,8 +98,7 @@ class TimingDistributionTypeTests: XCTestCase {
 
     func testTimingDistributionMustNotRecordIfCanceled() {
         let metric = TimingDistributionMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "timing_distribution",
+            identifier: "telemetry.timing_distribution",
             sendInPings: ["store1"],
             lifetime: .ping,
             disabled: false
@@ -122,8 +117,7 @@ class TimingDistributionTypeTests: XCTestCase {
 
     func testStoppingNonexistentTimerRecordsAnError() {
         let metric = TimingDistributionMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "timing_distribution",
+            identifier: "telemetry.timing_distribution",
             sendInPings: ["store1"],
             lifetime: .ping,
             disabled: false
@@ -137,8 +131,7 @@ class TimingDistributionTypeTests: XCTestCase {
 
     func testMeasureFunctionCorrectlyStoresValues() {
         let metric = TimingDistributionMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "timing_distribution",
+            identifier: "telemetry.timing_distribution",
             sendInPings: ["store1"],
             lifetime: .ping,
             disabled: false
@@ -170,8 +163,7 @@ class TimingDistributionTypeTests: XCTestCase {
 
     func testMeasureFunctionThrows() {
         let metric = TimingDistributionMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "timing_distribution",
+            identifier: "telemetry.timing_distribution",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -205,8 +197,7 @@ class TimingDistributionTypeTests: XCTestCase {
 
     func testTiminingDistributionAccumulatesSamples() {
         let metric = TimingDistributionMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "timing_distribution",
+            identifier: "telemetry.timing_distribution",
             sendInPings: ["store1"],
             lifetime: .ping,
             disabled: false
