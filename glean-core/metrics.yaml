@@ -1210,8 +1210,7 @@ glean:
     bugs:
       - https://bugzilla.mozilla.org/show_bug.cgi?id=2077138
     data_reviews:
-      - "TODO data review"
-      - https://bugzilla.mozilla.org/show_bug.cgi?id=2077138
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=2077146#c3
     data_sensitivity:
       - technical
     notification_emails:
@@ -1283,8 +1282,7 @@ glean:
     bugs:
       - https://bugzilla.mozilla.org/show_bug.cgi?id=2077146
     data_reviews:
-      - "TODO data review"
-      - https://bugzilla.mozilla.org/show_bug.cgi?id=2077146
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=2077146#c3
     data_sensitivity:
       - technical
     notification_emails:
