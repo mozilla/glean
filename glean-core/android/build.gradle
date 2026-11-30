@@ -141,9 +141,6 @@ dependencies {
     testImplementation libs.test.core
     testImplementation libs.test.junit.ext
     testImplementation libs.test.work
-
-    androidTestImplementation libs.test.espresso.core
-    androidTestImplementation libs.test.runner
 }
 
 apply from: "$rootDir/publish.gradle"
