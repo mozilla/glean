@@ -19,6 +19,7 @@ use once_cell::sync::Lazy;
 use serde::{Deserialize, Serialize};
 
 use crate::common_metric_data::CommonMetricDataInternal;
+use crate::event_database::RecordedEvent;
 use crate::metrics::{EventMetric, MetricType, TextMetric};
 use crate::session::EventSessionContext;
 use crate::storage::INTERNAL_STORAGE;
@@ -846,6 +847,27 @@ pub(crate) fn record_flow_end(
     )
 }
 
+/// **Test-only API.**
+///
+/// Gets the `glean.flow_end` events stored for the next "events" ping, oldest
+/// first, or `None` if there are none.
+///
+/// `glean.flow_end` is recorded by Glean itself, so applications have no
+/// generated metric to call `test_get_value` on. This is the equivalent.
+pub(crate) fn test_get_flow_ends(glean: &Glean) -> Option<Vec<RecordedEvent>> {
+    let mut events = glean
+        .event_storage()
+        .test_get_value(&FLOW_END_META, "events")?;
+    // As in `EventMetric::get_value`, the injected wall-clock timestamp is an
+    // implementation detail that tests shouldn't have to filter out.
+    for event in &mut events {
+        if let Some(extra) = &mut event.extra {
+            extra.remove("glean_timestamp");
+        }
+    }
+    Some(events)
+}
+
 #[cfg(test)]
 mod test {
     use super::*;
@@ -1173,22 +1195,8 @@ mod test {
         )
     }
 
-    fn flow_end_metric() -> EventMetric {
-        EventMetric::new(
-            CommonMetricData {
-                category: "glean".into(),
-                name: "flow_end".into(),
-                send_in_pings: vec!["events".into()],
-                lifetime: Lifetime::Ping,
-                ..Default::default()
-            },
-            vec![],
-        )
-    }
-
     fn flow_ends(glean: &Glean) -> Vec<HashMap<String, String>> {
-        flow_end_metric()
-            .get_value(glean, "events")
+        test_get_flow_ends(glean)
             .unwrap_or_default()
             .into_iter()
             .map(|e| e.extra.unwrap())
@@ -1601,11 +1609,7 @@ mod test {
 
         glean.session_start();
 
-        let flow_end = flow_end_metric()
-            .get_value(&glean, "events")
-            .unwrap()
-            .pop()
-            .unwrap();
+        let flow_end = test_get_flow_ends(&glean).unwrap().pop().unwrap();
         assert_eq!(Some(session_end_extras("alpha", 0)), flow_end.extra);
         assert_eq!(
             old_session,
@@ -1636,8 +1640,7 @@ mod test {
             glean.session_manager().session_id().unwrap().to_string()
         );
 
-        let flow_end = flow_end_metric()
-            .get_value(&glean, "events")
+        let flow_end = test_get_flow_ends(&glean)
             .expect("flow_end should be recorded when the timeout is noticed")
             .pop()
             .unwrap();
@@ -1905,8 +1908,7 @@ mod test {
             glean.session_manager().session_id().unwrap().to_string(),
             "session should have resumed"
         );
-        let flow_end = flow_end_metric()
-            .get_value(&glean, "events")
+        let flow_end = test_get_flow_ends(&glean)
             .expect("flow_end should be recorded on resume")
             .pop()
             .unwrap();
@@ -2103,8 +2105,7 @@ mod test {
         let glean = restart(glean, auto_cfg(&dir, timed_flows()));
 
         assert!(active_seqs(&glean).is_empty());
-        let flow_end = flow_end_metric()
-            .get_value(&glean, "events")
+        let flow_end = test_get_flow_ends(&glean)
             .expect("flow_end should be recorded at restore")
             .pop()
             .unwrap();

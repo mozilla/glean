@@ -1229,6 +1229,15 @@ pub fn glean_test_get_experimentation_id() -> Option<String> {
     core::with_glean(|glean| glean.test_get_experimentation_id())
 }
 
+/// TEST ONLY FUNCTION.
+/// Gets the `glean.flow_end` events stored for the next "events" ping.
+///
+/// Returns `None` if no flow instance has ended since the last "events" ping.
+pub fn glean_test_get_flow_ends() -> Option<Vec<RecordedEvent>> {
+    block_on_dispatcher();
+    core::with_glean(flows::test_get_flow_ends)
+}
+
 /// Sets a remote configuration to override metrics' default enabled/disabled
 /// state
 ///

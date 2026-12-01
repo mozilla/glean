@@ -14,10 +14,13 @@ import kotlinx.coroutines.runBlocking
 import mozilla.telemetry.glean.GleanMetrics.GleanInternalMetrics
 import mozilla.telemetry.glean.GleanMetrics.Pings
 import mozilla.telemetry.glean.config.Configuration
+import mozilla.telemetry.glean.internal.SessionMode
 import mozilla.telemetry.glean.internal.gleanSubmitPingByNameSync
 import mozilla.telemetry.glean.private.CommonMetricData
 import mozilla.telemetry.glean.private.CounterMetricType
 import mozilla.telemetry.glean.private.EventMetricType
+import mozilla.telemetry.glean.private.FlowDefinition
+import mozilla.telemetry.glean.private.FlowRole
 import mozilla.telemetry.glean.private.Lifetime
 import mozilla.telemetry.glean.private.NoExtras
 import mozilla.telemetry.glean.private.NoReasonCodes
@@ -180,6 +183,52 @@ class GleanTest {
     fun `test experimentation id recording`() {
         resetGlean(config = Configuration(experimentationId = "alpha-beta-gamma-delta"))
         assertEquals("alpha-beta-gamma-delta", Glean.testGetExperimentationId())
+    }
+
+    @Test
+    fun `test flow ends are readable in tests`() {
+        val flow = FlowDefinition(
+            name = "onboarding",
+            events = mapOf(
+                "onboarding.started" to FlowRole.START,
+                "onboarding.dismissed" to FlowRole.END,
+            ),
+            autoCloseTimeoutMs = null,
+            disabled = false,
+        )
+        resetGlean(config = Configuration(sessionMode = SessionMode.MANUAL, flows = listOf(flow)))
+
+        fun event(name: String) = EventMetricType<NoExtras>(
+            CommonMetricData(
+                category = "onboarding",
+                name = name,
+                sendInPings = listOf("events"),
+                lifetime = Lifetime.PING,
+                disabled = false,
+                inSession = true,
+            ),
+            allowedExtraKeys = emptyList(),
+        )
+
+        assertNull(Glean.testGetFlowEnds())
+
+        Glean.sessionStart()
+        event("started").record()
+        event("dismissed").record()
+
+        val ended = Glean.testGetFlowEnds()!!
+        assertEquals(1, ended.size)
+        assertEquals("glean", ended[0].category)
+        assertEquals("flow_end", ended[0].name)
+        assertEquals(
+            mapOf(
+                "flow_name" to "onboarding",
+                "flow_seq" to "0",
+                "reason" to "exit",
+                "terminating_event" to "onboarding.dismissed",
+            ),
+            ended[0].extra,
+        )
     }
 
     // Suppressing our own deprecation before we move over to the new event recording API.

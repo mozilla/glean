@@ -264,6 +264,18 @@ pub fn test_get_experimentation_id() -> Option<String> {
     glean_core::glean_test_get_experimentation_id()
 }
 
+/// TEST ONLY FUNCTION.
+/// Gets the `glean.flow_end` events stored for the next "events" ping, oldest first.
+///
+/// `glean.flow_end` is recorded by Glean itself, so there is no generated metric to call
+/// `test_get_value` on. Each event's extras give the `flow_name`, `flow_seq`, and `reason`, and
+/// for an exit, the `terminating_event`.
+///
+/// Returns `None` if no flow instance has ended since the last "events" ping.
+pub fn test_get_flow_ends() -> Option<Vec<RecordedEvent>> {
+    glean_core::glean_test_get_flow_ends()
+}
+
 /// Set the remote configuration values for the metrics' disabled property
 ///
 /// See [`glean_core::Glean::apply_server_knobs_config`].

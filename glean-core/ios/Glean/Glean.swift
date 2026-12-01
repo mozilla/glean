@@ -355,6 +355,20 @@ public final class Glean: @unchecked Sendable {
         return gleanTestGetExperimentationId()
     }
 
+    /// PUBLIC TEST ONLY FUNCTION.
+    ///
+    /// Returns the `glean.flow_end` events stored for the next "events" ping, oldest first.
+    ///
+    /// `glean.flow_end` is recorded by Glean itself, so there is no generated metric to call
+    /// `testGetValue` on. Each event's extras give the `flow_name`, `flow_seq`, and `reason`,
+    /// and for an exit, the `terminating_event`.
+    ///
+    /// - returns: the recorded events, or `nil` if no flow instance has ended since the last
+    ///            "events" ping.
+    public func testGetFlowEnds() -> [RecordedEvent]? {
+        return gleanTestGetFlowEnds()
+    }
+
     /// Returns true if the Glean SDK has been initialized.
     func isInitialized() -> Bool {
         return self.initialized

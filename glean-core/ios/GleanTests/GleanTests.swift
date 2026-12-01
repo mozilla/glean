@@ -122,6 +122,54 @@ class GleanTests: XCTestCase {
         )
     }
 
+    func testFlowEndsAreReadableInTests() {
+        let flow = FlowDefinition(
+            name: "onboarding",
+            events: [
+                "onboarding.started": .start,
+                "onboarding.dismissed": .end
+            ],
+            autoCloseTimeoutMs: nil,
+            disabled: false
+        )
+        resetGleanDiscardingInitialPings(
+            testCase: self,
+            tag: "GleanTests",
+            configuration: Configuration(sessionMode: .manual, flows: [flow])
+        )
+
+        func event(_ name: String) -> EventMetricType<NoExtras> {
+            return EventMetricType<NoExtras>(CommonMetricData(
+                category: "onboarding",
+                name: name,
+                sendInPings: ["events"],
+                lifetime: .ping,
+                disabled: false,
+                inSession: true
+            ), nil)
+        }
+
+        XCTAssertNil(Glean.shared.testGetFlowEnds())
+
+        Glean.shared.sessionStart()
+        event("started").record()
+        event("dismissed").record()
+
+        let ended = Glean.shared.testGetFlowEnds()!
+        XCTAssertEqual(1, ended.count)
+        XCTAssertEqual("glean", ended[0].category)
+        XCTAssertEqual("flow_end", ended[0].name)
+        XCTAssertEqual(
+            [
+                "flow_name": "onboarding",
+                "flow_seq": "0",
+                "reason": "exit",
+                "terminating_event": "onboarding.dismissed"
+            ],
+            ended[0].extra
+        )
+    }
+
     func testGleanIsNotInitializedFromOtherProcesses() {
         // Check to see if Glean is initialized
         XCTAssert(Glean.shared.isInitialized())
