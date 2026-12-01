@@ -44,6 +44,9 @@ namespace glean {
     void glean_set_experimentation_id(string experimentation_id);
     string? glean_test_get_experimentation_id();
 
+    // Flows API
+    sequence<RecordedEvent>? glean_test_get_flow_ends();
+
     // EXPERIMENTAL: Register a listener to receive notification of event recordings
     //
     // tag: String value used later to unregister the listener

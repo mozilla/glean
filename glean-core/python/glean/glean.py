@@ -13,7 +13,7 @@ import shutil
 import tempfile
 import platform
 import threading
-from typing import Dict, Optional, Set, TYPE_CHECKING
+from typing import Dict, List, Optional, Set, TYPE_CHECKING
 
 
 from .config import Configuration
@@ -467,6 +467,31 @@ class Glean:
             return experimentation_id
         else:
             raise RuntimeError("Experimentation id is not set")
+
+    @classmethod
+    def test_get_flow_ends(cls) -> Optional[List[_uniffi.RecordedEvent]]:
+        """
+        Returns the `glean.flow_end` events stored for the next "events" ping,
+        oldest first, for testing purposes only.
+
+        `glean.flow_end` is recorded by Glean itself, so there is no generated
+        metric to call `test_get_value` on. Each event's extras give the
+        `flow_name`, `flow_seq`, and `reason`, and for an exit, the
+        `terminating_event`.
+
+        Returns:
+            events (list of RecordedEvent): The recorded events, or `None` if
+                no flow instance has ended since the last "events" ping.
+        """
+        # As for `EventMetricType.test_get_value`, translate no extras into an
+        # empty dictionary, to simplify handling.
+        recordings = _uniffi.glean_test_get_flow_ends()
+        if recordings:
+            for recording in recordings:
+                if recording.extra is None:
+                    recording.extra = {}
+
+        return recordings
 
     @classmethod
     def handle_client_active(cls):

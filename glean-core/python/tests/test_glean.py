@@ -30,6 +30,7 @@ from glean.metrics import (
     StringMetricType,
 )
 from glean.net import PingUploadWorker
+from glean import testing
 from glean.testing import _RecordingUploader
 from glean._uniffi import glean_set_test_mode
 
@@ -1206,3 +1207,53 @@ def test_uploader_capabilities_in_events_ping(tmpdir, helpers):
 
     uploader_capabilities = string_lists["glean.ping.uploader_capabilities"]
     assert ["mock-cap"] == uploader_capabilities
+
+
+def test_flow_ends_are_readable_in_tests():
+    from glean._uniffi import FlowDefinition, FlowRole, SessionMode
+
+    flow = FlowDefinition(
+        name="onboarding",
+        events={
+            "onboarding.started": FlowRole.START,
+            "onboarding.dismissed": FlowRole.END,
+        },
+        auto_close_timeout_ms=None,
+        disabled=False,
+    )
+    testing.reset_glean(
+        application_id="glean-python-test",
+        application_version=glean_version,
+        configuration=Configuration(session_mode=SessionMode.MANUAL, flows=[flow]),
+    )
+
+    def event(name):
+        return EventMetricType(
+            CommonMetricData(
+                category="onboarding",
+                name=name,
+                send_in_pings=["events"],
+                lifetime=Lifetime.PING,
+                disabled=False,
+                label=None,
+                in_session=True,
+            ),
+            allowed_extra_keys=[],
+        )
+
+    assert Glean.test_get_flow_ends() is None
+
+    Glean.session_start()
+    event("started").record()
+    event("dismissed").record()
+
+    ended = Glean.test_get_flow_ends()
+    assert 1 == len(ended)
+    assert "glean" == ended[0].category
+    assert "flow_end" == ended[0].name
+    assert {
+        "flow_name": "onboarding",
+        "flow_seq": "0",
+        "reason": "exit",
+        "terminating_event": "onboarding.dismissed",
+    } == ended[0].extra

@@ -237,6 +237,62 @@ fn test_experimentation_id_recording() {
 }
 
 #[test]
+fn flow_ends_are_readable_in_tests() {
+    let _lock = lock_test();
+    let dir = tempfile::tempdir().unwrap();
+    let tmpname = dir.path().to_path_buf();
+
+    let flow = FlowDefinition {
+        name: "onboarding".into(),
+        events: [
+            ("onboarding.started".to_string(), FlowRole::Start),
+            ("onboarding.dismissed".to_string(), FlowRole::End),
+        ]
+        .into_iter()
+        .collect(),
+        auto_close_timeout_ms: None,
+        disabled: false,
+    };
+    test_reset_glean(
+        ConfigurationBuilder::new(true, tmpname, GLOBAL_APPLICATION_ID)
+            .with_server_endpoint("invalid-test-host")
+            .with_session_mode(SessionMode::Manual)
+            .with_flows(vec![flow])
+            .build(),
+        ClientInfoMetrics::unknown(),
+        true,
+    );
+
+    let event = |name: &str| -> EventMetric<traits::NoExtraKeys> {
+        private::EventMetric::new(CommonMetricData {
+            name: name.into(),
+            category: "onboarding".into(),
+            send_in_pings: vec!["events".into()],
+            lifetime: Lifetime::Ping,
+            in_session: true,
+            ..Default::default()
+        })
+    };
+
+    assert!(test_get_flow_ends().is_none());
+
+    session_start();
+    event("started").record(None);
+    event("dismissed").record(None);
+
+    let ended = test_get_flow_ends().expect("the instance must have ended");
+    assert_eq!(1, ended.len());
+    assert_eq!("glean", ended[0].category);
+    assert_eq!("flow_end", ended[0].name);
+    let extra = ended[0].extra.as_ref().unwrap();
+    assert_eq!("onboarding", extra["flow_name"]);
+    assert_eq!("0", extra["flow_seq"]);
+    assert_eq!("exit", extra["reason"]);
+    assert_eq!("onboarding.dismissed", extra["terminating_event"]);
+    assert!(!extra.contains_key("glean_timestamp"));
+}
+
+#[test]
 fn sending_of_foreground_background_pings() {
     let _lock = lock_test();
 
