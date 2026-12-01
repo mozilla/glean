@@ -7,12 +7,11 @@ collects them.
 
 ## Where flow data lives
 
-- **Raw `events` tables.** A row is a ping, not an event, and the events arrive as a nested repeated
-  field on it. `flows` is a repeated field inside that.
-- **`events_stream`.** One row per event. This is where most analysis starts. `flows` is kept as an
-  array, so an event in two flows is still one row, and scalar `flow_name` and `flow_seq` columns
-  hold the single entry for the common case of an event in exactly one flow (they're null
-  otherwise).
+Start from **`events_stream`**, which has one row per event. `flows` is kept as an array, so an
+event in two flows is still one row, and scalar `flow_name` and `flow_seq` columns hold the single
+entry for the common case of an event in exactly one flow (they're null otherwise). (The raw `events`
+ping tables carry `flows` too, as a repeated field inside each event, but there a row is a ping, not
+an event.)
 
 A repeated field is never null. **An untagged event has `ARRAY_LENGTH(flows) = 0`**, not
 `flows IS NULL`. A null `flow_name` on its own doesn't mean the event belongs to no flow, since it is
@@ -35,8 +34,9 @@ Glean observes *that* an instance ended. Only the terminating event says anythin
 
 - `reason: exit` is conclusive, and `terminating_event` names the outcome.
 - `timeout`, `session_end`, and `abnormal` are **censored observations**, not failures. The user may
-  simply have put the app in the background mid-task and come back later, at which point the rest of
-  the task is a new instance, since an instance never outlives its session.
+  simply have put the app in the background mid-task and come back later, in a new session. An
+  instance never outlives its session, so the rest of the task is either untagged, or, if the user
+  passes through an entry event again, part of a new instance with no link to the first.
 
 Treating `session_end` as abandonment inflates drop-off, worst of all for the long-running flows
 that are most interesting to measure. Compute drop-off from where in the funnel the last tagged event
@@ -106,7 +106,7 @@ flow. Count distinct events, or filter to one flow before aggregating.
 `ends_on`, or changing `auto_close_timeout` changes what the funnel measures while the series looks
 continuous. **Before comparing across app versions, check that the flow's definition didn't change
 between them.** `flows.yaml` is version-controlled in the product's repository, and
-`client_info.app_display_version` is in every ping.
+`client_info.app_display_version` and `client_info.app_build` are in every ping.
 
 ## When a flow is switched off remotely
 
@@ -115,7 +115,9 @@ Every instance in the data is complete and correct, whether or not the
 already open when the switch is thrown finish normally. What changes is the population: new instances
 of that flow fall to zero as clients pick up the configuration. Treat that as a break in the series,
 not a change in behavior. Because Server Knobs can target audiences, the drop is gradual across the
-population even though it's immediate for each client.
+population even though it's immediate for each client. To tell which clients had the flow switched
+off, read `ping_info.server_knobs_config.flows_enabled`, present once a Server Knobs
+configuration has been applied.
 
 ## `glean.flows_not_started` is a magnitude, not a rate
 

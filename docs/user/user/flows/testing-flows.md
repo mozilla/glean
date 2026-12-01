@@ -6,18 +6,20 @@ events:
 
 - **That an instance opened, and that an event belongs to it:** `testGetValue` on a member event
   returns events whose `flows` field names the instance.
-- **That it closed, and how:** `testGetValue` on `glean.flow_end`, whose extras give the `reason`
-  and, for an exit, the `terminating_event`.
+- **That it closed, and how:** `testGetFlowEnds`, which returns the `glean.flow_end` events whose
+  extras give the `reason` and, for an exit, the `terminating_event`.
 - **That something is *not* part of a flow:** an event whose `flows` field is empty.
 
 As with any metric test, Glean must first be reset and put in testing mode. See
 [Initializing - Testing API](../../reference/general/initializing.md#testing-api).
 
-## Getting hold of `glean.flow_end`
+## Reading `glean.flow_end`
 
-`glean.flow_end` is recorded by Glean itself, so your generated metrics don't include it. To read it
-in a test, construct an event metric with the same identity: category `glean`, name `flow_end`,
-sent in the `events` ping. Reading it this way records nothing.
+`glean.flow_end` is recorded by Glean itself, so your generated metrics don't include it and there is
+no metric to call `testGetValue` on. Glean provides `testGetFlowEnds` instead
+(`test_get_flow_ends` in Python and Rust). It returns the `glean.flow_end` events stored for the
+next "events" ping, oldest first, in the same form `testGetValue` returns events, or nothing if no
+instance has ended since the last "events" ping.
 
 ## Example
 
@@ -30,17 +32,6 @@ it opens, an unrelated event is recorded alongside it, and it closes when the us
 <div data-lang="Kotlin" class="tab">
 
 ```Kotlin
-val flowEnd = EventMetricType<NoExtras>(
-    CommonMetricData(
-        category = "glean",
-        name = "flow_end",
-        sendInPings = listOf("events"),
-        lifetime = Lifetime.PING,
-        disabled = false,
-    ),
-    allowedExtraKeys = emptyList(),
-)
-
 Onboarding.started.record()
 Onboarding.cardShown.record()
 Settings.opened.record()
@@ -55,7 +46,7 @@ assertEquals(0UL, shown[0].flows[0].seq)
 assertTrue(Settings.opened.testGetValue()!![0].flows.isEmpty())
 
 // The instance closed, through the dismissal.
-val ended = flowEnd.testGetValue()!!
+val ended = Glean.testGetFlowEnds()!!
 assertEquals("onboarding", ended[0].extra!!["flow_name"])
 assertEquals("exit", ended[0].extra!!["reason"])
 assertEquals("onboarding.dismissed", ended[0].extra!!["terminating_event"])
@@ -66,14 +57,6 @@ assertEquals("onboarding.dismissed", ended[0].extra!!["terminating_event"])
 <div data-lang="Swift" class="tab">
 
 ```Swift
-let flowEnd = EventMetricType<NoExtras>(CommonMetricData(
-    category: "glean",
-    name: "flow_end",
-    sendInPings: ["events"],
-    lifetime: .ping,
-    disabled: false
-))
-
 GleanMetrics.Onboarding.started.record()
 GleanMetrics.Onboarding.cardShown.record()
 GleanMetrics.Settings.opened.record()
@@ -88,7 +71,7 @@ XCTAssertEqual(0, shown[0].flows[0].seq)
 XCTAssertTrue(GleanMetrics.Settings.opened.testGetValue()![0].flows.isEmpty)
 
 // The instance closed, through the dismissal.
-let ended = flowEnd.testGetValue()!
+let ended = Glean.shared.testGetFlowEnds()!
 XCTAssertEqual("onboarding", ended[0].extra?["flow_name"])
 XCTAssertEqual("exit", ended[0].extra?["reason"])
 XCTAssertEqual("onboarding.dismissed", ended[0].extra?["terminating_event"])
@@ -99,22 +82,9 @@ XCTAssertEqual("onboarding.dismissed", ended[0].extra?["terminating_event"])
 <div data-lang="Python" class="tab">
 
 ```python
-from glean import load_metrics
-from glean.metrics import CommonMetricData, EventMetricType, Lifetime
+from glean import Glean, load_metrics
 
 metrics = load_metrics("metrics.yaml")
-
-flow_end = EventMetricType(
-    CommonMetricData(
-        category="glean",
-        name="flow_end",
-        send_in_pings=["events"],
-        lifetime=Lifetime.PING,
-        disabled=False,
-        label=None,
-    ),
-    allowed_extra_keys=[],
-)
 
 metrics.onboarding.started.record()
 metrics.onboarding.card_shown.record()
@@ -130,7 +100,7 @@ assert 0 == shown[0].flows[0].seq
 assert [] == metrics.settings.opened.test_get_value()[0].flows
 
 # The instance closed, through the dismissal.
-ended = flow_end.test_get_value()
+ended = Glean.test_get_flow_ends()
 assert "onboarding" == ended[0].extra["flow_name"]
 assert "exit" == ended[0].extra["reason"]
 assert "onboarding.dismissed" == ended[0].extra["terminating_event"]
@@ -141,17 +111,7 @@ assert "onboarding.dismissed" == ended[0].extra["terminating_event"]
 <div data-lang="Rust" class="tab">
 
 ```Rust
-use glean::private::EventMetric;
-use glean::traits::NoExtraKeys;
-use glean::{CommonMetricData, Lifetime, TestGetValue};
-
-let flow_end = EventMetric::<NoExtraKeys>::new(CommonMetricData {
-    category: "glean".into(),
-    name: "flow_end".into(),
-    send_in_pings: vec!["events".into()],
-    lifetime: Lifetime::Ping,
-    ..Default::default()
-});
+use glean::TestGetValue;
 
 onboarding::started.record(None);
 onboarding::card_shown.record(None);
@@ -167,7 +127,7 @@ assert_eq!(0, shown[0].flows[0].seq);
 assert!(settings::opened.test_get_value(None).unwrap()[0].flows.is_empty());
 
 // The instance closed, through the dismissal.
-let ended = flow_end.test_get_value(None).unwrap();
+let ended = glean::test_get_flow_ends().unwrap();
 let extra = ended[0].extra.as_ref().unwrap();
 assert_eq!("onboarding", extra["flow_name"]);
 assert_eq!("exit", extra["reason"]);

@@ -198,17 +198,18 @@ class GleanTest {
         )
         resetGlean(config = Configuration(sessionMode = SessionMode.MANUAL, flows = listOf(flow)))
 
-        fun event(name: String) = EventMetricType<NoExtras>(
-            CommonMetricData(
-                category = "onboarding",
-                name = name,
-                sendInPings = listOf("events"),
-                lifetime = Lifetime.PING,
-                disabled = false,
-                inSession = true,
-            ),
-            allowedExtraKeys = emptyList(),
-        )
+        fun event(name: String) =
+            EventMetricType<NoExtras>(
+                CommonMetricData(
+                    category = "onboarding",
+                    name = name,
+                    sendInPings = listOf("events"),
+                    lifetime = Lifetime.PING,
+                    disabled = false,
+                    inSession = true,
+                ),
+                allowedExtraKeys = emptyList(),
+            )
 
         assertNull(Glean.testGetFlowEnds())
 

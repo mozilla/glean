@@ -41,10 +41,10 @@ Each run of the task is an **instance** of the flow.
 - **Closing.** Recording an event in `ends_on` closes the open instance. Both boundaries are
   inclusive: the entry event and the exit event are tagged with the instance they open and close.
 
-Several different flows can be open at the same time, and one event can belong to several of them.
+Several different flows can be open at the same time, and events can belong to any number of them.
 
 An instance never outlives its session. If the session ends while an instance is open, the instance
-closes with it. If the app crashes, the instance is closed the next time it starts.
+closes with it. If the app crashes, the instance is closed the next time the app starts.
 
 Whether a flow is open never affects whether an event is recorded. It only affects which `flows`
 entries an event carries.
@@ -80,9 +80,14 @@ closes, in the "events" ping. Its extras say which instance ended and why:
 | `reason` | What happened | How to read it |
 | -------- | ------------- | -------------- |
 | `exit` | An event in `ends_on` was recorded. `terminating_event` names it. | Conclusive: the terminating event is the outcome. |
-| `timeout` | `auto_close_timeout` elapsed. | Censored, not a failure. |
-| `session_end` | The session ended while the instance was open. | Censored, not a failure. |
-| `abnormal` | The app ended abnormally while the instance was open. Carries the instance's `session_id`. | Censored, not a failure. |
+| `timeout` | `auto_close_timeout` elapsed. | Inconclusive. Glean stopped watching, which doesn't mean the user failed or gave up. |
+| `session_end` | The session ended while the instance was open. | Inconclusive, as for `timeout`. |
+| `abnormal` | The app ended abnormally while the instance was open. Carries the instance's `session_id`. | Inconclusive, as for `timeout`. |
+
+The three inconclusive reasons say only that the observation stopped before the task did, not how
+the task turned out. The user may have finished it later, in another session. Analysts call these
+*censored* observations. See
+[Terminated is not the same as abandoned](reading-flow-data.md#terminated-is-not-the-same-as-abandoned).
 
 There is no start event. The entry event, tagged with the new instance, is what shows that an
 instance began.
@@ -164,7 +169,9 @@ A few things make a flow measure well:
   recording its last open instance.
 - **Use distinct exit events for distinct outcomes.** `terminating_event` names *where* a flow ended.
   If one exit event carries the outcome in an extra, it's still available, but only by joining on
-  the instance.
+  the instance. Rather than a single `onboarding.completed` with an extra
+  `reason: {abandoned|cancelled|succeeded}`, prefer three events, `onboarding.abandoned`,
+  `onboarding.cancelled`, and `onboarding.succeeded`, all in `ends_on`.
 
 ### What flows cost
 
