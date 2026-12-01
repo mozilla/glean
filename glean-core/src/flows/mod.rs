@@ -304,12 +304,15 @@ impl FlowEndReason<'_> {
 /// built from events: `in_session` is not limited to event metrics, but only
 /// an event's recording may open, tag, or close an instance.
 ///
-/// Returns `None` unless the metric is in-session and a session is active,
-/// since instances only exist within a session: an event recorded between
-/// sessions neither opens an instance nor is tagged.
+/// Returns `None` unless upload is enabled, the metric is in-session, and a
+/// session is active. Instances only exist within a session, so an event
+/// recorded between sessions neither opens an instance nor is tagged. And with
+/// upload disabled, the event database drops the event, so it must not open,
+/// tag, or close an instance either.
 pub(crate) fn lookup<'a>(glean: &'a Glean, metric: &EventMetric) -> Option<&'a EventFlows> {
     let meta = metric.meta();
-    if !meta.inner.in_session || !glean.session_manager().is_active() {
+    if !glean.is_upload_enabled() || !meta.inner.in_session || !glean.session_manager().is_active()
+    {
         return None;
     }
     glean.flow_registry.lookup_metric(meta)
@@ -2221,6 +2224,23 @@ mod test {
         assert!(active_seqs(&glean).is_empty());
         assert!(flow_ends(&glean).is_empty());
         assert!(read_persisted(&glean).is_none());
+    }
+
+    #[test]
+    fn entry_event_while_upload_is_disabled_opens_nothing() {
+        let (mut glean, _t) = glean_with_flows(two_flows());
+        glean.set_upload_enabled(false);
+        glean.session_start();
+
+        record_now(&glean, "alpha", "started");
+        assert!(active_seqs(&glean).is_empty());
+        assert!(read_persisted(&glean).is_none());
+
+        // Re-enabling mid-session must not surface an instance opened while
+        // opted out: the next entry event opens the session's first instance.
+        glean.set_upload_enabled(true);
+        record_now(&glean, "alpha", "started");
+        assert_eq!(vec![("alpha".to_string(), 0)], active_seqs(&glean));
     }
 
     #[test]
