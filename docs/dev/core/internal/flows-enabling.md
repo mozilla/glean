@@ -1,8 +1,10 @@
 # Enabling and disabling flows
 
-This page describes how glean-core decides whether a flow instance opens, and how the controls
-that can switch a flow (or the events it is made of) on and off interact. For the user-facing
-behavior, see the Flows and `flows_enabled` Server Knob pages in the Glean book.
+This page describes how glean-core decides whether a [flow](../../../book/user/flows/index.md)
+instance opens, and how the controls that can switch a flow, or the events it is made of, on and
+off interact. For the user-facing behavior, see the
+[`flows_enabled` Server Knob](../../../book/user/server-knobs/other/flows-enabled.md) in the
+Glean book.
 
 ## The one decision point
 
