@@ -45,7 +45,6 @@ Turning off a flow's entry or exit *event* through
 [`metrics_enabled`](../metrics/index.md) is not a way to turn off the flow. An entry event that isn't
 recorded can't open an instance, and an exit event that isn't recorded can't close one, so every
 instance then ends as `timeout` or `session_end`. In the data, that looks like a healthy funnel
-suddenly being abandoned, with no error anywhere. Glean logs a warning when a configuration does this.
-To stop a flow, use `flows_enabled`.
+suddenly being abandoned, with no error anywhere. To stop a flow, use `flows_enabled`.
 
 {{#include ../../../_includes/server-knobs-config-in-pings.md}}

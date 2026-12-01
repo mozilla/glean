@@ -18,7 +18,7 @@ flow registration data that the Glean SDK loads at initialization, passed in thr
 > own. The application's `glean_parser` invocation receives every one of them and emits the
 > registration data for all of them together.
 
-## File structure
+## Example
 
 ```yaml
 ---
@@ -58,7 +58,9 @@ flows definitions file.
 Flow names are the top-level keys. One file may declare several flows.
 
 Flow names are limited to lowercase letters, digits, and underscores, start with a letter, and are
-at most 40 characters long. They appear in event payloads and as metric labels.
+at most 111 characters long. They appear in event payloads, and as the labels of
+`glean.flows_not_started`, so they follow the rules for metric labels, 111 characters being the
+label length limit.
 
 Flow names must be unique across every `flows.yaml` passed to `glean_parser`. Two definitions of
 the same name are a build-time error rather than a merge, so a library can never redefine an
@@ -101,18 +103,21 @@ It also checks the flow itself:
 - `starts_on` must not be empty.
 - A project that passes `flows.yaml` files can't also have a metrics category named `flows`.
 
-### Warnings
+### Lints
+
+`glean_parser` also runs two lints over flows. Both are reported at warning severity, so they don't
+fail the build by default, but a project that treats lint warnings as errors will fail on them.
 
 - **`ends_on` is empty** (`EMPTY_ENDS_ON`). The flow is legal, but it can only close by timing out or when its
   session ends, so it can never record a conclusive outcome. Without an exit, a second genuine
   attempt is also absorbed into the instance that is still open.
 - **An event doesn't resolve** (`UNRESOLVED_FLOW_EVENT`). If a flow names an event that isn't defined in any file passed to
   `glean_parser`, it is treated as an external reference to an event defined in a library built
-  separately, and reported as a warning rather than an error. The warning names the flow, the list,
+  separately, and reported as a warning rather than an error. The lint names the flow, the list,
   and the event, and notes that the event's existence, type, and `in_session` setting were not
   checked. The rule that an event appears in at most one list still applies.
 
-Either warning can be turned off for a flow with `no_lint`, or for a whole file with a top-level
+Either lint can be turned off for a flow with `no_lint`, or for a whole file with a top-level
 `no_lint`, as in `metrics.yaml`.
 
 `glean_parser` can't tell an external reference from a typo: both are a name that resolves to
