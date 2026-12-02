@@ -8,7 +8,7 @@
 android-plugin = "9.5.1"
 
 # Kotlin
-kotlin-compiler = "2.4.21"
+kotlin-compiler = "2.5.0"
 kotlinx-coroutines = "1.11.0"
 kotlinx-serialization = "1.13.0"
 
