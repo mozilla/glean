@@ -57,12 +57,13 @@ impl CounterMetric {
 
     /// Increases the counter by `amount` synchronously.
     #[doc(hidden)]
-    pub fn add_sync(&self, glean: &Glean, amount: i32) {
+    pub fn add_sync(&self, glean: &Glean, amount: u32) {
         if !self.should_record(glean) {
             return;
         }
 
         match amount.cmp(&0) {
+            // Leftover from when counter's value was an i32
             Ordering::Less => {
                 record_error(
                     glean,
@@ -109,7 +110,7 @@ impl CounterMetric {
     /// ## Notes
     ///
     /// Logs an error if the `amount` is 0 or negative.
-    pub fn add(&self, amount: i32) {
+    pub fn add(&self, amount: u32) {
         let metric = self.clone();
         crate::launch_with_glean(move |glean| metric.add_sync(glean, amount))
     }
@@ -120,7 +121,7 @@ impl CounterMetric {
         &self,
         glean: &Glean,
         ping_name: S,
-    ) -> Option<i32> {
+    ) -> Option<u32> {
         let queried_ping_name = ping_name
             .into()
             .unwrap_or_else(|| &self.meta().inner.send_in_pings[0]);
@@ -147,7 +148,7 @@ impl CounterMetric {
     /// # Returns
     ///
     /// The number of errors reported.
-    pub fn test_get_num_recorded_errors(&self, error: ErrorType) -> i32 {
+    pub fn test_get_num_recorded_errors(&self, error: ErrorType) -> u32 {
         crate::block_on_dispatcher();
 
         crate::core::with_glean(|glean| {
@@ -157,7 +158,7 @@ impl CounterMetric {
 }
 
 impl TestGetValue for CounterMetric {
-    type Output = i32;
+    type Output = u32;
 
     /// **Test-only API (exported for FFI purposes).**
     ///
@@ -173,7 +174,7 @@ impl TestGetValue for CounterMetric {
     /// # Returns
     ///
     /// The stored value or `None` if nothing stored.
-    fn test_get_value(&self, ping_name: Option<String>) -> Option<i32> {
+    fn test_get_value(&self, ping_name: Option<String>) -> Option<Self::Output> {
         crate::block_on_dispatcher();
         crate::core::with_glean(|glean| self.get_value(glean, ping_name.as_deref()))
     }

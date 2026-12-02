@@ -469,7 +469,7 @@ class EventMetricTypeTest {
 
         click.record(ClickExtras(objectId = longString))
 
-        assertEquals(1, click.testGetNumRecordedErrors(ErrorType.INVALID_OVERFLOW))
+        assertEquals(1u, click.testGetNumRecordedErrors(ErrorType.INVALID_OVERFLOW))
     }
 
     @Test

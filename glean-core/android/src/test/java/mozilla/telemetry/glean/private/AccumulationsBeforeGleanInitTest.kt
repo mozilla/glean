@@ -72,10 +72,10 @@ class AccumulationsBeforeGleanInitTest {
             subMetric = counterMetric,
         )
 
-        labeledCounterMetric["label1"].add(1)
+        labeledCounterMetric["label1"].add(1u)
 
         forceInitGlean()
 
-        assertEquals(1, labeledCounterMetric["label1"].testGetValue())
+        assertEquals(1u, labeledCounterMetric["label1"].testGetValue())
     }
 }

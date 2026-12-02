@@ -135,6 +135,6 @@ class UrlMetricTypeTest {
         val expected = "glean://" + longPathBase.repeat(1023)
 
         assertEquals(urlMetric.testGetValue("store1"), expected)
-        assertEquals(1, urlMetric.testGetNumRecordedErrors(ErrorType.INVALID_OVERFLOW))
+        assertEquals(1u, urlMetric.testGetNumRecordedErrors(ErrorType.INVALID_OVERFLOW))
     }
 }

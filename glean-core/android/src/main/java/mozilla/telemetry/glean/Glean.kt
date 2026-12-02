@@ -503,7 +503,7 @@ open class GleanInternalAPI internal constructor() {
         // time the app goes to background.
         gleanHandleClientActive()
 
-        GleanValidation.foregroundCount.add(1)
+        GleanValidation.foregroundCount.add(1u)
     }
 
     /**

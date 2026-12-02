@@ -205,6 +205,6 @@ class CustomDistributionMetricTypeTest {
         // Accumulate a few values
         metric.accumulateSamples(listOf(-1L))
 
-        assertEquals(1, metric.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
+        assertEquals(1u, metric.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
     }
 }

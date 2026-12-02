@@ -169,7 +169,7 @@ class LabeledMetricType<T>(
      * @return the number of errors recorded for the metric.
      */
     @VisibleForTesting(otherwise = VisibleForTesting.NONE)
-    fun testGetNumRecordedErrors(errorType: ErrorType): Int =
+    fun testGetNumRecordedErrors(errorType: ErrorType): UInt =
         when (this.inner) {
             is LabeledCounter -> this.inner.metric.testGetNumRecordedErrors(errorType)
             is LabeledBoolean -> this.inner.metric.testGetNumRecordedErrors(errorType)

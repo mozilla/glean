@@ -482,11 +482,11 @@ dictionary CommonMetricData {
 interface CounterMetric {
     constructor(CommonMetricData meta);
 
-    void add(optional i32 amount = 1);
+    void add(optional u32 amount = 1);
 
-    i32? test_get_value(optional string? ping_name = null);
+    u32? test_get_value(optional string? ping_name = null);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 };
 
 // Different resolutions supported by the time related metric types
@@ -519,9 +519,9 @@ interface TimespanMetric {
 
     void set_raw_nanos(i64 elapsed);
 
-    i64? test_get_value(optional string? ping_name = null);
+    u64? test_get_value(optional string? ping_name = null);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 };
 
 interface BooleanMetric {
@@ -531,7 +531,7 @@ interface BooleanMetric {
 
     boolean? test_get_value(optional string? ping_name = null);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 };
 
 interface StringMetric {
@@ -541,7 +541,7 @@ interface StringMetric {
 
     string? test_get_value(optional string? ping_name = null);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 };
 
 [Enum]
@@ -557,9 +557,9 @@ interface LabeledCounter {
 
     CounterMetric get(string label);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 
-    record<string, i32>? test_get_value(optional string? ping_name = null);
+    record<string, u32>? test_get_value(optional string? ping_name = null);
 };
 
 interface LabeledBoolean {
@@ -567,7 +567,7 @@ interface LabeledBoolean {
 
     BooleanMetric get(string label);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 
     record<string, boolean>? test_get_value(optional string? ping_name = null);
 };
@@ -577,7 +577,7 @@ interface LabeledString {
 
     StringMetric get(string label);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 
     record<string, string>? test_get_value(optional string? ping_name = null);
 };
@@ -587,7 +587,7 @@ interface LabeledQuantity {
 
     QuantityMetric get(string label);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 
     record<string, i64>? test_get_value(optional string? ping_name = null);
 };
@@ -597,7 +597,7 @@ interface LabeledMemoryDistribution {
 
     MemoryDistributionMetric get(string label);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 
     record<string, DistributionData>? test_get_value(optional string? ping_name = null);
 };
@@ -607,7 +607,7 @@ interface LabeledTimingDistribution {
 
     TimingDistributionMetric get(string label);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 
     record<string, DistributionData>? test_get_value(optional string? ping_name = null);
 };
@@ -617,7 +617,7 @@ interface LabeledCustomDistribution {
 
     CustomDistributionMetric get(string label);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 
     record<string, DistributionData>? test_get_value(optional string? ping_name = null);
 };
@@ -631,7 +631,7 @@ interface StringListMetric {
 
     sequence<string>? test_get_value(optional string? ping_name = null);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 };
 
 interface UrlMetric {
@@ -641,7 +641,7 @@ interface UrlMetric {
 
     string? test_get_value(optional string? ping_name = null);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 };
 
 interface UuidMetric {
@@ -653,7 +653,7 @@ interface UuidMetric {
 
     string? test_get_value(optional string? ping_name = null);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 };
 
 interface QuantityMetric {
@@ -663,7 +663,7 @@ interface QuantityMetric {
 
     i64? test_get_value(optional string? ping_name = null);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 };
 
 // A snapshot of all buckets and the accumulated sum of a distribution.
@@ -701,7 +701,7 @@ interface TimingDistributionMetric {
 
     DistributionData? test_get_value(optional string? ping_name = null);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 };
 
 // Different resolutions supported by the memory related metric types
@@ -726,7 +726,7 @@ interface MemoryDistributionMetric {
 
     DistributionData? test_get_value(optional string? ping_name = null);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 };
 
 // Different kinds of histograms.
@@ -746,7 +746,7 @@ interface CustomDistributionMetric {
 
     DistributionData? test_get_value(optional string? ping_name = null);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 };
 
 // Representation of a date, time and timezone.
@@ -770,7 +770,7 @@ interface DatetimeMetric {
 
     string? test_get_value_as_string(optional string? ping_name = null);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 };
 
 // Session metadata attached to each in-session event.
@@ -834,7 +834,7 @@ interface EventMetric {
 
     sequence<RecordedEvent>? test_get_value(optional string? ping_name = null);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 };
 
 dictionary Rate {
@@ -847,21 +847,21 @@ interface RateMetric {
 
     void add_to_numerator(i32 amount);
 
-    void add_to_denominator(i32 amount);
+    void add_to_denominator(u32 amount);
 
     Rate? test_get_value(optional string? ping_name = null);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 };
 
 interface DenominatorMetric {
     constructor(CommonMetricData meta, sequence<CommonMetricData> numerators);
 
-    void add(i32 amount);
+    void add(u32 amount);
 
-    i32? test_get_value(optional string? ping_name = null);
+    u32? test_get_value(optional string? ping_name = null);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 };
 
 interface NumeratorMetric {
@@ -871,7 +871,7 @@ interface NumeratorMetric {
 
     Rate? test_get_value(optional string? ping_name = null);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 };
 
 interface TextMetric {
@@ -881,7 +881,7 @@ interface TextMetric {
 
     string? test_get_value(optional string? ping_name = null);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 };
 
 // JSON data encoded into a string
@@ -895,7 +895,7 @@ interface ObjectMetric {
 
     JsonValue? test_get_value(optional string? ping_name = null);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 
     void record_schema_error();
 };
@@ -905,7 +905,7 @@ interface DualLabeledCounterMetric {
 
     CounterMetric get(string key, string category);
 
-    record<string, record<string, i32>>? test_get_value(optional string? ping_name = null);
+    record<string, record<string, u32>>? test_get_value(optional string? ping_name = null);
 
-    i32 test_get_num_recorded_errors(ErrorType error);
+    u32 test_get_num_recorded_errors(ErrorType error);
 };
