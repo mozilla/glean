@@ -301,7 +301,7 @@ impl TimespanMetric {
         }
         #[cfg(not(feature = "active"))] Default::default()
     }
-    pub fn set_raw_nanos(&self, elapsed: i64) -> () {
+    pub fn set_raw_nanos(&self, elapsed: u64) -> () {
         #[cfg(feature = "active")]
         unsafe {
             let this = self.clone_handle();
@@ -2087,7 +2087,7 @@ library_binding! {
     ::uniffi::RustCallStatus) -> (); fn
     uniffi_glean_core_fn_method_timespanmetric_cancel(handle : u64, call_status : & mut
     ::uniffi::RustCallStatus) -> (); fn
-    uniffi_glean_core_fn_method_timespanmetric_set_raw_nanos(handle : u64, elapsed : i64,
+    uniffi_glean_core_fn_method_timespanmetric_set_raw_nanos(handle : u64, elapsed : u64,
     call_status : & mut ::uniffi::RustCallStatus) -> (); fn
     uniffi_glean_core_fn_method_timespanmetric_test_get_value(handle : u64, ping_name :
     uniffi::RustBuffer, call_status : & mut ::uniffi::RustCallStatus) ->

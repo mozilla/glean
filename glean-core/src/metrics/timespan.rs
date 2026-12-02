@@ -185,8 +185,8 @@ impl TimespanMetric {
     /// # Arguments
     ///
     /// * `elapsed_nanos` - The elapsed time to record, in nanoseconds.
-    pub fn set_raw_nanos(&self, elapsed_nanos: i64) {
-        let elapsed = Duration::from_nanos(elapsed_nanos.try_into().unwrap_or(0));
+    pub fn set_raw_nanos(&self, elapsed_nanos: u64) {
+        let elapsed = Duration::from_nanos(elapsed_nanos);
         self.set_raw(elapsed)
     }
 
