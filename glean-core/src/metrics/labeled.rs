@@ -67,9 +67,9 @@ pub enum LabeledMetricData {
     #[allow(missing_docs)]
     CustomDistribution {
         cmd: CommonMetricData,
-        range_min: i64,
-        range_max: i64,
-        bucket_count: i64,
+        range_min: u64,
+        range_max: u64,
+        bucket_count: u64,
         histogram_type: HistogramType,
     },
     /// The memory_distribution-specific case.

@@ -923,15 +923,15 @@ fn timing_distribution_truncation() {
     for (unit, expected_keys) in &[
         (
             TimeUnit::Nanosecond,
-            HashSet::<i64>::from_iter(vec![961_548, 939, 599_512_966_122, 1]),
+            HashSet::<u64>::from_iter(vec![961_548, 939, 599_512_966_122, 1]),
         ),
         (
             TimeUnit::Microsecond,
-            HashSet::<i64>::from_iter(vec![939, 562_949_953_421_318, 599_512_966_122, 961_548]),
+            HashSet::<u64>::from_iter(vec![939, 562_949_953_421_318, 599_512_966_122, 961_548]),
         ),
         (
             TimeUnit::Millisecond,
-            HashSet::<i64>::from_iter(vec![
+            HashSet::<u64>::from_iter(vec![
                 961_548,
                 576_460_752_303_431_040,
                 599_512_966_122,
