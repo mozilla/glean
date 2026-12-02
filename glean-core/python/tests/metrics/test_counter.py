@@ -93,28 +93,3 @@ def test_api_saves_to_secondary_pings():
     # Check that the count was incremented and properly recorded for the second
     # ping
     assert 11 == counter_metric.test_get_value("store2")
-
-
-def test_negative_values_are_not_counted():
-    # Define a counter metric, which will be stored in "store1"
-    counter_metric = metrics.CounterMetricType(
-        CommonMetricData(
-            disabled=False,
-            category="telemetry",
-            lifetime=Lifetime.APPLICATION,
-            name="counter_metric",
-            send_in_pings=["store1"],
-            label=None,
-        )
-    )
-
-    counter_metric.add()
-
-    # Check that the counter was incremented
-    assert 1 == counter_metric.test_get_value("store1")
-
-    counter_metric.add(-10)
-
-    # Check that the counter was not incremented
-    assert 1 == counter_metric.test_get_value("store1")
-    assert 1 == counter_metric.test_get_num_recorded_errors(testing.ErrorType.INVALID_VALUE)

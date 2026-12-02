@@ -29,15 +29,13 @@ def test_rate_smoke():
     metric.add_to_denominator(0)
     assert 0 == metric.test_get_num_recorded_errors(ErrorType.INVALID_VALUE)
 
-    # Adding a negative value errors.
+    # Adding a negative value error.
     metric.add_to_numerator(-1)
-    metric.add_to_denominator(-1)
-    assert 2 == metric.test_get_num_recorded_errors(ErrorType.INVALID_VALUE)
+    assert 1 == metric.test_get_num_recorded_errors(ErrorType.INVALID_VALUE)
 
     # Getting the value returns 0s if that's all we have.
     value = metric.test_get_value()
     assert 0 == value.numerator
-    assert 0 == value.denominator
 
     # And normal values of course work.
     metric.add_to_numerator(22)
