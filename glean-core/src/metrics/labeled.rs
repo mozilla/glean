@@ -497,10 +497,8 @@ pub fn validate_dynamic_label_in_memory(
         // but the `__other__` label is still used!`
         label = OTHER_LABEL;
         false
-    } else if label.len() > MAX_LABEL_LENGTH {
-        true
     } else {
-        false
+        label.len() > MAX_LABEL_LENGTH
     };
 
     if error {
