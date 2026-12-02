@@ -980,7 +980,7 @@ impl TimingDistributionMetric {
         }
         #[cfg(not(feature = "active"))] Default::default()
     }
-    pub fn accumulate_samples(&self, samples: Vec<i64>) -> () {
+    pub fn accumulate_samples(&self, samples: Vec<u64>) -> () {
         #[cfg(feature = "active")]
         unsafe {
             let this = self.clone_handle();
@@ -997,7 +997,7 @@ impl TimingDistributionMetric {
         }
         #[cfg(not(feature = "active"))] Default::default()
     }
-    pub fn accumulate_single_sample(&self, sample: i64) -> () {
+    pub fn accumulate_single_sample(&self, sample: u64) -> () {
         #[cfg(feature = "active")]
         unsafe {
             let this = self.clone_handle();
@@ -1089,7 +1089,7 @@ impl MemoryDistributionMetric {
         }
         #[cfg(not(feature = "active"))] Self { handle: 0 }
     }
-    pub fn accumulate(&self, sample: i64) -> () {
+    pub fn accumulate(&self, sample: u64) -> () {
         #[cfg(feature = "active")]
         unsafe {
             let this = self.clone_handle();
@@ -1106,7 +1106,7 @@ impl MemoryDistributionMetric {
         }
         #[cfg(not(feature = "active"))] Default::default()
     }
-    pub fn accumulate_samples(&self, samples: Vec<i64>) -> () {
+    pub fn accumulate_samples(&self, samples: Vec<u64>) -> () {
         #[cfg(feature = "active")]
         unsafe {
             let this = self.clone_handle();
@@ -1180,9 +1180,9 @@ impl CustomDistributionMetric {
 impl CustomDistributionMetric {
     pub fn new(
         meta: CommonMetricData,
-        range_min: i64,
-        range_max: i64,
-        bucket_count: i64,
+        range_min: u64,
+        range_max: u64,
+        bucket_count: u64,
         histogram_type: HistogramType,
     ) -> Self {
         #[cfg(feature = "active")]
@@ -1215,7 +1215,7 @@ impl CustomDistributionMetric {
         }
         #[cfg(not(feature = "active"))] Self { handle: 0 }
     }
-    pub fn accumulate_samples(&self, samples: Vec<i64>) -> () {
+    pub fn accumulate_samples(&self, samples: Vec<u64>) -> () {
         #[cfg(feature = "active")]
         unsafe {
             let this = self.clone_handle();
@@ -1232,7 +1232,7 @@ impl CustomDistributionMetric {
         }
         #[cfg(not(feature = "active"))] Default::default()
     }
-    pub fn accumulate_single_sample(&self, sample: i64) -> () {
+    pub fn accumulate_single_sample(&self, sample: u64) -> () {
         #[cfg(feature = "active")]
         unsafe {
             let this = self.clone_handle();
@@ -2179,7 +2179,7 @@ library_binding! {
     u64, samples : uniffi::RustBuffer, call_status : & mut ::uniffi::RustCallStatus) ->
     (); fn
     uniffi_glean_core_fn_method_timingdistributionmetric_accumulate_single_sample(handle
-    : u64, sample : i64, call_status : & mut ::uniffi::RustCallStatus) -> (); fn
+    : u64, sample : u64, call_status : & mut ::uniffi::RustCallStatus) -> (); fn
     uniffi_glean_core_fn_method_timingdistributionmetric_test_get_value(handle : u64,
     ping_name : uniffi::RustBuffer, call_status : & mut ::uniffi::RustCallStatus) ->
     uniffi::RustBuffer; fn
@@ -2191,7 +2191,7 @@ library_binding! {
     uniffi::RustBuffer, memory_unit : uniffi::RustBuffer, call_status : & mut
     ::uniffi::RustCallStatus) -> u64; fn
     uniffi_glean_core_fn_method_memorydistributionmetric_accumulate(handle : u64, sample
-    : i64, call_status : & mut ::uniffi::RustCallStatus) -> (); fn
+    : u64, call_status : & mut ::uniffi::RustCallStatus) -> (); fn
     uniffi_glean_core_fn_method_memorydistributionmetric_accumulate_samples(handle : u64,
     samples : uniffi::RustBuffer, call_status : & mut ::uniffi::RustCallStatus) -> (); fn
     uniffi_glean_core_fn_method_memorydistributionmetric_test_get_value(handle : u64,
@@ -2202,13 +2202,13 @@ library_binding! {
     u32; fn uniffi_glean_core_fn_clone_customdistributionmetric(handle : u64, call_status
     : & mut ::uniffi::RustCallStatus) -> u64; fn
     uniffi_glean_core_fn_constructor_customdistributionmetric_new(meta :
-    uniffi::RustBuffer, range_min : i64, range_max : i64, bucket_count : i64,
+    uniffi::RustBuffer, range_min : u64, range_max : u64, bucket_count : u64,
     histogram_type : uniffi::RustBuffer, call_status : & mut ::uniffi::RustCallStatus) ->
     u64; fn
     uniffi_glean_core_fn_method_customdistributionmetric_accumulate_samples(handle : u64,
     samples : uniffi::RustBuffer, call_status : & mut ::uniffi::RustCallStatus) -> (); fn
     uniffi_glean_core_fn_method_customdistributionmetric_accumulate_single_sample(handle
-    : u64, sample : i64, call_status : & mut ::uniffi::RustCallStatus) -> (); fn
+    : u64, sample : u64, call_status : & mut ::uniffi::RustCallStatus) -> (); fn
     uniffi_glean_core_fn_method_customdistributionmetric_test_get_value(handle : u64,
     ping_name : uniffi::RustBuffer, call_status : & mut ::uniffi::RustCallStatus) ->
     uniffi::RustBuffer; fn
