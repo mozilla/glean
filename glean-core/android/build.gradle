@@ -47,6 +47,7 @@ android {
         unitTests.all {
             testLogging {
                 showStandardStreams = true
+                exceptionFormat "full"
             }
 
             maxHeapSize = "1024m"

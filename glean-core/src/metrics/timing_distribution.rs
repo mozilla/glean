@@ -563,7 +563,7 @@ impl TimingDistributionMetric {
     /// # Returns
     ///
     /// The number of errors reported.
-    pub fn test_get_num_recorded_errors(&self, error: ErrorType) -> i32 {
+    pub fn test_get_num_recorded_errors(&self, error: ErrorType) -> u32 {
         crate::block_on_dispatcher();
 
         crate::core::with_glean(|glean| {
@@ -593,7 +593,7 @@ impl TimingDistributionMetric {
                     &metric.meta,
                     ErrorType::InvalidValue,
                     msg,
-                    Some(errors as i32),
+                    Some(errors as u32),
                 );
             }
 

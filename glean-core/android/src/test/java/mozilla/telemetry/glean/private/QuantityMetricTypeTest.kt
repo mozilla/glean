@@ -152,6 +152,6 @@ class QuantityMetricTypeTest {
         assertNull(quantityMetric.testGetValue("store1"))
 
         // Make sure that the errors have been recorded
-        assertEquals(1, quantityMetric.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
+        assertEquals(1u, quantityMetric.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
     }
 }

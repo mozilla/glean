@@ -75,7 +75,7 @@ class MemoryDistributionMetricTypeTest {
         // Check that the 1L fell into 1TB bucket
         assertEquals(1L, snapshot.values[((1L shl 40) - 1)])
         // Check that an error was recorded
-        assertEquals(1, metric.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
+        assertEquals(1u, metric.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
     }
 
     @Test

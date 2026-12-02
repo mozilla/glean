@@ -39,7 +39,7 @@ class RateMetricTypeTest {
         assertNull(rateMetric.testGetValue())
 
         rateMetric.addToNumerator(2)
-        rateMetric.addToDenominator(5)
+        rateMetric.addToDenominator(5u)
 
         // Check that the count was incremented and properly recorded.
         assertEquals(Rate(2, 5), rateMetric.testGetValue())
@@ -61,7 +61,7 @@ class RateMetricTypeTest {
         )
 
         rateMetric.addToNumerator(1)
-        rateMetric.addToDenominator(1)
+        rateMetric.addToDenominator(1u)
         assertNull(
             "rates must not be recorded if they are disabled",
             rateMetric.testGetValue(),
@@ -103,7 +103,7 @@ class RateMetricTypeTest {
         num1.addToNumerator(3)
         num2.addToNumerator(5)
 
-        denom.add(7)
+        denom.add(7u)
 
         assertEquals(Rate(3, 7), num1.testGetValue())
         assertEquals(Rate(5, 7), num2.testGetValue())

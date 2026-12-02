@@ -255,7 +255,7 @@ class TimingDistributionMetricTypeTest {
         )
 
         metric.stopAndAccumulate(GleanTimerId(1337UL))
-        assertEquals(1, metric.testGetNumRecordedErrors(ErrorType.INVALID_STATE))
+        assertEquals(1u, metric.testGetNumRecordedErrors(ErrorType.INVALID_STATE))
     }
 
     @Test

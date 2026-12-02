@@ -125,6 +125,6 @@ class StringMetricTypeTest {
 
         stringMetric.set("0123456789".repeat(26))
 
-        assertEquals(1, stringMetric.testGetNumRecordedErrors(ErrorType.INVALID_OVERFLOW))
+        assertEquals(1u, stringMetric.testGetNumRecordedErrors(ErrorType.INVALID_OVERFLOW))
     }
 }

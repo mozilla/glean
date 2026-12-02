@@ -36,9 +36,9 @@ class MainActivityTest {
         // work nicely in instrumented test. Just check the current value, increment
         // by one and make it the expected value.
         val expectedValue = if (GleanTestMetrics.counter.testGetValue() != null) {
-            GleanTestMetrics.counter.testGetValue()!! + 1
+            GleanTestMetrics.counter.testGetValue()!! + 1u
         } else {
-            1
+            1u
         }
 
         // Simulate a click on the button.

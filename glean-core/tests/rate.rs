@@ -28,10 +28,9 @@ fn rate_smoke() {
 
     // Adding a negative value errors.
     metric.add_to_numerator_sync(&glean, -1);
-    metric.add_to_denominator_sync(&glean, -1);
 
     assert_eq!(
-        Ok(2),
+        Ok(1),
         test_get_num_recorded_errors(&glean, metric.meta(), ErrorType::InvalidValue),
     );
 

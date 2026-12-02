@@ -84,10 +84,9 @@ struct StoredEvent {
     /// The monotonically-increasing execution counter.
     ///
     /// Included to allow sending of events across Glean restarts (bug 1716725).
-    /// Is i32 because it is stored in a CounterMetric.
     #[serde(default)]
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub execution_counter: Option<i32>,
+    pub execution_counter: Option<u32>,
 }
 
 /// This struct handles the in-memory and on-disk storage logic for events.
