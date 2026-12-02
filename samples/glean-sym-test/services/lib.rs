@@ -6,7 +6,7 @@
 /// Chosen empirically.
 /// If this crashes with `oom` increase it.
 #[global_allocator]
-static ALLOCATOR: local_allocator::Allocator::<256> = local_allocator::Allocator::new("services");
+static ALLOCATOR: local_allocator::Allocator<256> = local_allocator::Allocator::new("services");
 
 #[allow(clippy::all)] // Don't lint generated code.
 pub mod glean_metrics {
@@ -14,7 +14,7 @@ pub mod glean_metrics {
 }
 
 #[unsafe(no_mangle)]
-unsafe extern "C" fn record(amount: i32) {
+unsafe extern "C" fn record(amount: u32) {
     env_logger::init();
     let _ = &*glean_metrics::services_info;
     log::info!("Record invoked");
