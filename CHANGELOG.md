@@ -12,6 +12,7 @@
   * BREAKING CHANGE: Expose `max_recoverable_failures`, `max_wait_attempts` and `max_ping_body_size` as configurable options ([#3771](https://github.com/mozilla/glean/pull/3771))
   * The Glean Gradle plugin's metrics docs task works with the Gradle configuration cache and prints `glean_parser`'s output as it runs. A failed metrics code or docs generation now fails with the standard Gradle task error instead of a Glean-specific message
   * BREAKING CHANGE: Updated counter, denominator, and timespan metrics to use unsigned integer types where applicable ([#3826](https://github.com/mozilla/glean/pull/3826))
+  * BREAKING CHANGE: Updated `test_get_num_recorded_errors` to return an unsigned integer across all metric types ([#3826](https://github.com/mozilla/glean/pull/3826))
 * Rust
   * Expose `max_pending_pings_count` and `max_pending_pings_directory_size` as configuration options ([#3771](https://github.com/mozilla/glean/pull/3771))
 
