@@ -81,25 +81,4 @@ class CounterMetricTypeTests: XCTestCase {
         counterMetric.add(10)
         XCTAssertEqual(11, counterMetric.testGetValue("store2"))
     }
-
-    func testNegativeValuesAreNotCounted() {
-        let counterMetric = CounterMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "counter_metric",
-            sendInPings: ["store1", "store2"],
-            lifetime: .application,
-            disabled: false
-        ))
-
-        // Increment to 1 (initial value)
-        counterMetric.add()
-
-        // Check that the count was incremented
-        XCTAssertEqual(1, counterMetric.testGetValue("store1"))
-
-        counterMetric.add(-10)
-        // Check that count was NOT incremented.
-        XCTAssertEqual(1, counterMetric.testGetValue("store1"))
-        XCTAssertEqual(1, counterMetric.testGetNumRecordedErrors(.invalidValue))
-    }
 }

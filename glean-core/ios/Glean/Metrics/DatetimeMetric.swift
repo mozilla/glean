@@ -79,7 +79,7 @@ public final class DatetimeMetricType: Sendable {
     ///     * errorType: The type of error recorded.
     ///
     /// - returns: The number of errors recorded for the metric for the given error type.
-    public func testGetNumRecordedErrors(_ error: ErrorType) -> Int32 {
+    public func testGetNumRecordedErrors(_ error: ErrorType) -> UInt32 {
         inner.testGetNumRecordedErrors(error)
     }
 }

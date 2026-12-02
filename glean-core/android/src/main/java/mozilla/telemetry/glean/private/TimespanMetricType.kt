@@ -71,7 +71,7 @@ class TimespanMetricType constructor(
      *
      *  @param elapsed The elapsed time to record in nanoseconds
      */
-    fun setRawNanos(elapsed: Long) {
+    fun setRawNanos(elapsed: ULong) {
         Dispatchers.Delayed.launch {
             inner.setRawNanos(elapsed)
         }

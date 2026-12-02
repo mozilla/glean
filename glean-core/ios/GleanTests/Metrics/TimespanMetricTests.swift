@@ -111,7 +111,7 @@ class TimespanMetricTypeTests: XCTestCase {
             disabled: false
         ), .second
         )
-        let timespanNanos: Int64 = 6 * 1_000_000_000
+        let timespanNanos: UInt64 = 6 * 1_000_000_000
 
         metric.setRawNanos(timespanNanos)
         XCTAssertEqual(6, metric.testGetValue())
@@ -125,7 +125,7 @@ class TimespanMetricTypeTests: XCTestCase {
             lifetime: .application,
             disabled: false
         ), .second)
-        let timespanNanos: Int64 = 6 * 1_000_000_000
+        let timespanNanos: UInt64 = 6 * 1_000_000_000
 
         metric.setRawNanos(timespanNanos)
         XCTAssertEqual(6, metric.testGetValue())
@@ -143,7 +143,7 @@ class TimespanMetricTypeTests: XCTestCase {
             lifetime: .application,
             disabled: false
         ), .second)
-        let timespanNanos: Int64 = 6 * 1_000_000_000
+        let timespanNanos: UInt64 = 6 * 1_000_000_000
 
         metric.start()
         metric.stop()
@@ -162,7 +162,7 @@ class TimespanMetricTypeTests: XCTestCase {
             lifetime: .application,
             disabled: false
         ), .nanosecond)
-        let timespanNanos: Int64 = 6 * 1_000_000_000
+        let timespanNanos: UInt64 = 6 * 1_000_000_000
 
         metric.start()
         metric.setRawNanos(timespanNanos)

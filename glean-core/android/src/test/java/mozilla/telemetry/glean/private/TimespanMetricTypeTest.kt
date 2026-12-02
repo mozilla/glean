@@ -190,7 +190,7 @@ class TimespanMetricTypeTest {
 
     @Test
     fun `test setRawNanos`() {
-        val timespanNanos = 6 * 1000000000L
+        val timespanNanos = 6uL * 1000000000uL
 
         val metric = TimespanMetricType(
             CommonMetricData(
@@ -209,7 +209,7 @@ class TimespanMetricTypeTest {
 
     @Test
     fun `test setRawNanos followed by other API`() {
-        val timespanNanos = 6 * 1000000000L
+        val timespanNanos = 6uL * 1000000000uL
 
         val metric = TimespanMetricType(
             CommonMetricData(
@@ -232,7 +232,7 @@ class TimespanMetricTypeTest {
 
     @Test
     fun `setRawNanos does not overwrite value`() {
-        val timespanNanos = 6 * 1000000000L
+        val timespanNanos = 6uL * 1000000000uL
 
         val metric = TimespanMetricType(
             CommonMetricData(
@@ -256,7 +256,7 @@ class TimespanMetricTypeTest {
 
     @Test
     fun `setRawNanos does nothing when timer is running`() {
-        val timespanNanos = 1000000000L
+        val timespanNanos = 1000000000uL
 
         val metric = TimespanMetricType(
             CommonMetricData(

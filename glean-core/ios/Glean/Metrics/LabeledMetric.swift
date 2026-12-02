@@ -94,7 +94,7 @@ public final class LabeledMetricType<T: Sendable>: @unchecked Sendable {
     /// - parameters:
     ///     * errorType: The type of the error recorded.
     /// - returns: the number of errors recorded for the metric.
-    public func testGetNumRecordedErrors(_ errorType: ErrorType) -> Int32 {
+    public func testGetNumRecordedErrors(_ errorType: ErrorType) -> UInt32 {
         switch self.inner {
         case is LabeledCounter:
             return (self.inner as! LabeledCounter).testGetNumRecordedErrors(errorType)
