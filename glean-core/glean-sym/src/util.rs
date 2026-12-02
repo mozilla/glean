@@ -78,6 +78,7 @@ unsafe impl FfiConverter<crate::UniFfiTag> for types::CowString {
 forward_ffi_converter!(Option<String>);
 forward_ffi_converter!(Vec<String>);
 forward_ffi_converter!(Vec<i64>);
+forward_ffi_converter!(Vec<u64>);
 forward_ffi_converter!(Vec<types::CommonMetricData>);
 forward_ffi_converter!(Option<types::DistributionData>);
 forward_ffi_converter!(Option<types::Datetime>);
