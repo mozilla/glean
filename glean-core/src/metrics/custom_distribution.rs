@@ -145,8 +145,9 @@ impl CustomDistributionMetric {
             metric(hist)
         }
 
-        glean.storage().record_with(glean, &self.meta, |old_value| {
-            let hist = match self.histogram_type {
+        glean
+            .storage()
+            .record_with(glean, &self.meta, |old_value| match self.histogram_type {
                 HistogramType::Linear => {
                     let hist = if let Some(Metric::CustomDistributionLinear(hist)) = old_value {
                         hist
@@ -172,9 +173,7 @@ impl CustomDistributionMetric {
                     };
                     accumulate(samples, hist, Metric::CustomDistributionExponential)
                 }
-            };
-            hist
-        });
+            });
     }
 
     /// Gets the currently stored histogram.

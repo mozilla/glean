@@ -187,7 +187,6 @@ impl MemoryDistributionMetric {
             };
 
             for &sample in samples.iter() {
-                let sample = sample as u64;
                 let mut sample = self.memory_unit.as_bytes(sample);
                 if sample > MAX_BYTES {
                     num_too_log_samples += 1;
