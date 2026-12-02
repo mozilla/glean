@@ -322,7 +322,7 @@ import org.mozilla.yourApplication.GleanMetrics.Memory
 
 // Did this record a negative value?
 assertEquals(
-    0,
+    0u,
     Memory.heapAllocated.testGetNumRecordedErrors(ErrorType.INVALID_VALUE)
 )
 ```

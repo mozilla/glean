@@ -204,7 +204,7 @@ Gets the number of errors recorded for a given quantity metric.
 import org.mozilla.yourApplication.GleanMetrics.Display
 
 // Did it record an error due to a negative value?
-assertEquals(0, Display.width.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
+assertEquals(0u, Display.width.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
 ```
 </div>
 

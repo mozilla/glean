@@ -349,7 +349,7 @@ Gets the number of errors recorded for a given labeled custom distribution metri
 ```Kotlin
 import org.mozilla.yourApplication.GleanMetrics.Network
 
-assertEquals(0, Network.http3LateAckRatio.testGetNumRecordedErrors(ErrorType.INVALID_VALUE)
+assertEquals(0u, Network.http3LateAckRatio.testGetNumRecordedErrors(ErrorType.INVALID_VALUE)
 ```
 
 </div>

@@ -181,7 +181,7 @@ import org.mozilla.yourApplication.GleanMetrics.Article
 
 // Was the string truncated, and an error reported?
 assertEquals(
-    0,
+    0u,
     Article.content.testGetNumRecordedErrors(ErrorType.INVALID_OVERFLOW)
 )
 ```

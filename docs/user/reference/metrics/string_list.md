@@ -298,7 +298,7 @@ Gets the number of errors recorded for a given string list metric.
 import org.mozilla.yourApplication.GleanMetrics.Search
 
 assertEquals(
-    0,
+    0u,
     Search.engines.testGetNumRecordedErrors(ErrorType.INVALID_VALUE)
 )
 ```

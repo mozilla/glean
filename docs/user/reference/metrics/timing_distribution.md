@@ -835,7 +835,7 @@ import org.mozilla.yourApplication.GleanMetrics.Pages
 
 // Assert that no errors were recorded.
 assertEquals(
-    0,
+    0u,
     Pages.pageLoad.testGetNumRecordedErrors(ErrorType.INVALID_VALUE)
 )
 ```

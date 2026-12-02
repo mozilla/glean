@@ -296,7 +296,7 @@ Get number of errors recorded for a given datetime metric.
 import mozilla.telemetry.glean.testing.ErrorType
 import org.mozilla.yourApplication.GleanMetrics.Install
 
-assertEquals(0, Install.firstRun.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
+assertEquals(0u, Install.firstRun.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
 ```
 
 </div>

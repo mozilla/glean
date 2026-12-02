@@ -31,7 +31,7 @@ Increases the counter by a certain amount. If no amount is passed it defaults to
 import org.mozilla.yourApplication.GleanMetrics.Controls
 
 Controls.refreshPressed.add() // Adds 1 to the counter.
-Controls.refreshPressed.add(5) // Adds 5 to the counter.
+Controls.refreshPressed.add(5u) // Adds 5 to the counter.
 ```
 
 </div>
@@ -137,7 +137,7 @@ in Rust where it's required. `None` or no argument will default to the first val
 ```Kotlin
 import org.mozilla.yourApplication.GleanMetrics.Controls
 
-assertEquals(6, Controls.refreshPressed.testGetValue())
+assertEquals(6u, Controls.refreshPressed.testGetValue())
 ```
 
 </div>
@@ -226,7 +226,7 @@ Gets the number of errors recorded for a given counter metric.
 import org.mozilla.yourApplication.GleanMetrics.Controls
 
 assertEquals(
-    0,
+    0u,
     Controls.refreshPressed.testGetNumRecordedErrors(ErrorType.INVALID_VALUE)
 )
 ```
