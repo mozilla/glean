@@ -971,7 +971,7 @@ fn timing_distribution_truncation() {
             // A snapshot potentially includes buckets with a 0 count.
             // We can ignore them here.
             if value > 0 {
-                assert!((key as u64) < max_sample_time * unit.as_nanos(1));
+                assert!(key < max_sample_time * unit.as_nanos(1));
                 keys.insert(key);
                 recorded_values += 1;
             }
