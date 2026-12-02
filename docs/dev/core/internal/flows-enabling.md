@@ -1,7 +1,7 @@
 # Enabling and disabling flows
 
 This page describes how glean-core decides whether a flow instance opens, and how the controls
-that can switch a flow, or the events it is made of, on and off interact. For the user-facing
+that can switch a flow (or the events it is made of) on and off interact. For the user-facing
 behavior, see the Flows and `flows_enabled` Server Knob pages in the Glean book.
 
 ## The one decision point
@@ -19,9 +19,9 @@ anything.
 ```mermaid
 flowchart TD
     A["Entry event recorded<br/>(EventMetric::record_sync)"] --> B
-    B{"should_record()<br/>event not disabled<br/>(metrics_enabled or disabled),<br/>session not sampled out?"}
-    B -->|no| X1["Event not recorded.<br/>Nothing opens."]
-    B -->|yes| C
+    B{"should_record()<br/>event disabled<br/>(metrics_enabled or disabled),<br/>or session sampled out?"}
+    B -->|yes| X1["Event not recorded.<br/>Nothing opens."]
+    B -->|no| C
     C{"flows::lookup<br/>upload enabled, event in_session,<br/>and a session active?"}
     C -->|no| X2["No flow handling.<br/>Nothing opens or is tagged."]
     C -->|yes| D["flows::close_expired_for_event<br/>close timed-out instances"]
@@ -31,11 +31,11 @@ flowchart TD
     E -->|no| F
     F{"flows_enabled has<br/>a key for this flow?"}
     F -->|yes| G{"its value"}
-    F -->|no| H{"!disabled<br/>from flows.yaml"}
+    F -->|no| H{"disabled<br/>in flows.yaml"}
     G -->|true| O["Instance opens.<br/>Entry event is tagged with it."]
     G -->|false| X4["Nothing opens.<br/>Event recorded untagged."]
-    H -->|true| O
-    H -->|false| X4
+    H -->|false| O
+    H -->|true| X4
 ```
 
 This happens once per flow the event starts, so one event can open some flows and not others.

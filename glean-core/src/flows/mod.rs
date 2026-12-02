@@ -379,8 +379,10 @@ pub(crate) fn boundary_events_disabled<'a>(
 ) -> Vec<(&'a str, Vec<&'a str>)> {
     let mut disabled: Vec<(&str, Vec<&str>)> = metrics_enabled
         .iter()
-        .filter(|(_, enabled)| !**enabled)
-        .filter_map(|(event, _)| {
+        .filter_map(|(event, enabled)| {
+            if *enabled {
+                return None;
+            }
             let flows = registry.lookup(event)?;
             let mut names: Vec<&str> = flows
                 .starts
