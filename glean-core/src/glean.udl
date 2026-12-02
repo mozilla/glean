@@ -517,7 +517,7 @@ interface TimespanMetric {
 
     void cancel();
 
-    void set_raw_nanos(i64 elapsed);
+    void set_raw_nanos(u64 elapsed);
 
     u64? test_get_value(optional string? ping_name = null);
 
