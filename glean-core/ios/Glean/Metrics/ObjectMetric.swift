@@ -62,7 +62,7 @@ public final class ObjectMetricType<K: ObjectSerialize>: Sendable {
     ///     * errorType: The type of error recorded.
     ///
     /// - returns: The number of errors recorded for the metric for the given error type.
-    public func testGetNumRecordedErrors(_ errorType: ErrorType) -> Int32 {
+    public func testGetNumRecordedErrors(_ errorType: ErrorType) -> UInt32 {
         return self.inner.testGetNumRecordedErrors(errorType)
     }
 }
