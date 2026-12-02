@@ -196,7 +196,7 @@ Gets the number of errors recorded for a given boolean metric.
 import org.mozilla.yourApplication.GleanMetrics.Flags
 
 assertEquals(
-    0, Flags.a11yEnabled.testGetNumRecordedErrors(ErrorType.INVALID_VALUE)
+    0u, Flags.a11yEnabled.testGetNumRecordedErrors(ErrorType.INVALID_VALUE)
 )
 ```
 </div>

@@ -239,7 +239,7 @@ import org.mozilla.yourApplication.GleanMetrics.Stabilit
 
 // Were there any invalid labels?
 assertEquals(
-    0,
+    0u,
     Stability.crashCount.testGetNumRecordedErrors(ErrorType.INVALID_LABEL)
 )
 ```

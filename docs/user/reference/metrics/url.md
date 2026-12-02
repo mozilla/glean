@@ -223,8 +223,8 @@ Gets the number of errors recorded for a given counter metric.
 ```Kotlin
 import org.mozilla.yourApplication.GleanMetrics.Search
 
-assertEquals(0, Search.template.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
-assertEquals(0, Search.template.testGetNumRecordedErrors(ErrorType.INVALID_OVERFLOW))
+assertEquals(0u, Search.template.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
+assertEquals(0u, Search.template.testGetNumRecordedErrors(ErrorType.INVALID_OVERFLOW))
 ```
 
 </div>

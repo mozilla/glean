@@ -264,7 +264,7 @@ import mozilla.telemetry.glean.testing.ErrorType
 import org.mozilla.yourApplication.GleanMetrics.Views
 
 assertEquals(
-    0,
+    0u,
     Views.loginOpened.testGetNumRecordedErrors(ErrorType.INVALID_OVERFLOW)
 )
 ```

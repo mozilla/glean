@@ -395,7 +395,7 @@ import org.mozilla.yourApplication.GleanMetrics.Graphics
 
 /// Did the metric receive a negative value?
 assertEquals(
-    0,
+    0u,
     Graphics.checkerboardPeak.testGetNumRecordedErrors(ErrorType.INVALID_VALUE)
 )
 ```

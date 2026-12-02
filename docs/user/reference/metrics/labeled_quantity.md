@@ -210,11 +210,11 @@ Gets the number of errors recorded for a given label in a labeled quantity metri
 import org.mozilla.yourApplication.GleanMetrics.Gfx
 
 assertEquals(
-    0,
+    0u,
     Gfx.display["width"].testGetNumRecordedErrors(ErrorType.INVALID_VALUE)
 )
 assertEquals(
-    42,
+    42u,
     Gfx.display["height"].testGetNumRecordedErrors(ErrorType.INVALID_VALUE)
 )
 ```

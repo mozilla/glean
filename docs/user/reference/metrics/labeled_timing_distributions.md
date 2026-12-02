@@ -705,7 +705,7 @@ Gets the number of errors recorded for a given labeled timing distribution metri
 import org.mozilla.yourApplication.GleanMetrics.Devtools
 
 // Assert there were no negative values instrumented.
-assertEquals(0, Devtools.ColdToolboxOpenDelay.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
+assertEquals(0u, Devtools.ColdToolboxOpenDelay.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
 ```
 
 </div>

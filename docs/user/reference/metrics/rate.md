@@ -34,7 +34,7 @@ if (connectionHadError) {
     Network.httpConnectionError.addToNumerator(1)
 }
 
-Network.httpConnectionError.addToDenominator(1)
+Network.httpConnectionError.addToDenominator(1u)
 ```
 
 #### External Denominators
@@ -50,7 +50,7 @@ if (connectionHadError) {
     Network.httpConnectionError.addToNumerator(1)
 }
 
-Network.httpConnections.add(1)
+Network.httpConnections.add(1u)
 ```
 
 </div>
@@ -319,7 +319,7 @@ Glean.network.httpConnectionError.testGetValue()
 import org.mozilla.yourApplication.GleanMetrics.Network
 
 assertEquals(
-    0,
+    0u,
     Network.httpConnectionError.testGetNumRecordedErrors(ErrorType.INVALID_VALUE)
 )
 ```
