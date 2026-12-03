@@ -98,10 +98,6 @@ Glean.graphics.checkerboardPeak.accumulateSamples([23]);
 
 * Only non-negative values may be recorded (`>= 0`).
 
-#### Recorded errors
-
-* [`invalid_value`](../../user/metrics/error-reporting.md): If recording a negative value.
-
 ### `accumulateSingleSample`
 
 Accumulates one sample and appends it to the metric.

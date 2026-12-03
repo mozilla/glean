@@ -97,7 +97,6 @@ Glean.network.httpUploadBandwidth[httpVersion]
 
 #### Recorded Errors
 
-* [`invalid_value`](../../user/metrics/error-reporting.md): if recording a memory size that is negative or over 1 TB.
 {{#include ../../_includes/label-errors.md}}
 
 ## Testing API

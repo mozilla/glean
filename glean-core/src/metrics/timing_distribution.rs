@@ -305,9 +305,7 @@ impl TimingDistributionMetric {
     /// Accumulates the provided signed samples in the metric.
     ///
     /// This is required so that the platform-specific code can provide us with
-    /// 64 bit signed integers if no `u64` comparable type is available. This
-    /// will take care of filtering and reporting errors for any provided negative
-    /// sample.
+    /// 64 bit signed integers if no `u64` comparable type is available.
     ///
     /// Please note that this assumes that the provided samples are already in
     /// the "unit" declared by the instance of the metric type (e.g. if the
@@ -320,8 +318,7 @@ impl TimingDistributionMetric {
     ///
     /// ## Notes
     ///
-    /// Discards any negative value in `samples` and report an [`ErrorType::InvalidValue`]
-    /// for each of them. Reports an [`ErrorType::InvalidOverflow`] error for samples that
+    /// Reports an [`ErrorType::InvalidOverflow`] error for samples that
     /// are longer than `MAX_SAMPLE_TIME`.
     pub fn accumulate_samples(&self, samples: Vec<u64>) {
         let metric = self.clone();
@@ -333,9 +330,7 @@ impl TimingDistributionMetric {
     /// Precludes the need for a collection in the most common use case.
     ///
     /// Sign is required so that the platform-specific code can provide us with
-    /// a 64 bit signed integer if no `u64` comparable type is available. This
-    /// will take care of filtering and reporting errors for any provided negative
-    /// sample.
+    /// a 64 bit signed integer if no `u64` comparable type is available.
     ///
     /// Please note that this assumes that the provided sample is already in
     /// the "unit" declared by the instance of the metric type (e.g. if the
@@ -348,7 +343,6 @@ impl TimingDistributionMetric {
     ///
     /// ## Notes
     ///
-    /// Discards any negative value and reports an [`ErrorType::InvalidValue`].
     /// Reports an [`ErrorType::InvalidOverflow`] error if the sample is longer than
     /// `MAX_SAMPLE_TIME`.
     pub fn accumulate_single_sample(&self, sample: u64) {

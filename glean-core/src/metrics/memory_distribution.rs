@@ -144,9 +144,7 @@ impl MemoryDistributionMetric {
     /// Accumulates the provided signed samples in the metric.
     ///
     /// This is required so that the platform-specific code can provide us with
-    /// 64 bit signed integers if no `u64` comparable type is available. This
-    /// will take care of filtering and reporting errors for any provided negative
-    /// sample.
+    /// 64 bit signed integers if no `u64` comparable type is available.
     ///
     /// Please note that this assumes that the provided samples are already in
     /// the "unit" declared by the instance of the metric type (e.g. if the the
@@ -158,9 +156,6 @@ impl MemoryDistributionMetric {
     /// * `samples` - The vector holding the samples to be recorded by the metric.
     ///
     /// ## Notes
-    ///
-    /// Discards any negative value in `samples` and report an [`ErrorType::InvalidValue`]
-    /// for each of them.
     ///
     /// Values bigger than 1 Terabyte (2<sup>40</sup> bytes) are truncated
     /// and an [`ErrorType::InvalidValue`] error is recorded.

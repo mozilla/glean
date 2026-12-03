@@ -113,7 +113,6 @@ Glean.memory.heapAllocated.accumulate(bytes / 1024);
 
 #### Recorded errors
 
-* [`invalid_value`](../../user/metrics/error-reporting.md): If recording a negative memory size.
 * [`invalid_value`](../../user/metrics/error-reporting.md): If recording a size larger than 1 TB.
 
 ### `startBuffer`

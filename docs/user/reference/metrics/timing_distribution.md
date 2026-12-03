@@ -444,7 +444,6 @@ Glean.pages.pageLoad.accumulateSamples(samples);
 
 #### Recorded errors
 
-* [`invalid_value`](../../user/metrics/error-reporting.md): If recording a negative timespan.
 * [`invalid_state`](../../user/metrics/error-reporting.md): If a non-existing/stopped timer is stopped again.
 * [`invalid_overflow`](../../user/metrics/error-reporting.md): If recording a time longer than the maximum for the given unit.
 

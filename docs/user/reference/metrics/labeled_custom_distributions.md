@@ -113,7 +113,6 @@ Glean.network.http3LateAckRatio["pto"]
 
 #### Recorded Errors
 
-* [`invalid_value`](../../user/metrics/error-reporting.md): if recording any negative samples
 {{#include ../../_includes/label-errors.md}}
 
 ### `accumulateSingleSample`

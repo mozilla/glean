@@ -88,18 +88,11 @@ impl CustomDistributionMetric {
     /// Accumulates the provided signed samples in the metric.
     ///
     /// This is required so that the platform-specific code can provide us with
-    /// 64 bit signed integers if no `u64` comparable type is available. This
-    /// will take care of filtering and reporting errors for any provided negative
-    /// sample.
+    /// 64 bit signed integers if no `u64` comparable type is available.
     ///
     /// # Arguments
     ///
     /// - `samples` - The vector holding the samples to be recorded by the metric.
-    ///
-    /// ## Notes
-    ///
-    /// Discards any negative value in `samples` and report an [`ErrorType::InvalidValue`]
-    /// for each of them.
     pub fn accumulate_samples(&self, samples: Vec<u64>) {
         let metric = self.clone();
         crate::launch_with_glean(move |glean| metric.accumulate_samples_sync(glean, &samples))
@@ -114,11 +107,6 @@ impl CustomDistributionMetric {
     /// # Arguments
     ///
     /// - `sample` - The singular sample to be recorded by the metric.
-    ///
-    /// ## Notes
-    ///
-    /// Discards any negative value of `sample` and reports an
-    /// [`ErrorType::InvalidValue`].
     pub fn accumulate_single_sample(&self, sample: u64) {
         let metric = self.clone();
         crate::launch_with_glean(move |glean| metric.accumulate_samples_sync(glean, &[sample]))
@@ -133,8 +121,7 @@ impl CustomDistributionMetric {
             return;
         }
 
-        // Generic accumulation function to handle the different histogram types and count negative
-        // samples.
+        // Generic accumulation function to handle the different histogram types.
         fn accumulate<B: Bucketing, F>(samples: &[u64], mut hist: Histogram<B>, metric: F) -> Metric
         where
             F: Fn(Histogram<B>) -> Metric,
