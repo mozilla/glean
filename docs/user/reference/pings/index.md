@@ -255,13 +255,13 @@ import org.mozilla.yourApplication.GleanMetrics.Search
 import org.mozilla.yourApplication.GleanMetrics.Pings
 
 // Record some data.
-Search.defaultEngine.add(5);
+Search.defaultEngine.add(5u);
 
 // Instruct the ping API to validate the ping data.
 var validatorRun = false
 Pings.search.testBeforeNextSubmit { reason ->
     assertEquals(Pings.searchReasonCodes.performed, reason)
-    assertEquals(5, Search.defaultEngine.testGetValue())
+    assertEquals(5u, Search.defaultEngine.testGetValue())
     validatorRun = true
 }
 
