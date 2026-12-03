@@ -43,12 +43,7 @@ impl DenominatorMetric {
     ///
     /// # Arguments
     ///
-    /// * `glean` - The Glean instance this metric belongs to.
     /// * `amount` - The amount to increase by. Should be positive.
-    ///
-    /// ## Notes
-    ///
-    /// Logs an error if the `amount` is 0 or negative.
     pub fn add(&self, amount: u32) {
         let metric = self.clone();
         crate::launch_with_glean(move |glean| metric.add_sync(glean, amount))
@@ -65,7 +60,7 @@ impl DenominatorMetric {
                 glean,
                 self.meta(),
                 ErrorType::InvalidValue,
-                format!("Added zero value {}", amount),
+                "Added zero value: 0",
                 None,
             );
             return;

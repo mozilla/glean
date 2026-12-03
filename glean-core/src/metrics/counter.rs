@@ -2,11 +2,10 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-use std::cmp::Ordering;
 use std::sync::Arc;
 
 use crate::common_metric_data::{CommonMetricDataInternal, MetricLabel};
-use crate::error_recording::{record_error, test_get_num_recorded_errors, ErrorType};
+use crate::error_recording::{test_get_num_recorded_errors, ErrorType};
 use crate::metrics::Metric;
 use crate::metrics::MetricType;
 use crate::Glean;
@@ -62,24 +61,10 @@ impl CounterMetric {
             return;
         }
 
-        match amount.cmp(&0) {
-            // Leftover from when counter's value was an i32
-            Ordering::Less => {
-                record_error(
-                    glean,
-                    &self.meta,
-                    ErrorType::InvalidValue,
-                    format!("Added negative value {}", amount),
-                    None,
-                );
-                return;
-            }
-            Ordering::Equal => {
-                // Silently ignore.
-                return;
-            }
-            Ordering::Greater => (),
-        };
+        if amount == 0 {
+            // Silently ignore.
+            return;
+        }
 
         // Let's be defensive here:
         // The uploader tries to store a counter metric,
@@ -105,11 +90,7 @@ impl CounterMetric {
     ///
     /// # Arguments
     ///
-    /// * `amount` - The amount to increase by. Should be positive.
-    ///
-    /// ## Notes
-    ///
-    /// Logs an error if the `amount` is 0 or negative.
+    /// * `amount` - The amount to increase by. Must be positive.
     pub fn add(&self, amount: u32) {
         let metric = self.clone();
         crate::launch_with_glean(move |glean| metric.add_sync(glean, amount))

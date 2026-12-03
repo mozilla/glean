@@ -99,12 +99,7 @@ impl RateMetric {
     ///
     /// # Arguments
     ///
-    /// * `glean` - The Glean instance this metric belongs to.
     /// * `amount` - The amount to increase by. Should be non-negative.
-    ///
-    /// ## Notes
-    ///
-    /// Logs an error if the `amount` is negative.
     pub fn add_to_denominator(&self, amount: u32) {
         let metric = self.clone();
         crate::launch_with_glean(move |glean| metric.add_to_denominator_sync(glean, amount))

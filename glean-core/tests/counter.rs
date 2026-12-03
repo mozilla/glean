@@ -93,7 +93,7 @@ fn set_value_properly_sets_the_value_in_all_stores() {
 // Completely redundant with other tests.
 
 #[test]
-fn counters_must_not_increment_when_passed_zero_or_negative() {
+fn counters_must_not_increment_when_passed_zero() {
     let (glean, _t) = new_glean(None);
 
     let metric = CounterMetric::new(CommonMetricData {

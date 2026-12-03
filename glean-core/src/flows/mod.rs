@@ -1171,7 +1171,7 @@ mod test {
 
     #[test]
     fn stored_events_without_flows_deserialize_with_no_flows() {
-        let event: crate::event_database::RecordedEvent =
+        let event: RecordedEvent =
             serde_json::from_str(r#"{"timestamp": 0, "category": "app", "name": "opened"}"#)
                 .unwrap();
         assert!(event.flows.is_empty());
@@ -2440,7 +2440,7 @@ mod test {
     // glean.flows_not_started
     // -----------------------------------------------------------------------
 
-    fn not_started(glean: &Glean, flow: &str) -> Option<i32> {
+    fn not_started(glean: &Glean, flow: &str) -> Option<u32> {
         glean
             .additional_metrics
             .flows_not_started
