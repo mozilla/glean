@@ -218,7 +218,7 @@ dictionary ClientInfoMetrics {
     string? device_manufacturer = null;
     string? device_model = null;
     string? android_sdk_version = null;
-    i64? windows_build_number = null;
+    u64? windows_build_number = null;
 };
 
 dictionary AttributionMetrics {
@@ -592,7 +592,7 @@ interface LabeledQuantity {
 
     u32 test_get_num_recorded_errors(ErrorType error);
 
-    record<string, i64>? test_get_value(optional string? ping_name = null);
+    record<string, u64>? test_get_value(optional string? ping_name = null);
 };
 
 interface LabeledMemoryDistribution {
@@ -662,9 +662,9 @@ interface UuidMetric {
 interface QuantityMetric {
     constructor(CommonMetricData meta);
 
-    void set(i64 value);
+    void set(u64 value);
 
-    i64? test_get_value(optional string? ping_name = null);
+    u64? test_get_value(optional string? ping_name = null);
 
     u32 test_get_num_recorded_errors(ErrorType error);
 };
@@ -841,14 +841,14 @@ interface EventMetric {
 };
 
 dictionary Rate {
-    i32 numerator;
-    i32 denominator;
+    u32 numerator;
+    u32 denominator;
 };
 
 interface RateMetric {
     constructor(CommonMetricData meta);
 
-    void add_to_numerator(i32 amount);
+    void add_to_numerator(u32 amount);
 
     void add_to_denominator(u32 amount);
 
@@ -870,7 +870,7 @@ interface DenominatorMetric {
 interface NumeratorMetric {
     constructor(CommonMetricData meta);
 
-    void add_to_numerator(i32 amount);
+    void add_to_numerator(u32 amount);
 
     Rate? test_get_value(optional string? ping_name = null);
 

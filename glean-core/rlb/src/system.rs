@@ -137,17 +137,16 @@ pub fn get_os_version() -> String {
 
 #[cfg(target_os = "windows")]
 /// Returns the Windows build number, e.g. 22000
-pub fn get_windows_build_number() -> Option<i64> {
+pub fn get_windows_build_number() -> Option<u64> {
     match whatsys::windows_build_number() {
-        // Cast to i64 to work with QuantityMetric type
-        Some(i) => Some(i as i64),
+        Some(i) => Some(i),
         _ => None,
     }
 }
 
 #[cfg(not(target_os = "windows"))]
 /// Returns None, for non-Windows operating systems
-pub fn get_windows_build_number() -> Option<i64> {
+pub fn get_windows_build_number() -> Option<u64> {
     None
 }
 
