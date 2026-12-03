@@ -206,6 +206,7 @@ Glean.network.httpConnectionError.addToDenominator(1);
 
 #### Recorded errors
 
+* [`invalid_value`](../../user/metrics/error-reporting.md): If the denominator is incremented by 0.
 * [`invalid_type`](../../user/metrics/error-reporting.md): If a floating point or non-number value is given.
 
 #### Limits
