@@ -58,10 +58,6 @@ impl QuantityMetric {
     /// # Arguments
     ///
     /// * `value` - The value. Must be non-negative.
-    ///
-    /// ## Notes
-    ///
-    /// Logs an error if the `value` is negative.
     pub fn set(&self, value: u64) {
         let metric = self.clone();
         crate::launch_with_glean(move |glean| metric.set_sync(glean, value))
