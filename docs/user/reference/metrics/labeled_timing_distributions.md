@@ -603,10 +603,10 @@ import org.mozilla.yourApplication.GleanMetrics.Devtools
 
 // Usually you don't know the exact timing values,
 // but you do know how many samples there are:
-assertEquals(2, Devtools.ColdToolboxOpenDelay[toolboxId].testGetValue().count)
+assertEquals(2uL, Devtools.ColdToolboxOpenDelay[toolboxId].testGetValue().count)
 
 // ...and the lower bound of how long they all took:
-assertTrue(400 <= Devtools.ColdToolboxOpenDelay[toolboxId].testGetValue().sum)
+assertTrue(400uL <= Devtools.ColdToolboxOpenDelay[toolboxId].testGetValue().sum)
 ```
 
 </div>

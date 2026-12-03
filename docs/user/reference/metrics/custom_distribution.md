@@ -23,7 +23,7 @@ Accumulate the provided samples in the metric.
 ```Kotlin
 import org.mozilla.yourApplication.GleanMetrics.Graphics
 
-Graphics.checkerboardPeak.accumulateSamples([23])
+Graphics.checkerboardPeak.accumulateSamples([23uL])
 ```
 
 </div>
@@ -114,7 +114,7 @@ Accumulates one sample and appends it to the metric.
 ```Kotlin
 import org.mozilla.yourApplication.GleanMetrics.Graphics
 
-Graphics.checkerboardPeak.accumulateSingleSample(23)
+Graphics.checkerboardPeak.accumulateSingleSample(23uL)
 ```
 
 </div>
@@ -265,13 +265,13 @@ import org.mozilla.yourApplication.GleanMetrics.Graphics
 val snapshot = Graphics.checkerboardPeak.testGetValue()
 
 // Does the sum have the expected value?
-assertEquals(23, snapshot.sum)
+assertEquals(23uL, snapshot.sum)
 
 // Does the count have the expected value?
-assertEquals(1L, snapshot.count)
+assertEquals(1uL, snapshot.count)
 
 // Buckets are indexed by their lower bound.
-assertEquals(1L, snapshot.values[19])
+assertEquals(1uL, snapshot.values[19])
 ```
 
 </div>

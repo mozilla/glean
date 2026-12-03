@@ -710,11 +710,11 @@ import org.mozilla.yourApplication.GleanMetrics.Pages
 val snapshot = Pages.pageLoad.testGetValue()
 
 // Does the sum have the expected value?
-assertEquals(11, snapshot.sum)
+assertEquals(11uL, snapshot.sum)
 
 // Usually you don't know the exact timing values,
 // but how many should have been recorded.
-assertEquals(2L, snapshot.count)
+assertEquals(2uL, snapshot.count)
 ```
 
 </div>

@@ -21,8 +21,8 @@ Accumulate the provided samples in the metric.
 ```Kotlin
 import org.mozilla.yourApplication.GleanMetrics.Network
 
-Network.http3LateAckRatio["ack"].accumulateSamples(listOf((late_ack * 10000) / packets_tx))
-Network.http3LateAckRatio["pto"].accumulateSamples(listOf((pto_ack * 10000) / packets_tx))
+Network.http3LateAckRatio["ack"].accumulateSamples(listOf((late_ack * 10000uL) / packets_tx))
+Network.http3LateAckRatio["pto"].accumulateSamples(listOf((pto_ack * 10000uL) / packets_tx))
 ```
 
 </div>
@@ -127,8 +127,8 @@ Accumulates one sample and appends it to the metric.
 ```Kotlin
 import org.mozilla.yourApplication.GleanMetrics.Network
 
-Network.http3LateAckRatio["ack"].accumulateSingleSample((late_ack * 10000) / packets_tx)
-Network.http3LateAckRatio["pto"].accumulateSingleSample((pto_ack * 10000) / packets_tx)
+Network.http3LateAckRatio["ack"].accumulateSingleSample((late_ack * 10000uL) / packets_tx)
+Network.http3LateAckRatio["pto"].accumulateSingleSample((pto_ack * 10000uL) / packets_tx)
 ```
 
 </div>
@@ -239,13 +239,13 @@ in Rust where it's required. `None` or no argument will default to the first val
 import org.mozilla.yourApplication.GleanMetrics.Network
 
 // Assert the sum of all `ack` samples is 42.
-assertEquals(42, Network.http3LateAckRatio["ack"].testGetValue().sum)
+assertEquals(42uL, Network.http3LateAckRatio["ack"].testGetValue().sum)
 
 // Assert there's only the one sample
-assertEquals(1, Network.http3LateAckRatio["ack"].testGetValue().count)
+assertEquals(1uL, Network.http3LateAckRatio["ack"].testGetValue().count)
 
 // Buckets are indexed by their lower bound.
-assertEquals(1, Network.http3LateAckRatio["ack"].testGetValue().values[41])
+assertEquals(1uL, Network.http3LateAckRatio["ack"].testGetValue().values[41])
 ```
 
 </div>

@@ -26,7 +26,7 @@ import org.mozilla.yourApplication.GleanMetrics.Memory
 
 fun allocateMemory(nbytes: Int) {
     // ...
-    Memory.heapAllocated.accumulate(nbytes / 1024)
+    Memory.heapAllocated.accumulate(nbytes.toULong() / 1024uL)
 }
 ```
 
@@ -192,11 +192,11 @@ import org.mozilla.yourApplication.GleanMetrics.Memory
 val snapshot = Memory.heapAllocated.testGetValue()
 
 // Does the sum have the expected value?
-assertEquals(11, snapshot.sum)
+assertEquals(11uL, snapshot.sum)
 
 // Usually you don't know the exact memory values,
 // but how many should have been recorded.
-assertEquals(2L, snapshot.count)
+assertEquals(2uL, snapshot.count)
 ```
 
 </div>
