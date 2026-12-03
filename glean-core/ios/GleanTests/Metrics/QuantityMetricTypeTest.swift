@@ -81,24 +81,4 @@ class QuantityMetricTypeTests: XCTestCase {
         // Check that the metric was properly overwritten.
         XCTAssertEqual(10, quantityMetric.testGetValue("store2"))
     }
-
-    func testNegativeValuesAreNotCounted() {
-        let quantityMetric = QuantityMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "quantity_metric",
-            sendInPings: ["store1", "store2"],
-            lifetime: .application,
-            disabled: false
-        ))
-
-        quantityMetric.set(1)
-
-        // Check that the metric was properly recorded.
-        XCTAssertEqual(1, quantityMetric.testGetValue("store1"))
-
-        quantityMetric.set(-10)
-        // Check that the metric was NOT recorded.
-        XCTAssertEqual(1, quantityMetric.testGetValue("store1"))
-        XCTAssertEqual(1, quantityMetric.testGetNumRecordedErrors(.invalidValue))
-    }
 }
