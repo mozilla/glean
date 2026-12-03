@@ -4,7 +4,6 @@
 
 from glean import metrics
 from glean.metrics import Lifetime, CommonMetricData
-from glean import testing
 
 
 def test_the_api_saves_to_its_storage_engine():
