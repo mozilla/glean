@@ -443,11 +443,11 @@ class LabeledMetricTypeTest {
             subMetric = quantityMetric,
         )
 
-        labeledQuantityMetric["label1"].set(42)
-        labeledQuantityMetric["label2"].set(43)
+        labeledQuantityMetric["label1"].set(42uL)
+        labeledQuantityMetric["label2"].set(43uL)
 
-        assertEquals(42, labeledQuantityMetric["label1"].testGetValue()!!)
-        assertEquals(43, labeledQuantityMetric["label2"].testGetValue()!!)
+        assertEquals(42uL, labeledQuantityMetric["label1"].testGetValue()!!)
+        assertEquals(43uL, labeledQuantityMetric["label2"].testGetValue()!!)
     }
 
     @Test(expected = IllegalStateException::class)

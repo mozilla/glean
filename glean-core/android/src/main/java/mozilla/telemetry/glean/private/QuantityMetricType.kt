@@ -35,7 +35,7 @@ class QuantityMetricType {
      *
      * @param value The value to set. Must be non-negative.
      */
-    fun set(value: Long) {
+    fun set(value: ULong) {
         Dispatchers.Delayed.launch {
             if (this::inner.isInitialized) {
                 inner.set(value)
