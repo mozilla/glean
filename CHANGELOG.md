@@ -7,7 +7,7 @@
 * Android
   * BUGFIX: Ensure start/stop for a timing distribution don't throw an exception when called before initialize ([#3778](https://github.com/mozilla/glean/pull/3778))
   * Updated Kotlin to 2.5.0 ([#3827](https://github.com/mozilla/glean/pull/3827))
-  * Updated to Android Gradle Plugin 9.5.1 and Gradle 9.9.2 ([#3779](https://github.com/mozilla/glean/pull/3779), [#3801](https://github.com/mozilla/glean/pull/3801))
+  * Updated to Android Gradle Plugin 9.5.3 and Gradle 9.9.3 ([#3779](https://github.com/mozilla/glean/pull/3779), [#3832](https://github.com/mozilla/glean/pull/3832))
   * Updated Android SDK target to version 37. Apps using Glean now need to compile against Android SDK 37.2 or newer ([#3790](https://github.com/mozilla/glean/pull/3790))
   * BREAKING CHANGE: Expose `max_recoverable_failures`, `max_wait_attempts` and `max_ping_body_size` as configurable options ([#3771](https://github.com/mozilla/glean/pull/3771))
   * The Glean Gradle plugin's metrics docs task works with the Gradle configuration cache and prints `glean_parser`'s output as it runs. A failed metrics code or docs generation now fails with the standard Gradle task error instead of a Glean-specific message
