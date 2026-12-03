@@ -44,6 +44,10 @@ impl DenominatorMetric {
     /// # Arguments
     ///
     /// * `amount` - The amount to increase by. Should be positive.
+    ///
+    /// ## Notes
+    ///
+    /// Logs an `invalid_value` error if the `amount` is 0.
     pub fn add(&self, amount: u32) {
         let metric = self.clone();
         crate::launch_with_glean(move |glean| metric.add_sync(glean, amount))
