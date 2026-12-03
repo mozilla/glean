@@ -9,7 +9,6 @@ use serde_json::json;
 
 use glean_core::metrics::*;
 use glean_core::storage::StorageManager;
-use glean_core::{test_get_num_recorded_errors, ErrorType};
 use glean_core::{CommonMetricData, Lifetime};
 
 // Tests ported from glean-ac
