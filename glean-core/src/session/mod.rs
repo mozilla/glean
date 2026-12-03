@@ -476,8 +476,7 @@ pub(crate) fn read_session_event_seq(glean: &Glean) -> u64 {
 /// Persists the per-session event sequence counter.
 ///
 /// Should be called whenever the in-memory `event_seq` changes and persistence
-/// is required (i.e. on `session_transition_to_inactive`).  The cast from
-/// `u64` is lossless for any value below `i64::MAX`.
+/// is required (i.e. on `session_transition_to_inactive`).
 pub(crate) fn store_session_event_seq(glean: &Glean, seq: u64) {
     make_session_event_seq_metric().set_sync(glean, seq);
 }
