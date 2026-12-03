@@ -31,9 +31,9 @@ class CustomDistributionMetricType : HistogramBase {
 
     constructor(
         meta: CommonMetricData,
-        rangeMin: Long,
-        rangeMax: Long,
-        bucketCount: Long,
+        rangeMin: ULong,
+        rangeMax: ULong,
+        bucketCount: ULong,
         histogramType: HistogramType,
     ) {
         Dispatchers.Delayed.launch {
@@ -50,7 +50,7 @@ class CustomDistributionMetricType : HistogramBase {
      *
      * @param sample The singular sample to be recorded by the metric.
      */
-    fun accumulateSingleSample(sample: Long) {
+    fun accumulateSingleSample(sample: ULong) {
         Dispatchers.Delayed.launch {
             inner.accumulateSingleSample(sample)
         }
@@ -61,7 +61,7 @@ class CustomDistributionMetricType : HistogramBase {
      *
      * @param samples The list holding the samples to be recorded by the metric.
      */
-    override fun accumulateSamples(samples: List<Long>) {
+    override fun accumulateSamples(samples: List<ULong>) {
         Dispatchers.Delayed.launch {
             inner.accumulateSamples(samples)
         }

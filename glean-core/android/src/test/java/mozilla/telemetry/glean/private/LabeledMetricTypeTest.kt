@@ -625,11 +625,11 @@ class LabeledMetricTypeTest {
             subMetric = metric,
         )
 
-        labeledMetric["label1"].accumulate(1)
-        labeledMetric["label2"].accumulate(2)
+        labeledMetric["label1"].accumulate(1uL)
+        labeledMetric["label2"].accumulate(2uL)
 
-        val kb = 1024
-        assertEquals(1L * kb, labeledMetric["label1"].testGetValue()!!.sum)
-        assertEquals(2L * kb, labeledMetric["label2"].testGetValue()!!.sum)
+        val kb = 1024uL
+        assertEquals(1uL * kb, labeledMetric["label1"].testGetValue()!!.sum)
+        assertEquals(2uL * kb, labeledMetric["label2"].testGetValue()!!.sum)
     }
 }

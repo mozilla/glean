@@ -20,5 +20,5 @@ interface HistogramBase {
      *
      * @param samples the [List<Long>] holding the samples to be recorded by the metric.
      */
-    fun accumulateSamples(samples: List<Long>)
+    fun accumulateSamples(samples: List<ULong>)
 }
