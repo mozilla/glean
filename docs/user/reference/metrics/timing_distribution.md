@@ -335,7 +335,7 @@ Glean.pages.pageLoad.cancel(timerId);
 
 ### `accumulateSamples`
 
-Accumulates the provided signed samples in the metric.
+Accumulates the provided samples in the metric.
 This is required so that the platform-specific code can provide us with
 64 bit signed integers if no `u64` comparable type is available. This
 will take care of filtering and reporting errors for any provided negative
@@ -449,7 +449,7 @@ Glean.pages.pageLoad.accumulateSamples(samples);
 
 ### `accumulateSingleSample`
 
-Accumulates a single signed sample and appends it to the metric. Prefer this
+Accumulates a single sample and appends it to the metric. Prefer this
 for the common use case of having a single value to avoid having to pass
 a collection over a foreign language interface.
 

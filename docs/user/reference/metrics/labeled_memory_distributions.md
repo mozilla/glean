@@ -18,7 +18,7 @@ Accumulate the provided sample in the metric.
 ```Kotlin
 import org.mozilla.yourApplication.GleanMetrics.Memory
 
-Network.httpUploadBandwidth[http_version].accumulate(requestSize * 8uL / 1048576uL / sendTime.seconds)
+Network.httpUploadBandwidth[http_version].accumulate((requestSize * 8.0 / 1048576.0 / sendTime.seconds).toULong())
 ```
 
 </div>

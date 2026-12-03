@@ -94,10 +94,6 @@ Glean.graphics.checkerboardPeak.accumulateSamples([23]);
 
 {{#include ../../../shared/tab_footer.md}}
 
-#### Limits
-
-* Only non-negative values may be recorded (`>= 0`).
-
 ### `accumulateSingleSample`
 
 Accumulates one sample and appends it to the metric.
