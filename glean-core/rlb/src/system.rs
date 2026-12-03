@@ -139,7 +139,7 @@ pub fn get_os_version() -> String {
 /// Returns the Windows build number, e.g. 22000
 pub fn get_windows_build_number() -> Option<u64> {
     match whatsys::windows_build_number() {
-        Some(i) => Some(i),
+        Some(i) => Some(i as u64),
         _ => None,
     }
 }
