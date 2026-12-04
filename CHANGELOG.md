@@ -15,6 +15,7 @@
     * Updated counter, denominator, dual_labeled_counter, numerator, rate, quantity, timespan, custom, memory, and timing distribution, and all related labeled metrics to use unsigned integer types where applicable ([#3829](https://github.com/mozilla/glean/pull/3829), [#3833](https://github.com/mozilla/glean/pull/3833))
       * Counters now saturate at `u32::MAX` instead of `i32::MAX`
       * Python calls to relevant metrics that pass negative values will throw `ValueError`s
+      * Updated traits where appropriate ([#3834](https://github.com/mozilla/glean/pull/3834))
     * Updated `test_get_num_recorded_errors` to return an unsigned integer across all metric types ([#3829](https://github.com/mozilla/glean/pull/3829))
 * Rust
   * Expose `max_pending_pings_count` and `max_pending_pings_directory_size` as configuration options ([#3771](https://github.com/mozilla/glean/pull/3771))
