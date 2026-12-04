@@ -138,7 +138,7 @@ pub fn get_os_version() -> String {
 #[cfg(target_os = "windows")]
 /// Returns the Windows build number, e.g. 22000
 pub fn get_windows_build_number() -> Option<u64> {
-    whatsys::windows_build_number().map(u64::from)
+    whatsys::windows_build_number().map(|i| i as u64)
 }
 
 #[cfg(not(target_os = "windows"))]
