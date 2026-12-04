@@ -44,7 +44,7 @@ class TimespanMetricTypeTest {
         metric.stop()
 
         // Check that data was properly recorded.
-        assertTrue(metric.testGetValue()!! >= 0)
+        assertTrue(metric.testGetValue()!! >= 0u)
     }
 
     @Test
@@ -99,7 +99,7 @@ class TimespanMetricTypeTest {
             "The API should not record a counter if metric is cancelled",
             metric.testGetValue(),
         )
-        assertEquals(1, metric.testGetNumRecordedErrors(ErrorType.INVALID_STATE))
+        assertEquals(1u, metric.testGetNumRecordedErrors(ErrorType.INVALID_STATE))
     }
 
     @Test
@@ -136,7 +136,7 @@ class TimespanMetricTypeTest {
         metric.stop()
 
         // Check that data was properly recorded in the second ping.
-        assertTrue(metric.testGetValue("store2")!! >= 0)
+        assertTrue(metric.testGetValue("store2")!! >= 0u)
     }
 
     @Test
@@ -159,8 +159,8 @@ class TimespanMetricTypeTest {
         metric.stop()
 
         // Check that data was properly recorded in the second ping.
-        assertTrue(metric.testGetValue("store2")!! >= 0)
-        assertEquals(1, metric.testGetNumRecordedErrors(ErrorType.INVALID_STATE))
+        assertTrue(metric.testGetValue("store2")!! >= 0u)
+        assertEquals(1u, metric.testGetNumRecordedErrors(ErrorType.INVALID_STATE))
     }
 
     @Test
@@ -190,7 +190,7 @@ class TimespanMetricTypeTest {
 
     @Test
     fun `test setRawNanos`() {
-        val timespanNanos = 6 * 1000000000L
+        val timespanNanos = 6uL * 1000000000uL
 
         val metric = TimespanMetricType(
             CommonMetricData(
@@ -204,12 +204,12 @@ class TimespanMetricTypeTest {
         )
 
         metric.setRawNanos(timespanNanos)
-        assertEquals(6, metric.testGetValue()!!)
+        assertEquals(6uL, metric.testGetValue()!!)
     }
 
     @Test
     fun `test setRawNanos followed by other API`() {
-        val timespanNanos = 6 * 1000000000L
+        val timespanNanos = 6uL * 1000000000uL
 
         val metric = TimespanMetricType(
             CommonMetricData(
@@ -223,16 +223,16 @@ class TimespanMetricTypeTest {
         )
 
         metric.setRawNanos(timespanNanos)
-        assertEquals(6, metric.testGetValue()!!)
+        assertEquals(6uL, metric.testGetValue()!!)
 
         metric.start()
         metric.stop()
-        assertEquals(6, metric.testGetValue()!!)
+        assertEquals(6uL, metric.testGetValue()!!)
     }
 
     @Test
     fun `setRawNanos does not overwrite value`() {
-        val timespanNanos = 6 * 1000000000L
+        val timespanNanos = 6uL * 1000000000uL
 
         val metric = TimespanMetricType(
             CommonMetricData(
@@ -256,7 +256,7 @@ class TimespanMetricTypeTest {
 
     @Test
     fun `setRawNanos does nothing when timer is running`() {
-        val timespanNanos = 1000000000L
+        val timespanNanos = 1000000000uL
 
         val metric = TimespanMetricType(
             CommonMetricData(
@@ -306,7 +306,7 @@ class TimespanMetricTypeTest {
         assertTrue("Test value must match", testValue)
 
         // Check that data was properly recorded.
-        assertTrue("Metric value must be greater than zero", metric.testGetValue()!! >= 0)
+        assertTrue("Metric value must be greater than zero", metric.testGetValue()!! >= 0u)
     }
 
     @Test
@@ -338,7 +338,7 @@ class TimespanMetricTypeTest {
         val res = testFunc()
         assertEquals("Test value must match", 17, res)
 
-        assertTrue("Metric value must be greater than zero", metric.testGetValue()!! >= 0)
+        assertTrue("Metric value must be greater than zero", metric.testGetValue()!! >= 0u)
     }
 
     @Test

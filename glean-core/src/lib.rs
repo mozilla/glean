@@ -666,7 +666,7 @@ fn initialize_inner(
                 // This needs to be recorded before the health ping is submitted, as it is sent in that ping.
                 if overflow_count > 0 {
                     glean_metrics::error::preinit_tasks_overflow
-                        .add_sync(glean, overflow_count as i32);
+                        .add_sync(glean, overflow_count as u32);
                 }
 
                 // Now that Glean is initialized, we can capture the directory info from the pre_init phase and send

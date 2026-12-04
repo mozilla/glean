@@ -354,7 +354,7 @@ where
     /// # Returns
     ///
     /// The number of errors reported.
-    pub fn test_get_num_recorded_errors(&self, error: ErrorType) -> i32 {
+    pub fn test_get_num_recorded_errors(&self, error: ErrorType) -> u32 {
         crate::block_on_dispatcher();
         crate::core::with_glean(|glean| {
             test_get_num_recorded_errors(glean, self.submetric.meta(), error).unwrap_or(0)
@@ -497,10 +497,8 @@ pub fn validate_dynamic_label_in_memory(
         // but the `__other__` label is still used!`
         label = OTHER_LABEL;
         false
-    } else if label.len() > MAX_LABEL_LENGTH {
-        true
     } else {
-        false
+        label.len() > MAX_LABEL_LENGTH
     };
 
     if error {

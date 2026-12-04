@@ -1745,7 +1745,7 @@ mod test {
 
         // Verify that the correct number of deleted pings was recorded
         assert_eq!(
-            (n - count_quota) as i32,
+            (n - count_quota) as u32,
             upload_manager
                 .upload_metrics
                 .deleted_pings_after_quota_hit
@@ -1753,7 +1753,7 @@ mod test {
                 .unwrap()
         );
         assert_eq!(
-            n as i32,
+            n as u32,
             upload_manager
                 .upload_metrics
                 .pending_pings
@@ -1830,7 +1830,7 @@ mod test {
 
         // Verify that the correct number of deleted pings was recorded
         assert_eq!(
-            (n - expected_number_of_pings) as i32,
+            (n - expected_number_of_pings) as u32,
             upload_manager
                 .upload_metrics
                 .deleted_pings_after_quota_hit
@@ -1838,7 +1838,7 @@ mod test {
                 .unwrap()
         );
         assert_eq!(
-            n as i32,
+            n as u32,
             upload_manager
                 .upload_metrics
                 .pending_pings
@@ -1847,7 +1847,7 @@ mod test {
         );
         // Verify the labeled deletion counter attributes deletions to size_quota
         assert_eq!(
-            (n - expected_number_of_pings) as i32,
+            (n - expected_number_of_pings) as u32,
             upload_manager
                 .upload_metrics
                 .pending_pings_deleted
@@ -1930,7 +1930,7 @@ mod test {
 
         // Verify that the correct number of deleted pings was recorded
         assert_eq!(
-            (n - expected_number_of_pings) as i32,
+            (n - expected_number_of_pings) as u32,
             upload_manager
                 .upload_metrics
                 .deleted_pings_after_quota_hit
@@ -1938,7 +1938,7 @@ mod test {
                 .unwrap()
         );
         assert_eq!(
-            n as i32,
+            n as u32,
             upload_manager
                 .upload_metrics
                 .pending_pings
@@ -1947,7 +1947,7 @@ mod test {
         );
         // Verify the labeled deletion counter attributes deletions to count_quota
         assert_eq!(
-            (n - expected_number_of_pings) as i32,
+            (n - expected_number_of_pings) as u32,
             upload_manager
                 .upload_metrics
                 .pending_pings_deleted

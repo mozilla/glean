@@ -194,6 +194,6 @@ class StringListMetricTypeTest {
         val snapshot = stringListMetric.testGetValue("store1")!!
         assertEquals(100, snapshot.size)
 
-        assertEquals(1, stringListMetric.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
+        assertEquals(1u, stringListMetric.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
     }
 }

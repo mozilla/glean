@@ -176,7 +176,7 @@ Gets the number of errors recorded for a given text metric.
 import org.mozilla.yourApplication.GleanMetrics.Party
 
 assertEquals(
-    0,
+    0u,
     Party.balloons.testGetNumRecordedErrors(ErrorType.INVALID_VALUE)
 )
 ```

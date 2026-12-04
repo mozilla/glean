@@ -439,7 +439,7 @@ class GleanTest {
         resetGlean(clearStores = false)
 
         // Verify that the callback was executed by testing for the correct value
-        assertEquals("Value must match", 3, counterMetric.testGetValue())
+        assertEquals("Value must match", 3u, counterMetric.testGetValue())
     }
 
     @Test

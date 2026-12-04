@@ -230,7 +230,7 @@ Gets the number of errors recorded for a given labeled custom distribution metri
 import org.mozilla.yourApplication.GleanMetrics.Network
 
 // Assert there were no negative or overlarge values instrumented.
-assertEquals(0, Network.httpUploadBandwidth.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
+assertEquals(0u, Network.httpUploadBandwidth.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
 ```
 
 </div>

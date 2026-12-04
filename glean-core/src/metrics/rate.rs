@@ -99,39 +99,25 @@ impl RateMetric {
     ///
     /// # Arguments
     ///
-    /// * `glean` - The Glean instance this metric belongs to.
     /// * `amount` - The amount to increase by. Should be non-negative.
-    ///
-    /// ## Notes
-    ///
-    /// Logs an error if the `amount` is negative.
-    pub fn add_to_denominator(&self, amount: i32) {
+    pub fn add_to_denominator(&self, amount: u32) {
         let metric = self.clone();
         crate::launch_with_glean(move |glean| metric.add_to_denominator_sync(glean, amount))
     }
 
     #[doc(hidden)]
-    pub fn add_to_denominator_sync(&self, glean: &Glean, amount: i32) {
+    pub fn add_to_denominator_sync(&self, glean: &Glean, amount: u32) {
         if !self.should_record(glean) {
-            return;
-        }
-
-        if amount < 0 {
-            record_error(
-                glean,
-                &self.meta,
-                ErrorType::InvalidValue,
-                format!("Added negative value {} to denominator", amount),
-                None,
-            );
             return;
         }
 
         glean
             .storage()
             .record_with(glean, &self.meta, |old_value| match old_value {
-                Some(Metric::Rate(num, den)) => Metric::Rate(num, den.saturating_add(amount)),
-                _ => Metric::Rate(0, amount),
+                Some(Metric::Rate(num, den)) => {
+                    Metric::Rate(num, den.saturating_add(amount as i32))
+                }
+                _ => Metric::Rate(0, amount as i32),
             });
     }
 
@@ -168,7 +154,7 @@ impl RateMetric {
     /// # Returns
     ///
     /// The number of errors reported.
-    pub fn test_get_num_recorded_errors(&self, error: ErrorType) -> i32 {
+    pub fn test_get_num_recorded_errors(&self, error: ErrorType) -> u32 {
         crate::block_on_dispatcher();
 
         crate::core::with_glean(|glean| {

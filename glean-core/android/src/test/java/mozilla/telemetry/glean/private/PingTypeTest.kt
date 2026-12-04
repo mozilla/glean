@@ -73,12 +73,12 @@ class PingTypeTest {
         )
 
         counter.add()
-        assertEquals(1, counter.testGetValue())
+        assertEquals(1u, counter.testGetValue())
 
         var callbackWasCalled = false
         customPing.testBeforeNextSubmit { reason ->
             assertNull(reason)
-            assertEquals(1, counter.testGetValue())
+            assertEquals(1u, counter.testGetValue())
             callbackWasCalled = true
         }
 
@@ -144,7 +144,7 @@ class PingTypeTest {
         )
 
         counter.add()
-        assertEquals(1, counter.testGetValue())
+        assertEquals(1u, counter.testGetValue())
 
         var job = customPing.testBeforeNextSubmit { _ ->
             assertTrue(true)
@@ -200,7 +200,7 @@ class PingTypeTest {
         )
 
         counter.add()
-        assertEquals(1, counter.testGetValue())
+        assertEquals(1u, counter.testGetValue())
 
         customPing.submit()
         // Trigger worker task to upload the pings in the background
@@ -252,7 +252,7 @@ class PingTypeTest {
         )
 
         counter.add()
-        assertEquals(1, counter.testGetValue())
+        assertEquals(1u, counter.testGetValue())
 
         customPing.submit()
         // Trigger worker task to upload the pings in the background
@@ -304,7 +304,7 @@ class PingTypeTest {
         )
 
         counter.add()
-        assertEquals(1, counter.testGetValue())
+        assertEquals(1u, counter.testGetValue())
 
         customPing.submit()
         // Trigger worker task to upload the pings in the background
@@ -357,7 +357,7 @@ class PingTypeTest {
         )
 
         counter.add()
-        assertEquals(1, counter.testGetValue())
+        assertEquals(1u, counter.testGetValue())
 
         assertEquals("alpha-beta-gamma-delta", Glean.testGetExperimentationId())
 

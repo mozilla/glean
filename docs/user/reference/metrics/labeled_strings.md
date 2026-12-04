@@ -210,7 +210,7 @@ import org.mozilla.yourApplication.GleanMetrics.Login
 
 // Were there any invalid labels?
 assertEquals(
-    0,
+    0u,
     Login.errorsByStage.testGetNumRecordedErrors(ErrorType.INVALID_LABEL)
 )
 ```

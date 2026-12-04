@@ -45,12 +45,12 @@ class CounterMetricTypeTest {
         counterMetric.add()
 
         // Check that the count was incremented and properly recorded.
-        assertEquals(1, counterMetric.testGetValue())
+        assertEquals(1u, counterMetric.testGetValue())
 
-        counterMetric.add(10)
+        counterMetric.add(10u)
         // Check that count was incremented and properly recorded.  This second call will check
         // calling add() with 10 to test increment by other amount
-        assertEquals(11, counterMetric.testGetValue())
+        assertEquals(11u, counterMetric.testGetValue())
     }
 
     @Test
@@ -108,36 +108,11 @@ class CounterMetricTypeTest {
         counterMetric.add()
 
         // Check that the count was incremented and properly recorded for the second ping.
-        assertEquals(1, counterMetric.testGetValue("store2"))
+        assertEquals(1u, counterMetric.testGetValue("store2"))
 
-        counterMetric.add(10)
+        counterMetric.add(10u)
         // Check that count was incremented and properly recorded for the second ping.
         // This second call will check calling add() with 10 to test increment by other amount
-        assertEquals(11, counterMetric.testGetValue("store2"))
-    }
-
-    @Test
-    fun `negative values are not counted`() {
-        // Define a 'counterMetric' counter metric, which will be stored in "store1"
-        val counterMetric = CounterMetricType(
-            CommonMetricData(
-                disabled = false,
-                category = "telemetry",
-                lifetime = Lifetime.APPLICATION,
-                name = "counter_metric",
-                sendInPings = listOf("store1"),
-            ),
-        )
-
-        // Increment to 1 (initial value)
-        counterMetric.add()
-
-        // Check that the count was incremented
-        assertEquals(1, counterMetric.testGetValue("store1"))
-
-        counterMetric.add(-10)
-        // Check that count was NOT incremented.
-        assertEquals(1, counterMetric.testGetValue("store1"))
-        assertEquals(1, counterMetric.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
+        assertEquals(11u, counterMetric.testGetValue("store2"))
     }
 }

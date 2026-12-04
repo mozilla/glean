@@ -117,7 +117,7 @@ pub enum Metric {
     /// A boolean metric. See [`BooleanMetric`] for more information.
     Boolean(bool),
     /// A counter metric. See [`CounterMetric`] for more information.
-    Counter(i32),
+    Counter(u32),
     /// A custom distribution with precomputed exponential bucketing.
     /// See [`CustomDistributionMetric`] for more information.
     CustomDistributionExponential(Histogram<PrecomputedExponential>),
