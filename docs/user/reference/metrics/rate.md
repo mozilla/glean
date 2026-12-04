@@ -31,7 +31,7 @@ Numerators and denominators need to be counted individually.
 import org.mozilla.yourApplication.GleanMetrics.Network
 
 if (connectionHadError) {
-    Network.httpConnectionError.addToNumerator(1)
+    Network.httpConnectionError.addToNumerator(1u)
 }
 
 Network.httpConnectionError.addToDenominator(1u)
@@ -47,7 +47,7 @@ adding to the denominator must be done through the denominator's
 import org.mozilla.yourApplication.GleanMetrics.Network
 
 if (connectionHadError) {
-    Network.httpConnectionError.addToNumerator(1)
+    Network.httpConnectionError.addToNumerator(1u)
 }
 
 Network.httpConnections.add(1u)
@@ -206,7 +206,7 @@ Glean.network.httpConnectionError.addToDenominator(1);
 
 #### Recorded errors
 
-* [`invalid_value`](../../user/metrics/error-reporting.md): If either numerator or denominator is incremented by a negative value.
+* [`invalid_value`](../../user/metrics/error-reporting.md): If the denominator is incremented by 0.
 * [`invalid_type`](../../user/metrics/error-reporting.md): If a floating point or non-number value is given.
 
 #### Limits
@@ -230,7 +230,7 @@ in Rust where it's required. `None` or no argument will default to the first val
 ```Kotlin
 import org.mozilla.yourApplication.GleanMetrics.Network
 
-assertEquals(Rate(1, 1), Network.httpConnectionError.testGetValue())
+assertEquals(Rate(1u, 1u), Network.httpConnectionError.testGetValue())
 ```
 
 </div>

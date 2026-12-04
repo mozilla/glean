@@ -42,15 +42,15 @@ class QuantityMetricTypeTest {
 
         // Add to the quantity a couple of times.
         // calling add() without parameters to test increment by 1.
-        quantityMetric.set(1L)
+        quantityMetric.set(1uL)
 
         // Check that the count was incremented and properly recorded.
-        assertEquals(1L, quantityMetric.testGetValue())
+        assertEquals(1uL, quantityMetric.testGetValue())
 
-        quantityMetric.set(10L)
+        quantityMetric.set(10uL)
         // Check that count was incremented and properly recorded.  This second call will check
         // calling add() with 10 to test increment by other amount
-        assertEquals(10L, quantityMetric.testGetValue())
+        assertEquals(10uL, quantityMetric.testGetValue())
     }
 
     @Test
@@ -68,7 +68,7 @@ class QuantityMetricTypeTest {
         )
 
         // Attempt to increment the quantity
-        quantityMetric.set(1L)
+        quantityMetric.set(1uL)
         // Check that nothing was recorded.
         assertNull(
             "Quantities must not be recorded if they are disabled",
@@ -91,7 +91,7 @@ class QuantityMetricTypeTest {
         )
 
         // Attempt to store the quantity.
-        quantityMetric.set(1L)
+        quantityMetric.set(1uL)
         // Check that nothing was recorded.
         assertNull(
             "Quantities must not be recorded if they are disabled",
@@ -126,32 +126,11 @@ class QuantityMetricTypeTest {
             ),
         )
 
-        quantityMetric.set(1L)
+        quantityMetric.set(1uL)
 
-        assertEquals(1L, quantityMetric.testGetValue("store2"))
+        assertEquals(1uL, quantityMetric.testGetValue("store2"))
 
-        quantityMetric.set(10L)
-        assertEquals(10L, quantityMetric.testGetValue("store2"))
-    }
-
-    @Test
-    fun `negative values are not recorded`() {
-        // Define a 'quantityMetric' quantity metric, which will be stored in "store1"
-        val quantityMetric = QuantityMetricType(
-            CommonMetricData(
-                disabled = false,
-                category = "telemetry",
-                lifetime = Lifetime.APPLICATION,
-                name = "quantity_metric",
-                sendInPings = listOf("store1"),
-            ),
-        )
-
-        quantityMetric.set(-10L)
-        // Check that quantity was NOT recorded
-        assertNull(quantityMetric.testGetValue("store1"))
-
-        // Make sure that the errors have been recorded
-        assertEquals(1u, quantityMetric.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
+        quantityMetric.set(10uL)
+        assertEquals(10uL, quantityMetric.testGetValue("store2"))
     }
 }

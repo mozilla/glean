@@ -28,7 +28,7 @@ class RateMetricType(
      *
      * @param amount The amount to increase by. Should be non-negative.
      */
-    fun addToNumerator(amount: Int) {
+    fun addToNumerator(amount: UInt) {
         Dispatchers.Delayed.launch {
             inner.addToNumerator(amount)
         }

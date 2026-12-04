@@ -129,7 +129,7 @@ pub enum Metric {
     /// An experiment metric. See `ExperimentMetric` for more information.
     Experiment(recorded_experiment::RecordedExperiment),
     /// A quantity metric. See [`QuantityMetric`] for more information.
-    Quantity(i64),
+    Quantity(u64),
     /// A string metric. See [`StringMetric`] for more information.
     String(String),
     /// A string list metric. See [`StringListMetric`] for more information.
@@ -147,7 +147,7 @@ pub enum Metric {
     /// serialization. This type has no underlying implementation anymore.
     Jwe(String),
     /// A rate metric. See [`RateMetric`] for more information.
-    Rate(i32, i32),
+    Rate(u32, u32),
     /// A URL metric. See [`UrlMetric`] for more information.
     Url(String),
     /// A Text metric. See [`TextMetric`] for more information.

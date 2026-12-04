@@ -842,7 +842,7 @@ impl QuantityMetric {
         }
         #[cfg(not(feature = "active"))] Self { handle: 0 }
     }
-    pub fn set(&self, value: i64) -> () {
+    pub fn set(&self, value: u64) -> () {
         #[cfg(feature = "active")]
         unsafe {
             let this = self.clone_handle();
@@ -859,7 +859,7 @@ impl QuantityMetric {
         }
         #[cfg(not(feature = "active"))] Default::default()
     }
-    pub fn test_get_value(&self, ping_name: Option<String>) -> Option<i64> {
+    pub fn test_get_value(&self, ping_name: Option<String>) -> Option<u64> {
         #[cfg(feature = "active")]
         unsafe {
             let this = self.clone_handle();
@@ -1515,7 +1515,7 @@ impl RateMetric {
         }
         #[cfg(not(feature = "active"))] Self { handle: 0 }
     }
-    pub fn add_to_numerator(&self, amount: i32) -> () {
+    pub fn add_to_numerator(&self, amount: u32) -> () {
         #[cfg(feature = "active")]
         unsafe {
             let this = self.clone_handle();
@@ -1709,7 +1709,7 @@ impl NumeratorMetric {
         }
         #[cfg(not(feature = "active"))] Self { handle: 0 }
     }
-    pub fn add_to_numerator(&self, amount: i32) -> () {
+    pub fn add_to_numerator(&self, amount: u32) -> () {
         #[cfg(feature = "active")]
         unsafe {
             let this = self.clone_handle();
@@ -2157,7 +2157,7 @@ library_binding! {
     ::uniffi::RustCallStatus) -> u64; fn
     uniffi_glean_core_fn_constructor_quantitymetric_new(meta : uniffi::RustBuffer,
     call_status : & mut ::uniffi::RustCallStatus) -> u64; fn
-    uniffi_glean_core_fn_method_quantitymetric_set(handle : u64, value : i64, call_status
+    uniffi_glean_core_fn_method_quantitymetric_set(handle : u64, value : u64, call_status
     : & mut ::uniffi::RustCallStatus) -> (); fn
     uniffi_glean_core_fn_method_quantitymetric_test_get_value(handle : u64, ping_name :
     uniffi::RustBuffer, call_status : & mut ::uniffi::RustCallStatus) ->
@@ -2244,7 +2244,7 @@ library_binding! {
     ::uniffi::RustCallStatus) -> u64; fn
     uniffi_glean_core_fn_constructor_ratemetric_new(meta : uniffi::RustBuffer,
     call_status : & mut ::uniffi::RustCallStatus) -> u64; fn
-    uniffi_glean_core_fn_method_ratemetric_add_to_numerator(handle : u64, amount : i32,
+    uniffi_glean_core_fn_method_ratemetric_add_to_numerator(handle : u64, amount : u32,
     call_status : & mut ::uniffi::RustCallStatus) -> (); fn
     uniffi_glean_core_fn_method_ratemetric_add_to_denominator(handle : u64, amount : u32,
     call_status : & mut ::uniffi::RustCallStatus) -> (); fn
@@ -2269,7 +2269,7 @@ library_binding! {
     uniffi_glean_core_fn_constructor_numeratormetric_new(meta : uniffi::RustBuffer,
     call_status : & mut ::uniffi::RustCallStatus) -> u64; fn
     uniffi_glean_core_fn_method_numeratormetric_add_to_numerator(handle : u64, amount :
-    i32, call_status : & mut ::uniffi::RustCallStatus) -> (); fn
+    u32, call_status : & mut ::uniffi::RustCallStatus) -> (); fn
     uniffi_glean_core_fn_method_numeratormetric_test_get_value(handle : u64, ping_name :
     uniffi::RustBuffer, call_status : & mut ::uniffi::RustCallStatus) ->
     uniffi::RustBuffer; fn
