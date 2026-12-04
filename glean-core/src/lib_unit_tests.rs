@@ -923,15 +923,15 @@ fn timing_distribution_truncation() {
     for (unit, expected_keys) in &[
         (
             TimeUnit::Nanosecond,
-            HashSet::<i64>::from_iter(vec![961_548, 939, 599_512_966_122, 1]),
+            HashSet::<u64>::from_iter(vec![961_548, 939, 599_512_966_122, 1]),
         ),
         (
             TimeUnit::Microsecond,
-            HashSet::<i64>::from_iter(vec![939, 562_949_953_421_318, 599_512_966_122, 961_548]),
+            HashSet::<u64>::from_iter(vec![939, 562_949_953_421_318, 599_512_966_122, 961_548]),
         ),
         (
             TimeUnit::Millisecond,
-            HashSet::<i64>::from_iter(vec![
+            HashSet::<u64>::from_iter(vec![
                 961_548,
                 576_460_752_303_431_040,
                 599_512_966_122,
@@ -971,7 +971,7 @@ fn timing_distribution_truncation() {
             // A snapshot potentially includes buckets with a 0 count.
             // We can ignore them here.
             if value > 0 {
-                assert!((key as u64) < max_sample_time * unit.as_nanos(1));
+                assert!(key < max_sample_time * unit.as_nanos(1));
                 keys.insert(key);
                 recorded_values += 1;
             }

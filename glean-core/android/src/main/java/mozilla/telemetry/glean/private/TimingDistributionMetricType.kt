@@ -70,7 +70,7 @@ class TimingDistributionMetricType : HistogramBase {
      *
      * @param sample A single sample to be recorded by the metric.
      */
-    fun accumulateSingleSample(sample: Long) {
+    fun accumulateSingleSample(sample: ULong) {
         Dispatchers.Delayed.launch {
             getInner().accumulateSingleSample(sample)
         }
@@ -81,7 +81,7 @@ class TimingDistributionMetricType : HistogramBase {
      *
      * @param samples The list holding the samples to be recorded by the metric.
      */
-    override fun accumulateSamples(samples: List<Long>) {
+    override fun accumulateSamples(samples: List<ULong>) {
         Dispatchers.Delayed.launch {
             getInner().accumulateSamples(samples)
         }

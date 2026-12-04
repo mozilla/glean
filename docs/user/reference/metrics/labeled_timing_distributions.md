@@ -292,7 +292,7 @@ Glean.devtools.coldToolboxOpenDelay[toolbox_id].cancel(timerId);
 
 ### `accumulateSamples`
 
-Accumulates the provided, signed samples in the metric for a given label.
+Accumulates the provided samples in the metric for a given label.
 Where possible, have Glean do the timing for you and don't use methods like this one.
 If you are doing timing yourself,
 ensure your time source is monotonic and behaves consistently across platforms.
@@ -398,7 +398,7 @@ Glean.devtools.coldToolboxOpenDelay[toolboxId].accumulateSamples(samples);
 
 ### `accumulateSingleSample`
 
-Accumulates a single signed sample and appends it to the metric for the provided label.
+Accumulates a single sample and appends it to the metric for the provided label.
 Prefer `start()` and `stopAndAccumulate()` where possible,
 but if you must record time externally please prefer this method for individual samples
 (avoids having to allocate and pass collections).
@@ -603,10 +603,10 @@ import org.mozilla.yourApplication.GleanMetrics.Devtools
 
 // Usually you don't know the exact timing values,
 // but you do know how many samples there are:
-assertEquals(2, Devtools.ColdToolboxOpenDelay[toolboxId].testGetValue().count)
+assertEquals(2uL, Devtools.ColdToolboxOpenDelay[toolboxId].testGetValue().count)
 
 // ...and the lower bound of how long they all took:
-assertTrue(400 <= Devtools.ColdToolboxOpenDelay[toolboxId].testGetValue().sum)
+assertTrue(400uL <= Devtools.ColdToolboxOpenDelay[toolboxId].testGetValue().sum)
 ```
 
 </div>

@@ -18,7 +18,7 @@ Accumulate the provided sample in the metric.
 ```Kotlin
 import org.mozilla.yourApplication.GleanMetrics.Memory
 
-Network.httpUploadBandwidth[http_version].accumulate(requestSize * 8.0 / 1048576.0 / sendTime.seconds)
+Network.httpUploadBandwidth[http_version].accumulate((requestSize * 8.0 / 1048576.0 / sendTime.seconds).toULong())
 ```
 
 </div>
@@ -97,7 +97,6 @@ Glean.network.httpUploadBandwidth[httpVersion]
 
 #### Recorded Errors
 
-* [`invalid_value`](../../user/metrics/error-reporting.md): if recording a memory size that is negative or over 1 TB.
 {{#include ../../_includes/label-errors.md}}
 
 ## Testing API
@@ -118,13 +117,13 @@ in Rust where it's required. `None` or no argument will default to the first val
 import org.mozilla.yourApplication.GleanMetrics.Network
 
 // Assert the sum of all HTTP2 samples is 42MBps.
-assertEquals(42, Network.httpUploadBandwidth[http_version].testGetValue().sum)
+assertEquals(42uL, Network.httpUploadBandwidth[http_version].testGetValue().sum)
 
 // Assert there's only the one sample
-assertEquals(1, Network.httpUploadBandwidth[http_version].testGetValue().count)
+assertEquals(1uL, Network.httpUploadBandwidth[http_version].testGetValue().count)
 
 // Buckets are indexed by their lower bound.
-assertEquals(1, Network.httpUploadBandwidth[http_version].testGetValue().values[41])
+assertEquals(1uL, Network.httpUploadBandwidth[http_version].testGetValue().values[41])
 ```
 
 </div>

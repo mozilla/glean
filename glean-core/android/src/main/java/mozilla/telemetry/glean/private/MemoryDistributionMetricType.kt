@@ -34,7 +34,7 @@ class MemoryDistributionMetricType : HistogramBase {
      * @param sample The sample to be recorded by the metric.
      *               The sample is assumed to be in the configured memory unit of the metric.
      */
-    fun accumulate(sample: Long) {
+    fun accumulate(sample: ULong) {
         Dispatchers.Delayed.launch {
             inner.accumulate(sample)
         }
@@ -45,7 +45,7 @@ class MemoryDistributionMetricType : HistogramBase {
      *
      * @param samples A list of the samples to be recorded to the metric.
      */
-    override fun accumulateSamples(samples: List<Long>) {
+    override fun accumulateSamples(samples: List<ULong>) {
         Dispatchers.Delayed.launch {
             inner.accumulateSamples(samples)
         }

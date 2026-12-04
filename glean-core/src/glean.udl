@@ -550,7 +550,7 @@ interface StringMetric {
 [Enum]
 interface LabeledMetricData {
     Common(CommonMetricData cmd);
-    CustomDistribution(CommonMetricData cmd, i64 range_min, i64 range_max, i64 bucket_count, HistogramType histogram_type);
+    CustomDistribution(CommonMetricData cmd, u64 range_min, u64 range_max, u64 bucket_count, HistogramType histogram_type);
     MemoryDistribution(CommonMetricData cmd, MemoryUnit unit);
     TimingDistribution(CommonMetricData cmd, TimeUnit unit);
 };
@@ -672,13 +672,13 @@ interface QuantityMetric {
 // A snapshot of all buckets and the accumulated sum of a distribution.
 dictionary DistributionData {
     // A map containig the bucket index mapped to the accumulated count.
-    record<i64, i64> values;
+    record<u64, u64> values;
 
     // The accumulated sum of all the samples in the distribution.
-    i64 sum;
+    u64 sum;
 
     // The total number of entries in the distribution.
-    i64 count;
+    u64 count;
 };
 
 // Identifier for a running timer.
@@ -698,9 +698,9 @@ interface TimingDistributionMetric {
 
     void cancel(TimerId timer_id);
 
-    void accumulate_samples(sequence<i64> samples);
+    void accumulate_samples(sequence<u64> samples);
 
-    void accumulate_single_sample(i64 sample);
+    void accumulate_single_sample(u64 sample);
 
     DistributionData? test_get_value(optional string? ping_name = null);
 
@@ -723,9 +723,9 @@ enum MemoryUnit {
 interface MemoryDistributionMetric {
     constructor(CommonMetricData meta, MemoryUnit memory_unit);
 
-    void accumulate(i64 sample);
+    void accumulate(u64 sample);
 
-    void accumulate_samples(sequence<i64> samples);
+    void accumulate_samples(sequence<u64> samples);
 
     DistributionData? test_get_value(optional string? ping_name = null);
 
@@ -741,11 +741,11 @@ enum HistogramType {
 };
 
 interface CustomDistributionMetric {
-    constructor(CommonMetricData meta, i64 range_min, i64 range_max, i64 bucket_count, HistogramType histogram_type);
+    constructor(CommonMetricData meta, u64 range_min, u64 range_max, u64 bucket_count, HistogramType histogram_type);
 
-    void accumulate_samples(sequence<i64> samples);
+    void accumulate_samples(sequence<u64> samples);
 
-    void accumulate_single_sample(i64 sample);
+    void accumulate_single_sample(u64 sample);
 
     DistributionData? test_get_value(optional string? ping_name = null);
 

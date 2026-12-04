@@ -335,7 +335,7 @@ Glean.pages.pageLoad.cancel(timerId);
 
 ### `accumulateSamples`
 
-Accumulates the provided signed samples in the metric.
+Accumulates the provided samples in the metric.
 This is required so that the platform-specific code can provide us with
 64 bit signed integers if no `u64` comparable type is available. This
 will take care of filtering and reporting errors for any provided negative
@@ -444,13 +444,12 @@ Glean.pages.pageLoad.accumulateSamples(samples);
 
 #### Recorded errors
 
-* [`invalid_value`](../../user/metrics/error-reporting.md): If recording a negative timespan.
 * [`invalid_state`](../../user/metrics/error-reporting.md): If a non-existing/stopped timer is stopped again.
 * [`invalid_overflow`](../../user/metrics/error-reporting.md): If recording a time longer than the maximum for the given unit.
 
 ### `accumulateSingleSample`
 
-Accumulates a single signed sample and appends it to the metric. Prefer this
+Accumulates a single sample and appends it to the metric. Prefer this
 for the common use case of having a single value to avoid having to pass
 a collection over a foreign language interface.
 
@@ -710,11 +709,11 @@ import org.mozilla.yourApplication.GleanMetrics.Pages
 val snapshot = Pages.pageLoad.testGetValue()
 
 // Does the sum have the expected value?
-assertEquals(11, snapshot.sum)
+assertEquals(11uL, snapshot.sum)
 
 // Usually you don't know the exact timing values,
 // but how many should have been recorded.
-assertEquals(2L, snapshot.count)
+assertEquals(2uL, snapshot.count)
 ```
 
 </div>
