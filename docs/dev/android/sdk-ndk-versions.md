@@ -6,7 +6,7 @@ The Glean SDK implementation requires the following Android SDK/NDK tooling:
     * Look for `android-37.2` in the SDK manager
     * or install with: `sdkmanager --verbose "platforms;android-37.2"`
 * Android Command line tools
-    * Download link: <https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip>
+    * Download link: <https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip>
 * NDK r30
     * Download link: <https://dl.google.com/android/repository/android-ndk-r30-linux.zip>
 
@@ -26,6 +26,6 @@ All locations need to be updated on upgrades:
         * `ANDROID_NDK: "ndk;30.0.16248370"`
     * `taskcluster/docker/linux/Dockerfile`.
         * `ENV ANDROID_BUILD_TOOLS "37.0.0"`
-        * `ENV ANDROID_TOOLS_VERSION "16111833"`
+        * `ENV ANDROID_TOOLS_VERSION "17093898"`
         * `ENV ANDROID_PLATFORM_VERSION "37.2"`
         * `ENV ANDROID_NDK_VERSION "30.0.16248370"`
