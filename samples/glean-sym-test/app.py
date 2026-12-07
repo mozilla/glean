@@ -40,7 +40,7 @@ def check_ping_data(ping_type, sent_ping, amount):
         with_extra = events[1]
         assert "event_with_extras" == with_extra["name"]
         extras = with_extra["extra"]
-        assert "true", extras["is_set"]
+        assert "true" == extras["is_set"]
 
 def test_run():
     xul = cdll.LoadLibrary(library_name("xul"))
