@@ -118,6 +118,12 @@ pub trait LocalTryLift: Sized {
     fn try_lift(v: Self::FfiType) -> Result<Self, uniffi::deps::anyhow::Error>;
 }
 
+pub trait LiftFromHandle {
+    fn lift_from_handle(handle: u64) -> Result<Self, uniffi::deps::anyhow::Error>
+    where
+        Self: Sized;
+}
+
 macro_rules! impl_clone_ffi_arg_primitive {
     ($($ty:ty),+) => {
         $(
@@ -226,5 +232,11 @@ where
     fn try_lift(v: Self::FfiType) -> Result<Self, uniffi::deps::anyhow::Error> {
         let v = v.consume();
         uniffi::FfiConverter::<crate::UniFfiTag>::try_lift(v)
+    }
+}
+
+impl LiftFromHandle for crate::metrics::CounterMetric {
+    fn lift_from_handle(handle: u64) -> Result<Self, uniffi::deps::anyhow::Error> {
+        Ok(crate::metrics::CounterMetric { handle })
     }
 }

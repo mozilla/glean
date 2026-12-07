@@ -100,7 +100,7 @@ pub fn generate(content: &str) -> String {
             #[derive(uniffi::Record)]
             #[cfg_attr(not(feature = "active"), derive(Default))]
             #visibility struct #ident {
-                handle: u64
+                pub(crate) handle: u64
             }
 
             impl #ident {
@@ -159,6 +159,7 @@ pub fn generate(content: &str) -> String {
                         format_ident!("uniffi_glean_core_fn_method_{}_{}", structname, ident.0);
                     let ret_type = type_resolver::return_type(&op.return_type);
                     let extern_fn_ret_type = type_resolver::return_type_ffi(&op.return_type);
+                    let lift = type_resolver::lift_fn(&op.return_type);
 
                     let all_args = FnArgs::from_args(&op.args.body.list);
                     let (arg_names, fn_args, extern_fn_args, destroys) = all_args.consume();
@@ -176,7 +177,7 @@ pub fn generate(content: &str) -> String {
                                 #(
                                     #destroys
                                 )*
-                                crate::util::LocalTryLift::try_lift(res).unwrap()
+                                #lift(res).unwrap()
                             }
                             #[cfg(not(feature = "active"))]
                             Default::default()

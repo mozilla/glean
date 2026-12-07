@@ -19,6 +19,7 @@ def check_ping_data(ping_type, sent_ping, amount):
     end_first_object = data.find("}")
     payload = json.loads(data[end_first_object + 1 :])
     counter = payload["metrics"]["counter"]
+    dual_labeled = payload["metrics"].get("dual_labeled_counter", {})
 
     if ping_type == "prototype":
         assert 1 == counter["test.metrics.sample_counter"]
@@ -27,6 +28,7 @@ def check_ping_data(ping_type, sent_ping, amount):
         assert "dylib.counting" not in counter
     else:
         assert amount == counter["dylib.counting"]
+        assert 3 == dual_labeled["dylib.dual_counting"]["label-a"]["cat-b"]
 
     if "GLEAN_NOOP" in os.environ:
         assert "events" not in payload

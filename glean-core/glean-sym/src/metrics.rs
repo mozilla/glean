@@ -19,7 +19,7 @@ use crate::util::*;
 #[derive(uniffi::Record)]
 #[cfg_attr(not(feature = "active"), derive(Default))]
 pub(crate) struct PingType {
-    handle: u64,
+    pub(crate) handle: u64,
 }
 impl PingType {
     unsafe fn clone_handle(&self) -> u64 {
@@ -140,7 +140,7 @@ impl PingType {
 #[derive(uniffi::Record)]
 #[cfg_attr(not(feature = "active"), derive(Default))]
 pub struct CounterMetric {
-    handle: u64,
+    pub(crate) handle: u64,
 }
 impl CounterMetric {
     unsafe fn clone_handle(&self) -> u64 {
@@ -224,7 +224,7 @@ impl CounterMetric {
 #[derive(uniffi::Record)]
 #[cfg_attr(not(feature = "active"), derive(Default))]
 pub struct TimespanMetric {
-    handle: u64,
+    pub(crate) handle: u64,
 }
 impl TimespanMetric {
     unsafe fn clone_handle(&self) -> u64 {
@@ -356,7 +356,7 @@ impl TimespanMetric {
 #[derive(uniffi::Record)]
 #[cfg_attr(not(feature = "active"), derive(Default))]
 pub struct BooleanMetric {
-    handle: u64,
+    pub(crate) handle: u64,
 }
 impl BooleanMetric {
     unsafe fn clone_handle(&self) -> u64 {
@@ -440,7 +440,7 @@ impl BooleanMetric {
 #[derive(uniffi::Record)]
 #[cfg_attr(not(feature = "active"), derive(Default))]
 pub struct StringMetric {
-    handle: u64,
+    pub(crate) handle: u64,
 }
 impl StringMetric {
     unsafe fn clone_handle(&self) -> u64 {
@@ -524,7 +524,7 @@ impl StringMetric {
 #[derive(uniffi::Record)]
 #[cfg_attr(not(feature = "active"), derive(Default))]
 pub struct StringListMetric {
-    handle: u64,
+    pub(crate) handle: u64,
 }
 impl StringListMetric {
     unsafe fn clone_handle(&self) -> u64 {
@@ -628,7 +628,7 @@ impl StringListMetric {
 #[derive(uniffi::Record)]
 #[cfg_attr(not(feature = "active"), derive(Default))]
 pub struct UrlMetric {
-    handle: u64,
+    pub(crate) handle: u64,
 }
 impl UrlMetric {
     unsafe fn clone_handle(&self) -> u64 {
@@ -712,7 +712,7 @@ impl UrlMetric {
 #[derive(uniffi::Record)]
 #[cfg_attr(not(feature = "active"), derive(Default))]
 pub struct UuidMetric {
-    handle: u64,
+    pub(crate) handle: u64,
 }
 impl UuidMetric {
     unsafe fn clone_handle(&self) -> u64 {
@@ -810,7 +810,7 @@ impl UuidMetric {
 #[derive(uniffi::Record)]
 #[cfg_attr(not(feature = "active"), derive(Default))]
 pub struct QuantityMetric {
-    handle: u64,
+    pub(crate) handle: u64,
 }
 impl QuantityMetric {
     unsafe fn clone_handle(&self) -> u64 {
@@ -897,7 +897,7 @@ impl QuantityMetric {
 #[derive(uniffi::Record)]
 #[cfg_attr(not(feature = "active"), derive(Default))]
 pub struct TimingDistributionMetric {
-    handle: u64,
+    pub(crate) handle: u64,
 }
 impl TimingDistributionMetric {
     unsafe fn clone_handle(&self) -> u64 {
@@ -1052,7 +1052,7 @@ impl TimingDistributionMetric {
 #[derive(uniffi::Record)]
 #[cfg_attr(not(feature = "active"), derive(Default))]
 pub struct MemoryDistributionMetric {
-    handle: u64,
+    pub(crate) handle: u64,
 }
 impl MemoryDistributionMetric {
     unsafe fn clone_handle(&self) -> u64 {
@@ -1161,7 +1161,7 @@ impl MemoryDistributionMetric {
 #[derive(uniffi::Record)]
 #[cfg_attr(not(feature = "active"), derive(Default))]
 pub struct CustomDistributionMetric {
-    handle: u64,
+    pub(crate) handle: u64,
 }
 impl CustomDistributionMetric {
     unsafe fn clone_handle(&self) -> u64 {
@@ -1287,7 +1287,7 @@ impl CustomDistributionMetric {
 #[derive(uniffi::Record)]
 #[cfg_attr(not(feature = "active"), derive(Default))]
 pub struct DatetimeMetric {
-    handle: u64,
+    pub(crate) handle: u64,
 }
 impl DatetimeMetric {
     unsafe fn clone_handle(&self) -> u64 {
@@ -1394,7 +1394,7 @@ impl DatetimeMetric {
 #[derive(uniffi::Record)]
 #[cfg_attr(not(feature = "active"), derive(Default))]
 pub(crate) struct EventMetric {
-    handle: u64,
+    pub(crate) handle: u64,
 }
 impl EventMetric {
     unsafe fn clone_handle(&self) -> u64 {
@@ -1486,7 +1486,7 @@ impl EventMetric {
 #[derive(uniffi::Record)]
 #[cfg_attr(not(feature = "active"), derive(Default))]
 pub struct RateMetric {
-    handle: u64,
+    pub(crate) handle: u64,
 }
 impl RateMetric {
     unsafe fn clone_handle(&self) -> u64 {
@@ -1587,7 +1587,7 @@ impl RateMetric {
 #[derive(uniffi::Record)]
 #[cfg_attr(not(feature = "active"), derive(Default))]
 pub struct DenominatorMetric {
-    handle: u64,
+    pub(crate) handle: u64,
 }
 impl DenominatorMetric {
     unsafe fn clone_handle(&self) -> u64 {
@@ -1677,7 +1677,7 @@ impl DenominatorMetric {
 #[derive(uniffi::Record)]
 #[cfg_attr(not(feature = "active"), derive(Default))]
 pub struct NumeratorMetric {
-    handle: u64,
+    pub(crate) handle: u64,
 }
 impl NumeratorMetric {
     unsafe fn clone_handle(&self) -> u64 {
@@ -1764,7 +1764,7 @@ impl NumeratorMetric {
 #[derive(uniffi::Record)]
 #[cfg_attr(not(feature = "active"), derive(Default))]
 pub struct TextMetric {
-    handle: u64,
+    pub(crate) handle: u64,
 }
 impl TextMetric {
     unsafe fn clone_handle(&self) -> u64 {
@@ -1848,7 +1848,7 @@ impl TextMetric {
 #[derive(uniffi::Record)]
 #[cfg_attr(not(feature = "active"), derive(Default))]
 pub struct ObjectMetric {
-    handle: u64,
+    pub(crate) handle: u64,
 }
 impl ObjectMetric {
     unsafe fn clone_handle(&self) -> u64 {
@@ -1946,7 +1946,7 @@ impl ObjectMetric {
 #[derive(uniffi::Record)]
 #[cfg_attr(not(feature = "active"), derive(Default))]
 pub struct DualLabeledCounterMetric {
-    handle: u64,
+    pub(crate) handle: u64,
 }
 impl DualLabeledCounterMetric {
     unsafe fn clone_handle(&self) -> u64 {
@@ -2004,7 +2004,7 @@ impl DualLabeledCounterMetric {
             );
             category.destroy();
             key.destroy();
-            crate::util::LocalTryLift::try_lift(res).unwrap()
+            crate::util::LiftFromHandle::lift_from_handle(res).unwrap()
         }
         #[cfg(not(feature = "active"))] Default::default()
     }
@@ -2306,7 +2306,7 @@ library_binding! {
     call_status : & mut ::uniffi::RustCallStatus) -> u64; fn
     uniffi_glean_core_fn_method_duallabeledcountermetric_get(handle : u64, key :
     uniffi::RustBuffer, category : uniffi::RustBuffer, call_status : & mut
-    ::uniffi::RustCallStatus) -> uniffi::RustBuffer; fn
+    ::uniffi::RustCallStatus) -> u64; fn
     uniffi_glean_core_fn_method_duallabeledcountermetric_test_get_value(handle : u64,
     ping_name : uniffi::RustBuffer, call_status : & mut ::uniffi::RustCallStatus) ->
     uniffi::RustBuffer; fn
