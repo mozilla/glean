@@ -11,7 +11,7 @@
   * Updated Android SDK target to version 37. Apps using Glean now need to compile against Android SDK 37.2 or newer ([#3790](https://github.com/mozilla/glean/pull/3790))
   * BREAKING CHANGE: Expose `max_recoverable_failures`, `max_wait_attempts` and `max_ping_body_size` as configurable options ([#3771](https://github.com/mozilla/glean/pull/3771))
   * The Glean Gradle plugin's metrics docs task works with the Gradle configuration cache and prints `glean_parser`'s output as it runs. A failed metrics code or docs generation now fails with the standard Gradle task error instead of a Glean-specific message
-  * BREAKING CHANGES: 
+  * BREAKING CHANGES:
     * Updated counter, denominator, dual_labeled_counter, numerator, rate, quantity, timespan, custom, memory, and timing distribution, and all related labeled metrics to use unsigned integer types where applicable ([#3829](https://github.com/mozilla/glean/pull/3829), [#3833](https://github.com/mozilla/glean/pull/3833))
       * Counters now saturate at `u32::MAX` instead of `i32::MAX`
       * Python calls to relevant metrics that pass negative values will throw `ValueError`s
@@ -19,6 +19,7 @@
     * Updated `test_get_num_recorded_errors` to return an unsigned integer across all metric types ([#3829](https://github.com/mozilla/glean/pull/3829))
 * Rust
   * Expose `max_pending_pings_count` and `max_pending_pings_directory_size` as configuration options ([#3771](https://github.com/mozilla/glean/pull/3771))
+  * BUGFIX: glean-sym: Don't crash when using dual-labeled counters ([#3837](https://github.com/mozilla/glean/pull/3837))
 
 # v71.2.0 (2026-11-25)
 

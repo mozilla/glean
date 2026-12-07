@@ -37,6 +37,10 @@ unsafe extern "C" fn record(amount: u32) {
         assert_eq!("value", stored);
     }
 
+    glean_metrics::dylib::dual_counting
+        .get("label-a".into(), "cat-b".into())
+        .add(3);
+
     glean_metrics::dylib::event.record(None);
     let extra = glean_metrics::dylib::EventWithExtrasExtra { is_set: Some(true) };
     glean_metrics::dylib::event_with_extras.record(extra);

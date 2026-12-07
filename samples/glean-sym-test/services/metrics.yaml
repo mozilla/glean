@@ -24,6 +24,34 @@ dylib:
     no_lint:
       - UNKNOWN_PING_REFERENCED
 
+  dual_counting:
+    type: dual_labeled_counter
+    description: >
+      Just testing dual-labeled counting
+    bugs:
+      - https://bugzilla.mozilla.org/123456789
+    data_reviews:
+      - N/A
+    notification_emails:
+      - me@mozilla.com
+    expires: never
+    dual_labels:
+      key:
+        description: The key
+        labels:
+          - label-a
+          - label-b
+      category:
+        description: The category
+        labels:
+          - cat-a
+          - cat-b
+    send_in_pings:
+      - prototype
+      - services-info
+    no_lint:
+      - UNKNOWN_PING_REFERENCED
+
   timing:
     type: timing_distribution
     description: |
