@@ -156,7 +156,7 @@ except:
     }
 
     /*
-     * Get the list of metrics.yaml and pings.yaml files we should use.
+     * Get the list of metrics.yaml, pings.yaml, tags.yaml and flows.yaml files we should use.
      */
     static def getYamlFiles(Project project) {
         if (project.ext.has("gleanYamlFiles")) {
@@ -165,7 +165,8 @@ except:
             return [
                 "${project.projectDir}/metrics.yaml",
                 "${project.projectDir}/pings.yaml",
-                "${project.projectDir}/tags.yaml"
+                "${project.projectDir}/tags.yaml",
+                "${project.projectDir}/flows.yaml"
             ]
         }
     }
