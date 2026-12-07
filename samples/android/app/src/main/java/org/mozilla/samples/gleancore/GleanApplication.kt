@@ -11,6 +11,7 @@ import mozilla.telemetry.glean.config.Configuration
 import org.mozilla.samples.gleancore.GleanMetrics.Basic
 import org.mozilla.samples.gleancore.GleanMetrics.Custom
 import org.mozilla.samples.gleancore.GleanMetrics.GleanBuildInfo
+import org.mozilla.samples.gleancore.GleanMetrics.GleanFlows
 import org.mozilla.samples.gleancore.GleanMetrics.LegacyIds
 import org.mozilla.samples.gleancore.GleanMetrics.Pings
 import org.mozilla.samples.gleancore.GleanMetrics.Test
@@ -35,7 +36,7 @@ class GleanApplication : Application() {
             applicationContext = applicationContext,
             uploadEnabled = true,
             buildInfo = GleanBuildInfo.buildInfo,
-            configuration = Configuration(delayPingLifetimeIo = true),
+            configuration = Configuration(delayPingLifetimeIo = true, flows = GleanFlows.definitions),
         )
 
         Test.timespan.start()

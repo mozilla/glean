@@ -4,19 +4,23 @@
 
 package org.mozilla.samples.gleancore
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
+import android.widget.Button
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import mozilla.telemetry.glean.Glean
 import org.mozilla.samples.gleancore.GleanMetrics.BrowserEngagement
 import org.mozilla.samples.gleancore.GleanMetrics.Party
 import org.mozilla.samples.gleancore.GleanMetrics.Pings
+import org.mozilla.samples.gleancore.GleanMetrics.SyncAuth
 import org.mozilla.samples.gleancore.GleanMetrics.Test
 import org.mozilla.samples.gleancore.databinding.ActivityMainBinding
 
 // 42 is magic! It's a test value.
-@Suppress("MagicNumber")
+@Suppress("MagicNumber", "LongMethod")
 open class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var serviceIntent: Intent
@@ -89,6 +93,47 @@ open class MainActivity : AppCompatActivity() {
             val duration = Toast.LENGTH_SHORT
             val toast = Toast.makeText(applicationContext, text, duration)
             toast.show()
+        }
+
+        // Flows pilot: one button per Fenix `sync_auth` event, so event orderings can be tried by hand.
+        val syncAuthEvents = listOf(
+            "opened" to { SyncAuth.opened.record() },
+            "scan_pairing" to { SyncAuth.scanPairing.record() },
+            "pairing_scanner_closed" to { SyncAuth.pairingScannerClosed.record() },
+            "use_email" to { SyncAuth.useEmail.record() },
+            "sign_in" to { SyncAuth.signIn.record() },
+            "sign_up" to { SyncAuth.signUp.record() },
+            "paired" to { SyncAuth.paired.record() },
+            "other_external" to { SyncAuth.otherExternal.record() },
+            "closed" to { SyncAuth.closed.record() },
+        )
+        for ((name, record) in syncAuthEvents) {
+            binding.syncAuthButtons.addView(
+                Button(this).apply {
+                    text = "sync_auth.$name"
+                    isAllCaps = false
+                    setOnClickListener {
+                        record()
+                        Log.i("GleanFlows", "recorded sync_auth.$name")
+                    }
+                },
+            )
+        }
+
+        // testGetFlowEnds is restricted to tests; this pilot button is the intended exception.
+        @SuppressLint("RestrictedApi")
+        fun showFlowEnds() {
+            val ends = Glean.testGetFlowEnds()
+            val lines = ends?.map { "${it.extra}" } ?: emptyList()
+            val text = if (lines.isEmpty()) "No flow ends pending" else lines.joinToString("\n")
+            Log.i("GleanFlows", text)
+            binding.flowEndsText.text = text
+        }
+        binding.buttonShowFlowEnds.setOnClickListener { showFlowEnds() }
+
+        binding.buttonSubmitEvents.setOnClickListener {
+            Glean.submitPingByName("events")
+            Toast.makeText(applicationContext, "Events ping submitted", Toast.LENGTH_SHORT).show()
         }
 
         binding.uploadSwitch.setOnCheckedChangeListener { _, isChecked ->
