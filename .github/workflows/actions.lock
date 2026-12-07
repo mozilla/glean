@@ -26,7 +26,7 @@ workflows:
         - 'android-actions/setup-android@v4.0.4'
         - 'astral-sh/setup-uv@v10.4.0'
         - 'dtolnay/rust-toolchain@stable'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.348.0'
         - 'swatinem/rust-cache@v2.9.3'
         - 'tj-actions/changed-files@v47.0.6'
 dependencies:
@@ -87,9 +87,9 @@ dependencies:
         commit: 'sha1-39008827e6b4319a349e9a42dfc90579dd25f1ca'
         owner_id: 1940490
         repo_id: 260749683
-    'ruby/setup-ruby@v1.343.0':
-        ref: 'v1.343.0'
-        commit: 'sha1-be3c7df29b3349ec6bcfc6b4792f1cf9f5237d18'
+    'ruby/setup-ruby@v1.348.0':
+        ref: 'v1.348.0'
+        commit: 'sha1-7eaac3fe3108dfb746bef3a3c1a21344d57923c7'
         owner_id: 210414
         repo_id: 231208785
     'swatinem/rust-cache@v2.9.3':

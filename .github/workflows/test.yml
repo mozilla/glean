@@ -430,7 +430,7 @@ jobs:
         with:
           prefix-key: "v2-rust"
 
-      - uses: ruby/setup-ruby@v1.343.0
+      - uses: ruby/setup-ruby@v1.348.0
         with:
           ruby-version: '3.4'
 
@@ -508,7 +508,7 @@ jobs:
         with:
           prefix-key: "v2-rust"
 
-      - uses: ruby/setup-ruby@v1.343.0
+      - uses: ruby/setup-ruby@v1.348.0
         with:
           ruby-version: '3.4'
 
