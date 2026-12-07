@@ -5,6 +5,7 @@
 * General
   * Added flows, which group the events of a bounded user task declared in `flows.yaml`. Events recorded while a flow is active carry a `flows` entry identifying the flow instance, each instance's end is reported by a new `glean.flow_end` event, and flows can be turned on or off remotely through the new `flows_enabled` Server Knob. Tests can read `glean.flow_end` with the new `testGetFlowEnds()` General API (`test_get_flow_ends()` in Python and Rust). See [Flows](https://mozilla.github.io/glean/book/user/flows/index.html) in the Glean book ([bug 2077127](https://bugzilla.mozilla.org/show_bug.cgi?id=2077127))
 * Android
+  * The Glean Gradle plugin now passes a `flows.yaml` in the project directory to `glean_parser` by default, alongside `metrics.yaml`, `pings.yaml` and `tags.yaml`, generating `GleanFlows`. Projects that set `gleanYamlFiles` need to add their flows files to it
   * BUGFIX: Ensure start/stop for a timing distribution don't throw an exception when called before initialize ([#3778](https://github.com/mozilla/glean/pull/3778))
   * Updated Kotlin to 2.5.0 ([#3827](https://github.com/mozilla/glean/pull/3827))
   * Updated to Android Gradle Plugin 9.5.3 and Gradle 9.9.3 ([#3779](https://github.com/mozilla/glean/pull/3779), [#3832](https://github.com/mozilla/glean/pull/3832))
