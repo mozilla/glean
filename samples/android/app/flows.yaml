@@ -1,0 +1,36 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+# This file defines the flows of the sample app. They are automatically
+# converted to Kotlin code (`GleanFlows`) at build time by the Glean Gradle
+# plugin, using the `glean_parser` PyPI package.
+
+---
+$schema: moz://mozilla.org/schemas/glean/flows/1-0-0
+
+sync_auth:
+  description: |
+    The Turn on Sync screen, from opening it to signing in, signing up, pairing,
+    or closing it. Mirrors the draft Fenix `sync_auth` flow of the flows pilot.
+  bugs:
+    - https://bugzilla.mozilla.org/show_bug.cgi?id=2077152
+  data_reviews:
+    - N/A
+  notification_emails:
+    - CHANGE-ME@example.com
+  starts_on:
+    - sync_auth.opened
+  ends_on:
+    - sync_auth.sign_in
+    - sync_auth.sign_up
+    - sync_auth.paired
+    - sync_auth.other_external
+    - sync_auth.closed
+  includes:
+    - sync_auth.scan_pairing
+    - sync_auth.pairing_scanner_closed
+    - sync_auth.use_email
+  auto_close_timeout: 30m
+  # The sample has no `flows_enabled` Server Knob to switch it on.
+  disabled: false
