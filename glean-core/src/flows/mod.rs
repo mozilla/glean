@@ -2388,6 +2388,101 @@ mod test {
     }
 
     #[test]
+    fn flow_shipped_disabled_leaves_no_trace_over_a_whole_session() {
+        let mut flows = two_flows();
+        flows[0].disabled = true;
+        let (mut glean, _t) = glean_with_flows(flows);
+        glean.session_start();
+
+        record_now(&glean, "alpha", "started");
+        record_now(&glean, "app", "card_shown");
+        record_now(&glean, "alpha", "finished");
+        glean.session_end(None);
+
+        // Every event is recorded, none is tagged, and nothing is reported.
+        for (category, name) in [
+            ("alpha", "started"),
+            ("app", "card_shown"),
+            ("alpha", "finished"),
+        ] {
+            let events = event(category, name, true)
+                .get_value(&glean, "events")
+                .unwrap();
+            assert!(events[0].flows.is_empty(), "{category}.{name} was tagged");
+        }
+        assert!(flow_ends(&glean).is_empty());
+        assert_eq!(None, not_started(&glean, "alpha"));
+    }
+
+    #[test]
+    fn enabling_a_flow_mid_flow_does_not_adopt_events_already_recorded() {
+        let mut flows = two_flows();
+        flows[0].disabled = true;
+        let (mut glean, _t) = glean_with_flows(flows);
+        glean.session_start();
+
+        // The user is partway through the task when the knob arrives: the entry
+        // event came while the flow was off, so no instance exists.
+        record_now(&glean, "alpha", "started");
+        record_now(&glean, "app", "card_shown");
+        set_flows_enabled(&glean, &[("alpha", true)]);
+        record_now(&glean, "app", "card_shown");
+        record_now(&glean, "alpha", "finished");
+
+        // The rest of that task goes unobserved: no tags, no flow_end, and
+        // the lost start isn't counted as a failure to start.
+        let shown = event("app", "card_shown", true)
+            .get_value(&glean, "events")
+            .unwrap();
+        assert!(shown.iter().all(|e| e.flows.is_empty()));
+        assert!(active_seqs(&glean).is_empty());
+        assert!(flow_ends(&glean).is_empty());
+        assert_eq!(None, not_started(&glean, "alpha"));
+
+        // The next entry event opens the session's first instance, and it runs normally.
+        record_now(&glean, "alpha", "started");
+        record_now(&glean, "alpha", "finished");
+        assert_eq!(
+            vec![exit_extras("alpha", 0, "alpha.finished")],
+            flow_ends(&glean)
+        );
+    }
+
+    #[test]
+    fn disabled_mid_flow_instance_still_ends_at_session_end() {
+        let (mut glean, _t) = glean_with_flows(two_flows());
+        glean.session_start();
+        record_now(&glean, "alpha", "started");
+        set_flows_enabled(&glean, &[("alpha", false)]);
+        record_now(&glean, "app", "card_shown");
+
+        glean.session_end(None);
+
+        // Still tagged until it ends, and still reported.
+        let shown = event("app", "card_shown", true)
+            .get_value(&glean, "events")
+            .unwrap();
+        assert_eq!(vec![entry("alpha", 0)], shown[0].flows);
+        assert_eq!(vec![session_end_extras("alpha", 0)], flow_ends(&glean));
+    }
+
+    #[test]
+    fn disabled_mid_flow_instance_still_times_out() {
+        let (mut glean, _t) = glean_with_flows(timed_flows());
+        glean.session_start();
+        record_now(&glean, "onboarding", "started");
+        set_flows_enabled(&glean, &[("onboarding", false)]);
+        backdate(&glean, "onboarding", TIMEOUT_MS);
+
+        record_now(&glean, "onboarding", "card_shown");
+        record_now(&glean, "onboarding", "started");
+
+        // Closed by the timeout, and the switched-off flow doesn't reopen.
+        assert_eq!(vec![timeout_extras("onboarding", 0)], flow_ends(&glean));
+        assert!(!is_active(&glean, "onboarding"));
+    }
+
+    #[test]
     fn unknown_flow_in_the_override_is_ignored() {
         let (mut glean, _t) = glean_with_flows(two_flows());
         glean.session_start();
