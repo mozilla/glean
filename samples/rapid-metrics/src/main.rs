@@ -155,7 +155,7 @@ fn main() {
                             }
                             Action::DualLabeledStatic => {
                                 let val = rng.u32(1..101);
-                                log::info!("Setting dual-labeld val={val}");
+                                log::info!("Setting dual-labeled val={val}");
                                 glean_metrics::test_metrics::static_static
                                     .get("key1", "category1")
                                     .add(val);
@@ -180,7 +180,7 @@ fn main() {
                                 let cat = format!("cat-{}", rng.u8(0..16));
                                 let val = rng.u32(1..101);
 
-                                log::info!("Setting dual-labeld key={key} cat={cat} val={val}");
+                                log::info!("Setting dual-labeled key={key} cat={cat} val={val}");
                                 glean_metrics::test_metrics::dynamic_dynamic
                                     .get(key, cat)
                                     .add(val);
