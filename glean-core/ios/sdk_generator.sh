@@ -25,7 +25,7 @@
 
 set -e
 
-GLEAN_PARSER_VERSION=22.1
+GLEAN_PARSER_VERSION=23.0
 
 # CMDNAME is used in the usage text below.
 # shellcheck disable=SC2034
