@@ -26,7 +26,7 @@ import org.mozilla.yourApplication.GleanMetrics.Memory
 
 fun allocateMemory(nbytes: Int) {
     // ...
-    Memory.heapAllocated.accumulate(nbytes / 1024)
+    Memory.heapAllocated.accumulate(nbytes.toULong() / 1024uL)
 }
 ```
 
@@ -113,7 +113,6 @@ Glean.memory.heapAllocated.accumulate(bytes / 1024);
 
 #### Recorded errors
 
-* [`invalid_value`](../../user/metrics/error-reporting.md): If recording a negative memory size.
 * [`invalid_value`](../../user/metrics/error-reporting.md): If recording a size larger than 1 TB.
 
 ### `startBuffer`
@@ -192,11 +191,11 @@ import org.mozilla.yourApplication.GleanMetrics.Memory
 val snapshot = Memory.heapAllocated.testGetValue()
 
 // Does the sum have the expected value?
-assertEquals(11, snapshot.sum)
+assertEquals(11uL, snapshot.sum)
 
 // Usually you don't know the exact memory values,
 // but how many should have been recorded.
-assertEquals(2L, snapshot.count)
+assertEquals(2uL, snapshot.count)
 ```
 
 </div>
@@ -322,7 +321,7 @@ import org.mozilla.yourApplication.GleanMetrics.Memory
 
 // Did this record a negative value?
 assertEquals(
-    0,
+    0u,
     Memory.heapAllocated.testGetNumRecordedErrors(ErrorType.INVALID_VALUE)
 )
 ```

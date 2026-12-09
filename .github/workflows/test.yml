@@ -13,7 +13,8 @@ on:
 permissions: {}
 
 env:
-  MSRV: '1.90'
+  MSRV: "1.90"
+  ANDROID_NDK: "ndk;30.0.16248370"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -36,7 +37,7 @@ jobs:
       yaml-changed: ${{ steps.set-flags.outputs.yaml-changed }}
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           filter: blob:none
@@ -44,7 +45,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Get changed files
         id: changed-files
-        uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96  # v47.0.6
+        uses: tj-actions/changed-files@v47.0.6
         with:
           files_yaml_from_source_file: .github/changed-files.yaml
           base_sha: ${{ github.event.pull_request.base.sha || github.event.before }}
@@ -96,7 +97,7 @@ jobs:
         rust-version: ["stable", "1.90"]
     steps:
       - &checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           filter: blob:none
@@ -108,7 +109,7 @@ jobs:
           toolchain: ${{ matrix.rust-version }}
 
       - name: Install the latest version of uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@v10.4.0
 
       - name: Install nextest
         run: |
@@ -126,7 +127,7 @@ jobs:
           > "$RUNNER_TEMP/nextest-config/config.toml"
           cat "$RUNNER_TEMP/nextest-config/config.toml"
 
-      - uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4  # v2.9.1
+      - uses: Swatinem/rust-cache@v2.9.3
 
       - name: Install deps
         run: |
@@ -156,7 +157,7 @@ jobs:
       - name: Upload portable recording
         # Run this step even if the test step fails.
         if: "!cancelled()"
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           path: "${{ runner.temp }}/${{ matrix.rust-version }}-test-run-archive.zip"
           archive: false
@@ -183,7 +184,7 @@ jobs:
       - name: "Upload portable recording (SQLite)"
         # Run this step even if the test step fails.
         if: "!cancelled()"
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           path: "${{ runner.temp }}/${{ matrix.rust-version }}-sqlite-run-archive.zip"
           archive: false
@@ -206,7 +207,7 @@ jobs:
 
       - name: Install the latest version of uv
         if: matrix.rust-version == 'stable'
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@v10.4.0
 
       - name: Setup development environment
         if: matrix.rust-version == 'stable'
@@ -254,14 +255,15 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4  # v2.9.1
+      - uses: Swatinem/rust-cache@v2.9.3
         with:
           cache-bin: true
 
       - name: Set up Python
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@v10.4.0
         with:
           python-version: "3.10"
+          activate-environment: "true"
           enable-cache: "false"
           venv-path: ".venv3.10"
 
@@ -323,10 +325,10 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4  # v2.9.1
+      - uses: Swatinem/rust-cache@v2.9.3
 
       - name: Set up Python
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@v10.4.0
         with:
           python-version: ${{ matrix.python-version }}
           activate-environment: "true"
@@ -365,10 +367,10 @@ jobs:
         with:
           toolchain: "1.99"  # 1.100 fails with linker errors at the moment
 
-      - uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4  # v2.9.1
+      - uses: Swatinem/rust-cache@v2.9.3
 
       - name: Set up Python
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@v10.4.0
         with:
           python-version: "3.13"
           activate-environment: "true"
@@ -424,11 +426,11 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4  # v2.9.1
+      - uses: Swatinem/rust-cache@v2.9.3
         with:
           prefix-key: "v2-rust"
 
-      - uses: ruby/setup-ruby@7f797815d8adceb1c412e7abefdd1ab4abc47a5f # v1.335.0
+      - uses: ruby/setup-ruby@v1.346.0
         with:
           ruby-version: '3.4'
 
@@ -474,7 +476,7 @@ jobs:
 
       - name: Upload raw build log
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: raw_xcodebuild.log
           path: raw_xcodebuild.log
@@ -485,7 +487,7 @@ jobs:
 
       - name: Upload raw test log
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: raw_xcodetest.log
           path: raw_xcodetest.log
@@ -502,11 +504,11 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4  # v2.9.1
+      - uses: Swatinem/rust-cache@v2.9.3
         with:
           prefix-key: "v2-rust"
 
-      - uses: ruby/setup-ruby@7f797815d8adceb1c412e7abefdd1ab4abc47a5f # v1.335.0
+      - uses: ruby/setup-ruby@v1.346.0
         with:
           ruby-version: '3.4'
 
@@ -528,7 +530,7 @@ jobs:
 
       - name: Upload raw test log
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: raw_sample_xcodetest.log
           path: raw_sample_xcodetest.log
@@ -543,24 +545,26 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4  # v2.9.1
+      - uses: Swatinem/rust-cache@v2.9.3
 
       - name: Set up JDK 25
-        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        uses: actions/setup-java@v6.3.0
         with:
           java-version: '25'
           distribution: 'temurin'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        uses: android-actions/setup-android@v4.0.4
         with:
           accept-android-sdk-licenses: true
           log-accepted-android-sdk-licenses: false
           packages: platform-tools
 
       - name: Install Android NDK
+        env:
+          ANDROID_NDK: ${{ env.ANDROID_NDK }}
         run: |
-          sdkmanager "ndk;30.0.16248370"
+          sdkmanager "${ANDROID_NDK}"
 
       - name: Restrict to Linux builds only
         run: |
@@ -588,7 +592,7 @@ jobs:
 
       - name: Upload test results
         if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: gradle-test-failures
           path: test-results/tests
@@ -602,7 +606,7 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4  # v2.9.1
+      - uses: Swatinem/rust-cache@v2.9.3
         with:
           cache-bin: true
 
@@ -620,14 +624,14 @@ jobs:
     if: needs.decide-runs.outputs.yaml-changed == 'true'
     steps:
       - &checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           filter: blob:none
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Install the latest version of uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@v10.4.0
 
       - name: Install yamllint
         run: |
@@ -647,7 +651,7 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4  # v2.9.1
+      - uses: Swatinem/rust-cache@v2.9.3
         with:
           cache-bin: true
 
@@ -692,7 +696,7 @@ jobs:
           toolchain: "${{ env.MSRV }}"
           components: clippy
 
-      - uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4  # v2.9.1
+      - uses: Swatinem/rust-cache@v2.9.3
 
       - run: cargo clippy --version
 
@@ -713,10 +717,10 @@ jobs:
         with:
           toolchain: "stable"
 
-      - uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4  # v2.9.1
+      - uses: Swatinem/rust-cache@v2.9.3
 
       - name: Install the latest version of uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@v10.4.0
 
       - name: Lint Python
         run: make lint-python
@@ -729,12 +733,12 @@ jobs:
       - *checkout
 
       - name: Install the latest version of uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@v10.4.0
 
       - name: Internal metrics docs consistency check
         run: |
           make docs-metrics
-          if ! git diff --exit-code HEAD -- docs/user/collected-metrics/metrics.md; then
+          if ! git diff --exit-code HEAD -- docs/user/user/collected-metrics/metrics.md; then
             echo "=================================================="
             echo "metrics.md is different from what's stored in git."
             echo "Please regenerate the file using:"
@@ -754,24 +758,26 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6  # v2.9.2
+      - uses: Swatinem/rust-cache@v2.9.3
 
       - name: Set up JDK 25
-        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        uses: actions/setup-java@v6.3.0
         with:
           java-version: '25'
           distribution: 'temurin'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        uses: android-actions/setup-android@v4.0.4
         with:
           accept-android-sdk-licenses: true
           log-accepted-android-sdk-licenses: false
           packages: platform-tools
 
       - name: Install Android NDK
+        env:
+          ANDROID_NDK: ${{ env.ANDROID_NDK }}
         run: |
-          sdkmanager "ndk;30.0.16248370"
+          sdkmanager "${ANDROID_NDK}"
 
       - name: Restrict to Linux builds only
         run: |
@@ -818,7 +824,7 @@ jobs:
           toolchain: "${{ env.MSRV }}"
           components: rustfmt
 
-      - uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4  # v2.9.1
+      - uses: Swatinem/rust-cache@v2.9.3
 
       - run: rustfmt --version
 
@@ -831,7 +837,7 @@ jobs:
     needs: [decide-runs]
     permissions:
       security-events: write # required for uploading code scanning alerts
-    uses: mozilla/ssdlc-actions/.github/workflows/code-security-analysis-public-repo.yml@838591432e264476b97a8ff18549a0e9bdb0dcea # 2026-07-27
+    uses: mozilla/ssdlc-actions/.github/workflows/code-security-analysis-public-repo.yml@e9f3e1160146ff2bad75433503e410d71835de80 # 2026-11-20
 
   report-result:
     runs-on: ubuntu-latest

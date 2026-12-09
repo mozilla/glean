@@ -149,13 +149,13 @@ fn main() {
                                 glean_metrics::test_metrics::sample_boolean.set(val);
                             }
                             Action::Counter => {
-                                let val = rng.i32(0..2);
+                                let val = rng.u32(0..2);
                                 log::info!("Adding counter={val}");
                                 glean_metrics::test_metrics::sample_counter.add(val);
                             }
                             Action::DualLabeledStatic => {
-                                let val = rng.i32(1..101);
-                                log::info!("Setting dual-labeld val={val}");
+                                let val = rng.u32(1..101);
+                                log::info!("Setting dual-labeled val={val}");
                                 glean_metrics::test_metrics::static_static
                                     .get("key1", "category1")
                                     .add(val);
@@ -178,9 +178,9 @@ fn main() {
                             Action::DualLabeledDyamic => {
                                 let key = format!("key-{}", rng.u8(0..16));
                                 let cat = format!("cat-{}", rng.u8(0..16));
-                                let val = rng.i32(1..101);
+                                let val = rng.u32(1..101);
 
-                                log::info!("Setting dual-labeld key={key} cat={cat} val={val}");
+                                log::info!("Setting dual-labeled key={key} cat={cat} val={val}");
                                 glean_metrics::test_metrics::dynamic_dynamic
                                     .get(key, cat)
                                     .add(val);

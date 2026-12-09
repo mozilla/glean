@@ -73,12 +73,12 @@ class PingTypeTest {
         )
 
         counter.add()
-        assertEquals(1, counter.testGetValue())
+        assertEquals(1u, counter.testGetValue())
 
         var callbackWasCalled = false
         customPing.testBeforeNextSubmit { reason ->
             assertNull(reason)
-            assertEquals(1, counter.testGetValue())
+            assertEquals(1u, counter.testGetValue())
             callbackWasCalled = true
         }
 
@@ -89,7 +89,7 @@ class PingTypeTest {
         triggerWorkManager(context)
 
         val request = server.takeRequest(20L, TimeUnit.SECONDS)!!
-        val docType = request.path!!.split("/")[3]
+        val docType = request.target.split("/")[3]
         assertEquals("custom", docType)
 
         val pingJson = JSONObject(request.getPlainBody())
@@ -144,7 +144,7 @@ class PingTypeTest {
         )
 
         counter.add()
-        assertEquals(1, counter.testGetValue())
+        assertEquals(1u, counter.testGetValue())
 
         var job = customPing.testBeforeNextSubmit { _ ->
             assertTrue(true)
@@ -200,14 +200,14 @@ class PingTypeTest {
         )
 
         counter.add()
-        assertEquals(1, counter.testGetValue())
+        assertEquals(1u, counter.testGetValue())
 
         customPing.submit()
         // Trigger worker task to upload the pings in the background
         triggerWorkManager(context)
 
         val request = server.takeRequest(20L, TimeUnit.SECONDS)!!
-        val docType = request.path!!.split("/")[3]
+        val docType = request.target.split("/")[3]
         assertEquals("custom_ping", docType)
 
         val pingJson = JSONObject(request.getPlainBody())
@@ -252,14 +252,14 @@ class PingTypeTest {
         )
 
         counter.add()
-        assertEquals(1, counter.testGetValue())
+        assertEquals(1u, counter.testGetValue())
 
         customPing.submit()
         // Trigger worker task to upload the pings in the background
         triggerWorkManager(context)
 
         val request = server.takeRequest(20L, TimeUnit.SECONDS)!!
-        val docType = request.path!!.split("/")[3]
+        val docType = request.target.split("/")[3]
         assertEquals("custom-ping", docType)
 
         val pingJson = JSONObject(request.getPlainBody())
@@ -304,14 +304,14 @@ class PingTypeTest {
         )
 
         counter.add()
-        assertEquals(1, counter.testGetValue())
+        assertEquals(1u, counter.testGetValue())
 
         customPing.submit()
         // Trigger worker task to upload the pings in the background
         triggerWorkManager(context)
 
         val request = server.takeRequest(20L, TimeUnit.SECONDS)!!
-        val docType = request.path!!.split("/")[3]
+        val docType = request.target.split("/")[3]
         assertEquals("custom", docType)
 
         val pingJson = JSONObject(request.getPlainBody())
@@ -357,7 +357,7 @@ class PingTypeTest {
         )
 
         counter.add()
-        assertEquals(1, counter.testGetValue())
+        assertEquals(1u, counter.testGetValue())
 
         assertEquals("alpha-beta-gamma-delta", Glean.testGetExperimentationId())
 
@@ -366,7 +366,7 @@ class PingTypeTest {
         triggerWorkManager(context)
 
         val request = server.takeRequest(20L, TimeUnit.SECONDS)!!
-        val docType = request.path!!.split("/")[3]
+        val docType = request.target.split("/")[3]
         assertEquals("custom", docType)
 
         val pingJson = JSONObject(request.getPlainBody())

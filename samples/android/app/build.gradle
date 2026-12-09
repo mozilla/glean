@@ -3,19 +3,13 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 apply plugin: 'com.android.application'
-apply plugin: 'kotlin-android'
 apply plugin: 'kotlinx-serialization'
 
 android {
     namespace = "org.mozilla.samples.gleancore"
 
-    ndkVersion = rootProject.ext.build.ndkVersion
-    compileSdk = rootProject.ext.build.compileSdkVersion
-
     defaultConfig {
         applicationId "org.mozilla.samples.gleancore"
-        minSdk = rootProject.ext.build['minSdkVersion']
-        targetSdk = rootProject.ext.build['targetSdkVersion']
         // Keep the version in sync with gleanExpireByVersion which is
         // set below, near the end of the file.
         versionCode 1
@@ -24,15 +18,9 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    buildTypes {
-        release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-        }
-    }
-
     buildFeatures {
         viewBinding = true
+        // The Glean Gradle plugin's generated GleanBuildInfo reads the app's version from BuildConfig.
         buildConfig = true
     }
 }
@@ -41,7 +29,6 @@ dependencies {
     implementation project(':glean')
 
     implementation libs.androidx.appcompat
-    implementation libs.androidx.browser
 
     androidTestImplementation libs.mockwebserver
     androidTestImplementation libs.test.core
@@ -50,7 +37,6 @@ dependencies {
     androidTestImplementation libs.test.rules
     androidTestImplementation libs.test.runner
     androidTestImplementation libs.test.uiautomator
-    androidTestImplementation libs.test.work
 }
 
 ext.gleanNamespace = "mozilla.telemetry.glean"

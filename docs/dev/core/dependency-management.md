@@ -64,6 +64,8 @@ Following are some guidelines to ensure compatibility with mozilla-central:
 
 In case of uncertainty defer a decision to :janerik or :chutten.
 
+See also the guidelines on [reviewing Dependabot pull request](../dependabot.md).
+
 #### Manual dependency updates
 
 You can manually check for outdated dependencies using [cargo-outdated].
@@ -80,5 +82,5 @@ cargo update
 ```
 
 [Dependabot]: https://dependabot.com/
-[updating-sdk]: https://firefox-source-docs.mozilla.org/toolkit/components/glean/updating_sdk.html
+[updating-sdk]: https://firefox-source-docs.mozilla.org/toolkit/components/glean/dev/updating_sdk.html
 [cargo-outdated]: https://crates.io/crates/cargo-outdated

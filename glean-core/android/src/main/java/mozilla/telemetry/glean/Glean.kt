@@ -272,10 +272,14 @@ open class GleanInternalAPI internal constructor() {
                 pingLifetimeMaxTime = configuration.pingLifetimeMaxTime.toULong(),
                 maxPendingPingsCount = configuration.maxPendingPingsCount?.toULong(),
                 maxPendingPingsDirectorySize = configuration.maxPendingPingsDirectorySize?.toULong(),
+                maxRecoverableFailures = configuration.maxRecoverableFailures?.toUInt(),
+                maxWaitAttempts = configuration.maxWaitAttempts?.toUInt(),
+                maxPingBodySize = configuration.maxPingBodySize?.toULong(),
                 sessionMode = configuration.sessionMode,
                 sessionSampleRate = configuration.sessionSampleRate,
                 sessionInactivityTimeoutMs = configuration.sessionInactivityTimeoutMs.toULong(),
                 eventsPingAccelerationFactor = null,
+                flows = configuration.flows,
             )
             val clientInfo = getClientInfo(configuration, buildInfo)
             val callbacks = OnGleanEventsImpl(this@GleanInternalAPI)
@@ -415,6 +419,20 @@ open class GleanInternalAPI internal constructor() {
         gleanTestGetExperimentationId() ?: throw NullPointerException("Experimentation Id is not set")
 
     /**
+     * Returns the `glean.flow_end` events stored for the next "events" ping, oldest first,
+     * for testing purposes only.
+     *
+     * `glean.flow_end` is recorded by Glean itself, so there is no generated metric to call
+     * `testGetValue` on. Each event's extras give the `flow_name`, `flow_seq`, and `reason`,
+     * and for an exit, the `terminating_event`.
+     *
+     * @return the recorded events, or `null` if no flow instance has ended since the last
+     *         "events" ping.
+     */
+    @VisibleForTesting(otherwise = VisibleForTesting.NONE)
+    fun testGetFlowEnds(): List<RecordedEvent>? = gleanTestGetFlowEnds()
+
+    /**
      * EXPERIMENTAL: Register a listener to receive event recording notifications
      *
      * NOTE: Only one listener may be registered for a given tag. Each subsequent registration with
@@ -499,7 +517,7 @@ open class GleanInternalAPI internal constructor() {
         // time the app goes to background.
         gleanHandleClientActive()
 
-        GleanValidation.foregroundCount.add(1)
+        GleanValidation.foregroundCount.add(1u)
     }
 
     /**

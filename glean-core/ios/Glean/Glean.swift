@@ -215,10 +215,14 @@ public final class Glean: @unchecked Sendable {
             pingLifetimeMaxTime: UInt64(configuration.pingLifetimeMaxTime),
             maxPendingPingsCount: configuration.maxPendingPingsCount,
             maxPendingPingsDirectorySize: configuration.maxPendingPingsDirectorySize,
+            maxRecoverableFailures: configuration.maxRecoverableFailures,
+            maxWaitAttempts: configuration.maxWaitAttempts,
+            maxPingBodySize: configuration.maxPingBodySize,
             sessionMode: configuration.sessionMode,
             sessionSampleRate: configuration.sessionSampleRate,
             sessionInactivityTimeoutMs: configuration.sessionInactivityTimeoutMs,
-            eventsPingAccelerationFactor: configuration.eventsPingAccelerationFactor
+            eventsPingAccelerationFactor: configuration.eventsPingAccelerationFactor,
+            flows: configuration.flows
         )
         let clientInfo = getClientInfo(configuration, buildInfo: buildInfo)
         let callbacks = OnGleanEventsImpl(glean: self)
@@ -349,6 +353,20 @@ public final class Glean: @unchecked Sendable {
     /// - returns: the 'String' experimentation id if set, and `nil` otherwise.
     public func testGetExperimentationId() -> String? {
         return gleanTestGetExperimentationId()
+    }
+
+    /// PUBLIC TEST ONLY FUNCTION.
+    ///
+    /// Returns the `glean.flow_end` events stored for the next "events" ping, oldest first.
+    ///
+    /// `glean.flow_end` is recorded by Glean itself, so there is no generated metric to call
+    /// `testGetValue` on. Each event's extras give the `flow_name`, `flow_seq`, and `reason`,
+    /// and for an exit, the `terminating_event`.
+    ///
+    /// - returns: the recorded events, or `nil` if no flow instance has ended since the last
+    ///            "events" ping.
+    public func testGetFlowEnds() -> [RecordedEvent]? {
+        return gleanTestGetFlowEnds()
     }
 
     /// Returns true if the Glean SDK has been initialized.
@@ -680,7 +698,7 @@ public final class Glean: @unchecked Sendable {
     /// PUBLIC TEST ONLY FUNCTION.
     ///
     /// Returns the current distribution metrics.
-    public func testGetAttribution() -> DistributionMetrics {
+    public func testGetDistribution() -> DistributionMetrics {
         gleanTestGetDistribution()
     }
 }

@@ -310,7 +310,7 @@ Gets the number of errors recorded for a given UUID metric.
 import org.mozilla.yourApplication.GleanMetrics.User
 
 assertEquals(
-    0,
+    0u,
     User.clientId.testGetNumRecordedErrors(ErrorType.INVALID_VALUE)
 )
 ```

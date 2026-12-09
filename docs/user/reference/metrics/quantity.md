@@ -96,7 +96,6 @@ Glean.display.width.set(innerWidth);
 
 #### Recorded errors
 
-* [`invalid_value`](../../user/metrics/error-reporting.md): if a negative value is passed in.
 * [`invalid_type`](../../user/metrics/error-reporting.md): if a floating point or non-number value is given.
 
 ## Testing API
@@ -204,7 +203,7 @@ Gets the number of errors recorded for a given quantity metric.
 import org.mozilla.yourApplication.GleanMetrics.Display
 
 // Did it record an error due to a negative value?
-assertEquals(0, Display.width.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
+assertEquals(0u, Display.width.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
 ```
 </div>
 

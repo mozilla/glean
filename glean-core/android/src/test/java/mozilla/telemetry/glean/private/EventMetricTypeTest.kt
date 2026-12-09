@@ -320,7 +320,7 @@ class EventMetricTypeTest {
         assertEquals("POST", request.method)
         val applicationId = "mozilla-telemetry-glean-test"
         assert(
-            request.path!!.startsWith("/submit/$applicationId/events/"),
+            request.target.startsWith("/submit/$applicationId/events/"),
         )
         val pingJsonData = request.getPlainBody()
         val pingJson = JSONObject(pingJsonData)
@@ -469,7 +469,7 @@ class EventMetricTypeTest {
 
         click.record(ClickExtras(objectId = longString))
 
-        assertEquals(1, click.testGetNumRecordedErrors(ErrorType.INVALID_OVERFLOW))
+        assertEquals(1u, click.testGetNumRecordedErrors(ErrorType.INVALID_OVERFLOW))
     }
 
     @Test

@@ -240,7 +240,7 @@ import org.mozilla.yourApplication.GleanMetrics.SearchDefault
 
 // Was the string truncated, and an error reported?
 assertEquals(
-    0,
+    0u,
     SearchDefault.name.testGetNumRecordedErrors(ErrorType.INVALID_OVERFLOW)
 )
 ```

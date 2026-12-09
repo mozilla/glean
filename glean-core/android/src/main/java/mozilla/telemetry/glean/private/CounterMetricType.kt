@@ -36,7 +36,7 @@ class CounterMetricType {
      *
      * @param amount The amount to increase by. Should be positive.
      */
-    fun add(amount: Int = 1) {
+    fun add(amount: UInt = 1u) {
         Dispatchers.Delayed.launch {
             if (this::inner.isInitialized) {
                 inner.add(amount)

@@ -8,36 +8,10 @@
 import groovy.json.JsonOutput
 
 apply plugin: 'com.android.library'
-apply plugin: 'kotlin-android'
 apply plugin: 'org.mozilla.rust-android-gradle.rust-android'
 
 android {
     namespace = "mozilla.telemetry.glean_native"
-
-    ndkVersion = rootProject.ext.build.ndkVersion
-    compileSdk = rootProject.ext.build.compileSdkVersion
-
-    defaultConfig {
-        minSdk = rootProject.ext.build['minSdkVersion']
-        targetSdk = rootProject.ext.build['targetSdkVersion']
-    }
-
-    buildTypes {
-        debug {
-            // Export our rules in debug, as a consumer might still enable proguard/r8
-            consumerProguardFiles "$projectDir/proguard-rules-consumer.pro"
-        }
-
-        release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            consumerProguardFiles "$projectDir/proguard-rules-consumer.pro"
-        }
-
-        withoutLib {
-            initWith release
-        }
-    }
 
     // Uncomment to include debug symbols in native library builds.
     // packagingOptions { doNotStrip "**/*.so" }
@@ -88,8 +62,6 @@ configurations {
     // Stores the JNA jar file
     jna {
         canBeConsumed = false
-        canBeResolved = true
-        canBeDeclared = true
     }
     // Native Glean library, this is the one compatible with the user's local machine.  We use it
     // to run uniffi-bindgen against.
@@ -97,18 +69,7 @@ configurations {
 }
 
 dependencies {
-    jna(libs.jna) {
-        artifact {
-            type = "jar"
-        }
-    }
-}
-
-// Referenced by name so `cargoBuild` does not have to exist yet.
-tasks.configureEach { task ->
-    if (task.name.startsWith("merge") && task.name.endsWith("JniLibFolders")) {
-        task.dependsOn("cargoBuild")
-    }
+    jna libs.jna
 }
 
 // Extract JNI dispatch libraries from the JAR into a directory, so that we can then package them
@@ -124,7 +85,7 @@ def extractLibJniDispatch = tasks.register("extractLibJniDispatch", Copy) {
     from(zipTree(jnaJar)) {
         include "**/libjnidispatch.*"
     }
-    into layout.buildDirectory.dir("libjnidispatch").get()
+    into layout.buildDirectory.dir("libjnidispatch")
 }
 
 def packageLibsForTest = tasks.register("packageLibsForTest", Jar) {
@@ -132,68 +93,42 @@ def packageLibsForTest = tasks.register("packageLibsForTest", Jar) {
 
     from extractLibJniDispatch
     from layout.buildDirectory.dir("rustJniLibs/desktop")
-    dependsOn tasks["cargoBuild${rootProject.ext.nativeRustTarget.capitalize()}"]
-}
-
-def copyGleanNative = tasks.register("copyGleanNative", Copy) {
-    from layout.buildDirectory.dir("rustJniLibs/desktop")
-    into layout.buildDirectory.dir("gleanNative")
-    dependsOn("cargoBuild${rootProject.ext.nativeRustTarget.capitalize()}")
+    dependsOn(tasks.named { it ==~ /cargoBuild(Darwin|Linux|Win32).*/ })
 }
 
 artifacts {
     // Connect task output to configurations
     forUnitTests(packageLibsForTest)
-    gleanNative(copyGleanNative)
+    gleanNative(layout.buildDirectory.dir("rustJniLibs/desktop")) {
+        builtBy "cargoBuild${rootProject.ext.nativeRustTarget.capitalize()}"
+    }
 }
 
 apply from: "$rootDir/publish.gradle"
 ext.configurePublish()
 
-afterEvaluate {
-    publishing {
-        publications {
-            // Publish a second package named `glean-native-forUnitTests` to Maven with the
-            // `forUnitTests` output.  This contains the same content as our `forUnitTests`
-            // configuration. Publishing it allows the android-components code to depend on it.
-            forUnitTests(MavenPublication) {
-                artifact tasks['packageLibsForTest']
-                artifact file("${rootProject.projectDir}/DEPENDENCIES.md"), {
-                    extension = "LICENSES.md"
-                }
-                pom {
-                    groupId = rootProject.ext.library.groupId
-                    artifactId = "${project.ext.artifactId}-forUnitTests"
-                    description = project.ext.description
-                    // For mavenLocal publishing workflow, increment the version number every publish.
-                    version = rootProject.ext.library.version + (rootProject.hasProperty('local') ? '-' + rootProject.property('local') : '')
-                    packaging = "jar"
+def checkFilesForMavenArtifact = tasks.register("checkFilesForMavenArtifact-${project.ext.artifactId}", Exec) {
+    dependsOn("publish")
+    commandLine "${rootProject.projectDir}/bin/check-artifact.sh", project.layout.buildDirectory.get().asFile, project.ext.artifactId
+}
+tasks.named("checkMavenArtifacts") { dependsOn(checkFilesForMavenArtifact) }
 
-                    licenses {
-                        license {
-                            name = libLicense
-                            url = libLicenseUrl
-                        }
-                    }
-
-                    developers {
-                        developer {
-                            name = 'Sync Team'
-                            email = 'sync-team@mozilla.com'
-                        }
-                    }
-
-                    scm {
-                        connection = libVcsUrl
-                        developerConnection = libVcsUrl
-                        url = libUrl
-                    }
-                }
-
-                // This is never the publication we want to use when publishing a
-                // parent project with us as a child `project()` dependency.
-                alias = true
+publishing {
+    publications {
+        // Publish a second package named `glean-native-forUnitTests` to Maven with the
+        // `forUnitTests` output.  This contains the same content as our `forUnitTests`
+        // configuration. Publishing it allows the android-components code to depend on it.
+        forUnitTests(MavenPublication) { publication ->
+            artifact packageLibsForTest
+            artifact file("${rootProject.projectDir}/DEPENDENCIES.md"), {
+                extension = "LICENSES.md"
             }
+            configurePom(publication, "${project.ext.artifactId}-forUnitTests")
+            pom.packaging = "jar"
+
+            // This is never the publication we want to use when publishing a
+            // parent project with us as a child `project()` dependency.
+            alias = true
         }
     }
 }

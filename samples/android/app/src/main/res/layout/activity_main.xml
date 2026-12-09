@@ -4,8 +4,13 @@
    - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
 
 
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+<LinearLayout
     android:id="@+id/buttonList"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -71,4 +76,40 @@
         android:layout_height="wrap_content"
         />
 
+    <!-- Flows pilot: one button per sync_auth event is added here by MainActivity. -->
+    <TextView
+        android:id="@+id/syncAuthHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:text="@string/sync_auth_header" />
+
+    <LinearLayout
+        android:id="@+id/syncAuthButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <Button
+        android:id="@+id/buttonShowFlowEnds"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:text="@string/show_flow_ends" />
+
+    <Button
+        android:id="@+id/buttonSubmitEvents"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:text="@string/submit_events" />
+
+    <TextView
+        android:id="@+id/flowEndsText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:textIsSelectable="true" />
+
 </LinearLayout>
+</ScrollView>

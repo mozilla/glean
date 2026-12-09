@@ -250,3 +250,112 @@ party:
               - type: string
               - type: number
               - type: boolean
+
+sync_auth:
+  opened:
+    type: event
+    description: |
+      The Turn on Sync screen was opened. Starts the sync_auth flow. Mirrors the Fenix event of the same name.
+    bugs:
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=2077152
+    data_reviews:
+      - N/A
+    notification_emails:
+      - CHANGE-ME@example.com
+    expires: never
+
+  closed:
+    type: event
+    description: |
+      The Turn on Sync screen was closed. Fenix also records this after a successful sign-in. Mirrors the Fenix event of the same name.
+    bugs:
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=2077152
+    data_reviews:
+      - N/A
+    notification_emails:
+      - CHANGE-ME@example.com
+    expires: never
+
+  sign_in:
+    type: event
+    description: |
+      The user signed in to an existing account. Mirrors the Fenix event of the same name.
+    bugs:
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=2077152
+    data_reviews:
+      - N/A
+    notification_emails:
+      - CHANGE-ME@example.com
+    expires: never
+
+  sign_up:
+    type: event
+    description: |
+      The user created an account. Mirrors the Fenix event of the same name.
+    bugs:
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=2077152
+    data_reviews:
+      - N/A
+    notification_emails:
+      - CHANGE-ME@example.com
+    expires: never
+
+  paired:
+    type: event
+    description: |
+      The user signed in by pairing with another device. Mirrors the Fenix event of the same name.
+    bugs:
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=2077152
+    data_reviews:
+      - N/A
+    notification_emails:
+      - CHANGE-ME@example.com
+    expires: never
+
+  other_external:
+    type: event
+    description: |
+      The user authenticated by some other external means. Mirrors the Fenix event of the same name.
+    bugs:
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=2077152
+    data_reviews:
+      - N/A
+    notification_emails:
+      - CHANGE-ME@example.com
+    expires: never
+
+  scan_pairing:
+    type: event
+    description: |
+      The user chose to scan a pairing QR code. Mirrors the Fenix event of the same name.
+    bugs:
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=2077152
+    data_reviews:
+      - N/A
+    notification_emails:
+      - CHANGE-ME@example.com
+    expires: never
+
+  pairing_scanner_closed:
+    type: event
+    description: |
+      The pairing scanner was closed. Mirrors the Fenix event of the same name.
+    bugs:
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=2077152
+    data_reviews:
+      - N/A
+    notification_emails:
+      - CHANGE-ME@example.com
+    expires: never
+
+  use_email:
+    type: event
+    description: |
+      The user chose to use email to sign in. Mirrors the Fenix event of the same name.
+    bugs:
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=2077152
+    data_reviews:
+      - N/A
+    notification_emails:
+      - CHANGE-ME@example.com
+    expires: never

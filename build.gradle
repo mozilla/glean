@@ -9,8 +9,10 @@
 buildscript {
     ext.build = [
         ndkVersion: "30.0.16248370", // Keep it in sync in TC Dockerfile.
-        compileSdkVersion: 36,
-        targetSdkVersion: 36,
+        compileSdkMajorVersion: 37,
+        compileSdkMinorVersion: 2,
+        targetSdkVersion: 37,
+        buildToolsVersion: "37.0.0", // Keep it in sync in TC Dockerfile.
         minSdkVersion: 26,
         jvmTargetCompatibility: 17,
     ]
@@ -18,9 +20,7 @@ buildscript {
     repositories {
         google()
         mavenCentral()
-        maven {
-            url = "https://plugins.gradle.org/m2/"
-        }
+        gradlePluginPortal()
     }
     dependencies {
         // NOTE: Do not place your application dependencies here; they belong
@@ -41,33 +41,13 @@ plugins {
     alias libs.plugins.detekt
 }
 
-allprojects {
-    repositories {
-        google()
-        mavenCentral()
-        maven {
-            url = "https://maven.mozilla.org/maven2"
-        }
-    }
-}
-
-task clean(type: Delete) {
-    delete rootProject.buildDir
+tasks.register("clean", Delete) {
+    delete rootProject.layout.buildDirectory
 }
 
 // Avoid Gradle namespace collision.  This is here, rather than in `buildscript
 // { ... }`, to avoid issues with importing.
 import com.sun.jna.Platform as DefaultPlatform
-
-//  application-services has hooks to download external dependencies here. This
-//  has been removed since `glean-core` doesn't have any external dependencies for now.
-
-Properties localProperties = null
-if (file('local.properties').canRead()) {
-    localProperties = new Properties()
-    localProperties.load(file('local.properties').newDataInputStream())
-    logger.lifecycle('Local configuration: loaded local.properties')
-}
 
 // Default to debug builds, but force release builds on CI
 ext.cargoProfile = "debug"
@@ -97,57 +77,53 @@ ext.rustTargets = [
 ]
 
 // Generate libs for our current platform so we can run unit tests.
-switch (DefaultPlatform.RESOURCE_PREFIX) {
-    case 'darwin':
-    case 'darwin-x86-64':
-        ext.nativeRustTarget = 'darwin-x86-64'
-        break
-    case 'darwin-aarch64':
-        ext.nativeRustTarget = 'darwin-aarch64'
-        break
-    case 'linux-x86-64':
-        ext.nativeRustTarget = 'linux-x86-64'
-        break
-    case 'win32-x86-64':
-        ext.nativeRustTarget = 'win32-x86-64-gnu'
-        break
-}
+// rust-android-gradle names the desktop targets after JNA's resource prefixes, except on Windows, where the
+// name also picks the GNU or MSVC toolchain.
+ext.nativeRustTarget = DefaultPlatform.RESOURCE_PREFIX == 'win32-x86-64' ? 'win32-x86-64-gnu' : DefaultPlatform.RESOURCE_PREFIX
 ext.rustTargets += ext.nativeRustTarget
 
 subprojects {
     apply plugin: 'maven-publish'
 
+    // Settings shared by all modules.
+    pluginManager.withPlugin('com.android.base') {
+        android {
+            ndkVersion = rootProject.ext.build.ndkVersion
+            compileSdk { version = release(rootProject.ext.build.compileSdkMajorVersion) { minorApiLevel = rootProject.ext.build.compileSdkMinorVersion } }
+            buildToolsVersion = rootProject.ext.build.buildToolsVersion
 
-    // Kotlin settings applicable to all modules.
-    afterEvaluate {
-        if (it.hasProperty('android')) {
-            android {
-                compileOptions {
-                    sourceCompatibility = JavaVersion.toVersion(rootProject.ext.build.jvmTargetCompatibility)
-                    targetCompatibility = JavaVersion.toVersion(rootProject.ext.build.jvmTargetCompatibility)
-                }
-
-                buildFeatures {
-                    buildConfig = true
-                }
-
-                publishing {
-                    singleVariant('release') {
-                        withSourcesJar()
-                    }
-                }
+            defaultConfig {
+                minSdk = rootProject.ext.build.minSdkVersion
+                targetSdk = rootProject.ext.build.targetSdkVersion
             }
-        }
-        pluginManager.withPlugin('java') {
-            java {
+
+            compileOptions {
                 sourceCompatibility = JavaVersion.toVersion(rootProject.ext.build.jvmTargetCompatibility)
                 targetCompatibility = JavaVersion.toVersion(rootProject.ext.build.jvmTargetCompatibility)
             }
+
+            publishing {
+                singleVariant('release') {
+                    withSourcesJar()
+                }
+            }
         }
-        tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).all {
-            kotlinOptions.allWarningsAsErrors = true
-            compilerOptions.jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.fromTarget("${rootProject.ext.build.jvmTargetCompatibility}")
+    }
+    pluginManager.withPlugin('com.android.library') {
+        android {
+            defaultConfig {
+                consumerProguardFiles "$projectDir/proguard-rules-consumer.pro"
+            }
         }
+    }
+    pluginManager.withPlugin('java') {
+        java {
+            sourceCompatibility = JavaVersion.toVersion(rootProject.ext.build.jvmTargetCompatibility)
+            targetCompatibility = JavaVersion.toVersion(rootProject.ext.build.jvmTargetCompatibility)
+        }
+    }
+    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+        compilerOptions.allWarningsAsErrors = true
     }
 
     // This allows to invoke Gradle like `./gradlew publishToRootProjectBuildDir` (equivalent to
@@ -156,18 +132,18 @@ subprojects {
         repositories {
             maven {
                 name = "rootProjectBuildDir"
-                url = "file://${project.rootProject.buildDir}/maven"
+                url = rootProject.layout.buildDirectory.dir("maven")
             }
             maven {
                 name = "projectBuildDir"
-                url = "file://${project.buildDir}/maven"
+                url = layout.buildDirectory.dir("maven")
             }
         }
     }
 }
 
 detekt {
-    source.from(files("${projectDir}/glean-core", "${projectDir}/samples/android", "buildSrc"))
+    source.from(files("${projectDir}/glean-core", "${projectDir}/samples/android"))
     config.from(files("${projectDir}/.detekt.yml"))
     buildUponDefaultConfig = true
     reports {
@@ -194,18 +170,20 @@ dependencies {
     }
 }
 
-task ktlint(type: JavaExec, group: "verification") {
+tasks.register("ktlint", JavaExec) {
+    group = "verification"
     description = "Check Kotlin code style."
     classpath = configurations.ktlint
     mainClass.set("com.pinterest.ktlint.Main")
-    args "${projectDir}/glean-core/**/*.kt", "${projectDir}/samples/android/**/*.kt", "buildSrc/**/*.kt", "!**/build/**"
+    args "${projectDir}/glean-core/**/*.kt", "${projectDir}/samples/android/**/*.kt", "!**/build/**"
 }
 
-task ktlintFormat(type: JavaExec, group: "formatting") {
+tasks.register("ktlintFormat", JavaExec) {
+    group = "formatting"
     description = "Fix Kotlin code style deviations."
     classpath = configurations.ktlint
     mainClass.set("com.pinterest.ktlint.Main")
-    args "-F", "${projectDir}/glean-core/**/*.kt", "${projectDir}/samples/android/**/*.kt", "buildSrc/**/*.kt", "!**/build/**"
+    args "-F", "${projectDir}/glean-core/**/*.kt", "${projectDir}/samples/android/**/*.kt", "!**/build/**"
     jvmArgs("--add-opens", "java.base/java.lang=ALL-UNNAMED") // workaround for java.lang.ExceptionInInitializerError
 }
 
@@ -214,6 +192,6 @@ task ktlintFormat(type: JavaExec, group: "formatting") {
 // This shells out to a python script that tries to detect whether the working directory has changed since the last
 // time it was run, and it so then it shells out to `./gradlew publishToMavenLocal -Plocal=<timestamp>` to publish
 // a new version of of the code with an auto-incrementing version number.
-task autoPublishForLocalDevelopment(type: Exec) {
+tasks.register("autoPublishForLocalDevelopment", Exec) {
   commandLine "./build-scripts/publish_to_maven_local_if_modified.py"
 }

@@ -38,14 +38,14 @@ class RateMetricTypeTest {
 
         assertNull(rateMetric.testGetValue())
 
-        rateMetric.addToNumerator(2)
-        rateMetric.addToDenominator(5)
+        rateMetric.addToNumerator(2u)
+        rateMetric.addToDenominator(5u)
 
         // Check that the count was incremented and properly recorded.
-        assertEquals(Rate(2, 5), rateMetric.testGetValue())
+        assertEquals(Rate(2u, 5u), rateMetric.testGetValue())
 
-        rateMetric.addToNumerator(1)
-        assertEquals(Rate(3, 5), rateMetric.testGetValue())
+        rateMetric.addToNumerator(1u)
+        assertEquals(Rate(3u, 5u), rateMetric.testGetValue())
     }
 
     @Test
@@ -60,8 +60,8 @@ class RateMetricTypeTest {
             ),
         )
 
-        rateMetric.addToNumerator(1)
-        rateMetric.addToDenominator(1)
+        rateMetric.addToNumerator(1u)
+        rateMetric.addToDenominator(1u)
         assertNull(
             "rates must not be recorded if they are disabled",
             rateMetric.testGetValue(),
@@ -100,12 +100,12 @@ class RateMetricTypeTest {
         val num1 = NumeratorMetricType(meta1)
         val num2 = NumeratorMetricType(meta2)
 
-        num1.addToNumerator(3)
-        num2.addToNumerator(5)
+        num1.addToNumerator(3u)
+        num2.addToNumerator(5u)
 
-        denom.add(7)
+        denom.add(7u)
 
-        assertEquals(Rate(3, 7), num1.testGetValue())
-        assertEquals(Rate(5, 7), num2.testGetValue())
+        assertEquals(Rate(3u, 7u), num1.testGetValue())
+        assertEquals(Rate(5u, 7u), num2.testGetValue())
     }
 }

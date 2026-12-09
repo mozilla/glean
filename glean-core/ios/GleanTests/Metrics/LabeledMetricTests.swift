@@ -308,8 +308,8 @@ class LabeledMetricTypeTests: XCTestCase {
 
         let labeledValues = labeledCounterMetric.testGetValue()
         XCTAssertEqual(2, labeledValues.count)
-        XCTAssertEqual(1, labeledValues["label1"] as! Int32)
-        XCTAssertEqual(2, labeledValues["label2"] as! Int32)
+        XCTAssertEqual(1, labeledValues["label1"] as! UInt32)
+        XCTAssertEqual(2, labeledValues["label2"] as! UInt32)
     }
 
     func testLabeledMemoryDistribution() {
@@ -341,7 +341,7 @@ class LabeledMetricTypeTests: XCTestCase {
         labeledMetric["label1"].accumulate(1)
         labeledMetric["label2"].accumulate(2)
 
-        let kb = Int64(1024)
+        let kb = UInt64(1024)
 
         XCTAssertEqual(1 * kb, labeledMetric["label1"].testGetValue()!.sum)
         XCTAssertEqual(2 * kb, labeledMetric["label2"].testGetValue()!.sum)

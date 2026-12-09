@@ -1,13 +1,37 @@
 # Unreleased changes
 
-[Full changelog](https://github.com/mozilla/glean/compare/v71.2.0...main)
+[Full changelog](https://github.com/mozilla/glean/compare/v72.0.0...main)
+
+# v72.0.0 (2026-12-09)
+
+[Full changelog](https://github.com/mozilla/glean/compare/v71.2.0...v72.0.0)
+
+* General
+  * Added flows, which group the events of a bounded user task declared in `flows.yaml`. Events recorded while a flow is active carry a `flows` entry identifying the flow instance, each instance's end is reported by a new `glean.flow_end` event, and flows can be turned on or off remotely through the new `flows_enabled` Server Knob. Tests can read `glean.flow_end` with the new `testGetFlowEnds()` General API (`test_get_flow_ends()` in Python and Rust). See [Flows](https://mozilla.github.io/glean/book/user/flows/index.html) in the Glean book ([bug 2077127](https://bugzilla.mozilla.org/show_bug.cgi?id=2077127))
+* Android
+  * The Glean Gradle plugin now passes a `flows.yaml` in the project directory to `glean_parser` by default, alongside `metrics.yaml`, `pings.yaml` and `tags.yaml`, generating `GleanFlows`. Projects that set `gleanYamlFiles` need to add their flows files to it
+  * BUGFIX: Ensure start/stop for a timing distribution don't throw an exception when called before initialize ([#3778](https://github.com/mozilla/glean/pull/3778))
+  * Updated Kotlin to 2.5.0 ([#3827](https://github.com/mozilla/glean/pull/3827))
+  * Updated to Android Gradle Plugin 9.5.3 and Gradle 9.9.3 ([#3779](https://github.com/mozilla/glean/pull/3779), [#3832](https://github.com/mozilla/glean/pull/3832))
+  * Updated Android SDK target to version 37. Apps using Glean now need to compile against Android SDK 37.2 or newer ([#3790](https://github.com/mozilla/glean/pull/3790))
+  * BREAKING CHANGE: Expose `max_recoverable_failures`, `max_wait_attempts` and `max_ping_body_size` as configurable options ([#3771](https://github.com/mozilla/glean/pull/3771))
+  * The Glean Gradle plugin's metrics docs task works with the Gradle configuration cache and prints `glean_parser`'s output as it runs. A failed metrics code or docs generation now fails with the standard Gradle task error instead of a Glean-specific message
+  * BREAKING CHANGES:
+    * Updated counter, denominator, dual_labeled_counter, numerator, rate, quantity, timespan, custom, memory, and timing distribution, and all related labeled metrics to use unsigned integer types where applicable ([#3829](https://github.com/mozilla/glean/pull/3829), [#3833](https://github.com/mozilla/glean/pull/3833))
+      * Counters now saturate at `u32::MAX` instead of `i32::MAX`
+      * Python calls to relevant metrics that pass negative values will throw `ValueError`s
+      * Updated traits where appropriate ([#3834](https://github.com/mozilla/glean/pull/3834))
+    * Updated `test_get_num_recorded_errors` to return an unsigned integer across all metric types ([#3829](https://github.com/mozilla/glean/pull/3829))
+* Rust
+  * Expose `max_pending_pings_count` and `max_pending_pings_directory_size` as configuration options ([#3771](https://github.com/mozilla/glean/pull/3771))
+  * BUGFIX: glean-sym: Don't crash when using dual-labeled counters ([#3837](https://github.com/mozilla/glean/pull/3837))
 
 # v71.2.0 (2026-11-25)
 
 [Full changelog](https://github.com/mozilla/glean/compare/v71.1.0...v71.2.0)
 
 * General
-  * Updated to `glean_parser` v22.1.0 ([#](https://github.com/mozilla/glean/issues/))
+  * Updated to `glean_parser` v22.1.0 ([#3802](https://github.com/mozilla/glean/pull/3802))
 * Rust
   * (Semi-breaking change) Support external backup of the `client_id` ([bug 2093447](https://bugzilla.mozilla.org/show_bug.cgi?id=2093447))
 

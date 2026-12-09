@@ -14,10 +14,13 @@ import kotlinx.coroutines.runBlocking
 import mozilla.telemetry.glean.GleanMetrics.GleanInternalMetrics
 import mozilla.telemetry.glean.GleanMetrics.Pings
 import mozilla.telemetry.glean.config.Configuration
+import mozilla.telemetry.glean.internal.SessionMode
 import mozilla.telemetry.glean.internal.gleanSubmitPingByNameSync
 import mozilla.telemetry.glean.private.CommonMetricData
 import mozilla.telemetry.glean.private.CounterMetricType
 import mozilla.telemetry.glean.private.EventMetricType
+import mozilla.telemetry.glean.private.FlowDefinition
+import mozilla.telemetry.glean.private.FlowRole
 import mozilla.telemetry.glean.private.Lifetime
 import mozilla.telemetry.glean.private.NoExtras
 import mozilla.telemetry.glean.private.NoReasonCodes
@@ -85,7 +88,7 @@ class GleanTest {
         assertEquals(1, server.requestCount)
 
         var request = server.takeRequest(20L, TimeUnit.SECONDS)!!
-        var docType = request.path!!.split("/")[3]
+        var docType = request.target.split("/")[3]
         assertEquals("baseline", docType)
     }
 
@@ -107,7 +110,7 @@ class GleanTest {
         triggerWorkManager(context)
 
         val request = server.takeRequest(20L, TimeUnit.SECONDS)
-        assertEquals(request!!.getHeader("X-Debug-ID"), "this-ping-is-tagged")
+        assertEquals(request!!.headers["X-Debug-ID"], "this-ping-is-tagged")
     }
 
     @Test
@@ -182,6 +185,53 @@ class GleanTest {
         assertEquals("alpha-beta-gamma-delta", Glean.testGetExperimentationId())
     }
 
+    @Test
+    fun `test flow ends are readable in tests`() {
+        val flow = FlowDefinition(
+            name = "onboarding",
+            events = mapOf(
+                "onboarding.started" to FlowRole.START,
+                "onboarding.dismissed" to FlowRole.END,
+            ),
+            autoCloseTimeoutMs = null,
+            disabled = false,
+        )
+        resetGlean(config = Configuration(sessionMode = SessionMode.MANUAL, flows = listOf(flow)))
+
+        fun event(name: String) =
+            EventMetricType<NoExtras>(
+                CommonMetricData(
+                    category = "onboarding",
+                    name = name,
+                    sendInPings = listOf("events"),
+                    lifetime = Lifetime.PING,
+                    disabled = false,
+                    inSession = true,
+                ),
+                allowedExtraKeys = emptyList(),
+            )
+
+        assertNull(Glean.testGetFlowEnds())
+
+        Glean.sessionStart()
+        event("started").record()
+        event("dismissed").record()
+
+        val ended = Glean.testGetFlowEnds()!!
+        assertEquals(1, ended.size)
+        assertEquals("glean", ended[0].category)
+        assertEquals("flow_end", ended[0].name)
+        assertEquals(
+            mapOf(
+                "flow_name" to "onboarding",
+                "flow_seq" to "0",
+                "reason" to "exit",
+                "terminating_event" to "onboarding.dismissed",
+            ),
+            ended[0].extra,
+        )
+    }
+
     // Suppressing our own deprecation before we move over to the new event recording API.
     @Test
     @Suppress("ComplexMethod", "LongMethod", "NestedBlockDepth", "DEPRECATION")
@@ -244,7 +294,7 @@ class GleanTest {
 
             for (ignored in 1..5) {
                 val request = server.takeRequest(5L, TimeUnit.SECONDS)!!
-                val docType = request.path!!.split("/")[3]
+                val docType = request.target.split("/")[3]
 
                 val json = JSONObject(request.getPlainBody())
                 checkPingSchema(json)
@@ -288,7 +338,7 @@ class GleanTest {
                 }
             }
         } finally {
-            server.shutdown()
+            server.close()
             lifecycleRegistry.removeObserver(gleanLifecycleObserver)
         }
     }
@@ -318,11 +368,11 @@ class GleanTest {
             // Session recovery emits a session_end event for the previous abnormal session,
             // which is flushed as an events ping before the dirty_startup baseline ping.
             var request = server.takeRequest(20L, TimeUnit.SECONDS)!!
-            var docType = request.path!!.split("/")[3]
+            var docType = request.target.split("/")[3]
             assertEquals("The first ping must be the session-recovery 'events' ping", "events", docType)
 
             request = server.takeRequest(20L, TimeUnit.SECONDS)!!
-            docType = request.path!!.split("/")[3]
+            docType = request.target.split("/")[3]
             assertEquals("The received ping must be a 'baseline' ping", "baseline", docType)
 
             var baselineJson = JSONObject(request.getPlainBody())
@@ -330,12 +380,12 @@ class GleanTest {
             checkPingSchema(baselineJson)
 
             request = server.takeRequest(20L, TimeUnit.SECONDS)!!
-            docType = request.path!!.split("/")[3]
+            docType = request.target.split("/")[3]
             assertEquals("The received ping must be a 'baseline' ping", "baseline", docType)
             baselineJson = JSONObject(request.getPlainBody())
             assertEquals("active", baselineJson.getJSONObject("ping_info")["reason"])
         } finally {
-            server.shutdown()
+            server.close()
         }
     }
 
@@ -389,7 +439,7 @@ class GleanTest {
         resetGlean(clearStores = false)
 
         // Verify that the callback was executed by testing for the correct value
-        assertEquals("Value must match", 3, counterMetric.testGetValue())
+        assertEquals("Value must match", 3u, counterMetric.testGetValue())
     }
 
     @Test
@@ -558,7 +608,7 @@ class GleanTest {
 
         // Validate the received data.
         val request = server.takeRequest(20L, TimeUnit.SECONDS)!!
-        val docType = request.path!!.split("/")[3]
+        val docType = request.target.split("/")[3]
         assertEquals(pingName, docType)
 
         val pingJson = JSONObject(request.getPlainBody())
@@ -757,7 +807,7 @@ class GleanTest {
         triggerWorkManager(context)
 
         val request = server.takeRequest(20L, TimeUnit.SECONDS)!!
-        val docType = request.path!!.split("/")[3]
+        val docType = request.target.split("/")[3]
         assertEquals("deletion-request", docType)
     }
 
@@ -817,7 +867,7 @@ class GleanTest {
             triggerWorkManager(context)
 
             val request = server.takeRequest(20L, TimeUnit.SECONDS)!!
-            val docType = request.path!!.split("/")[3]
+            val docType = request.target.split("/")[3]
             assertEquals("The received ping must be a 'baseline' ping", "baseline", docType)
 
             val baselineJson = JSONObject(request.getPlainBody())
@@ -828,7 +878,7 @@ class GleanTest {
             val appLifetimeStringMetrics = appLifetimeMetricsObject.getJSONObject("string")
             assertEquals("HELLOOOOO!", appLifetimeStringMetrics.get("telemetry.app_lifetime"))
         } finally {
-            server.shutdown()
+            server.close()
         }
     }
 
@@ -852,7 +902,7 @@ class GleanTest {
         triggerWorkManager(context)
 
         val request = server.takeRequest(20L, TimeUnit.SECONDS)!!
-        assertEquals(request.getHeader("X-Debug-ID"), "valid-tag")
+        assertEquals(request.headers["X-Debug-ID"], "valid-tag")
     }
 
     @Ignore("Bug 1685273: Frequent intermittent failures")
@@ -931,7 +981,7 @@ class GleanTest {
 
         // Validate the received data.
         val request = server.takeRequest(20L, TimeUnit.SECONDS)!!
-        val docType = request.path!!.split("/")[3]
+        val docType = request.target.split("/")[3]
         assertEquals("deletion-request", docType)
     }
 
@@ -978,7 +1028,7 @@ class GleanTest {
         val request = server.takeRequest(20L, TimeUnit.SECONDS)
         val expected = Date()
 
-        val dateHeader = request!!.getHeader("Date")!!
+        val dateHeader = request!!.headers["Date"]!!
         val dateFormat = SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss z", Locale.US)
         dateFormat.timeZone = TimeZone.getTimeZone("GMT")
         val dateParsed = dateFormat.parse(dateHeader)!!

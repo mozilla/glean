@@ -7,6 +7,7 @@ package mozilla.telemetry.glean.private
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import mozilla.telemetry.glean.Dispatchers
 import mozilla.telemetry.glean.Glean
 import mozilla.telemetry.glean.GleanBuildInfo
 import mozilla.telemetry.glean.GleanTimerId
@@ -51,8 +52,8 @@ class TimingDistributionMetricTypeTest {
         // Check that data was properly recorded.
         val snapshot = metric.testGetValue()!!
         // Check the sum
-        assertTrue(snapshot.sum > 0L)
-        assertEquals(snapshot.count, 3L)
+        assertTrue(snapshot.sum > 0uL)
+        assertEquals(snapshot.count, 3uL)
         // Check that the 1L fell into the first bucket (max 1)
         // assertEquals(1L, snapshot.values[1])
         // Check that the 2L fell into the second bucket (max 2)
@@ -125,8 +126,8 @@ class TimingDistributionMetricTypeTest {
         // Check that data was properly recorded in the second ping.
         val snapshot = metric.testGetValue("store2")!!
         // Check the sum
-        assertTrue(snapshot.sum > 0)
-        assertEquals(snapshot.count, 3L)
+        assertTrue(snapshot.sum > 0uL)
+        assertEquals(snapshot.count, 3uL)
         // Check that the 1L fell into the first bucket
         // assertEquals(1L, snapshot.values[1])
         // Check that the 2L fell into the second bucket
@@ -138,7 +139,7 @@ class TimingDistributionMetricTypeTest {
         val snapshot2 = metric.testGetValue("store3")!!
         // Check the sum
         assertEquals(snapshot.sum, snapshot2.sum)
-        assertEquals(snapshot2.count, 3L)
+        assertEquals(snapshot2.count, 3uL)
         // Check that the 1L fell into the first bucket
         // assertEquals(1L, snapshot2.values[1])
         // Check that the 2L fell into the second bucket
@@ -162,49 +163,50 @@ class TimingDistributionMetricTypeTest {
         )
 
         // Accumulate a few values
-        val testSamples = (1L..3L).toList()
+        val testSamples = (1uL..3uL).toList()
         metric.accumulateSamples(testSamples)
 
         // Check that data was properly recorded in the second ping.
         val snapshot = metric.testGetValue("store1")!!
-        val secondsToNanos = 1000L * 1000L * 1000L
+        val secondsToNanos = 1000uL * 1000uL * 1000uL
         // Check the sum
-        assertEquals(6L * secondsToNanos, snapshot.sum)
+        assertEquals(6uL * secondsToNanos, snapshot.sum)
 
         // Check that we got the right number of samples.
-        assertEquals(snapshot.count, 3L)
+        assertEquals(snapshot.count, 3uL)
 
         // We should get a sample in 3 buckets.
         // These numbers are a bit magic, but they correspond to
         // `hist.sample_to_bucket_minimum(i * seconds_to_nanos)` for `i = 1..=3`,
         // which lives in the Rust code.
-        assertEquals(1L, snapshot.values[984625593])
-        assertEquals(1L, snapshot.values[1969251187])
-        assertEquals(1L, snapshot.values[2784941737])
+        assertEquals(1uL, snapshot.values[984625593uL])
+        assertEquals(1uL, snapshot.values[1969251187uL])
+        assertEquals(1uL, snapshot.values[2784941737uL])
 
         // Assure the single sample API properly records.
-        metric.accumulateSingleSample(4L)
+        metric.accumulateSingleSample(4uL)
 
         // Check that this new data was properly recorded in the second ping.
         val snapshotTwo = metric.testGetValue("store1")!!
         // Check the sum
-        assertEquals(10L * secondsToNanos, snapshotTwo.sum)
+        assertEquals(10uL * secondsToNanos, snapshotTwo.sum)
 
         // Check that we got the right number of samples.
-        assertEquals(snapshotTwo.count, 4L)
+        assertEquals(snapshotTwo.count, 4uL)
     }
 
     @Test
     fun `Starting a timer before initialization doesn't crash`() {
-        Glean.testDestroyGleanHandle()
+        Glean.testDestroyGleanHandle(true)
+        Dispatchers.Delayed.reset()
 
         val metric = TimingDistributionMetricType(
             CommonMetricData(
-                disabled = false,
                 category = "telemetry",
+                name = "timingdist1",
                 lifetime = Lifetime.PING,
-                name = "timing_distribution_samples",
-                sendInPings = listOf("store1"),
+                sendInPings = listOf("metrics"),
+                disabled = false,
             ),
             timeUnit = TimeUnit.SECOND,
         )
@@ -213,20 +215,21 @@ class TimingDistributionMetricTypeTest {
         Glean.initialize(context, true, buildInfo = GleanBuildInfo.buildInfo)
         metric.stopAndAccumulate(timerId)
 
-        assertTrue(metric.testGetValue()!!.sum >= 0)
+        assertTrue(metric.testGetValue()!!.sum >= 0uL)
     }
 
     @Test
     fun `Starting and stopping a timer before initialization doesn't crash`() {
-        Glean.testDestroyGleanHandle()
+        Glean.testDestroyGleanHandle(true)
+        Dispatchers.Delayed.reset()
 
         val metric = TimingDistributionMetricType(
             CommonMetricData(
-                disabled = false,
                 category = "telemetry",
+                name = "timingdist2",
                 lifetime = Lifetime.PING,
-                name = "timing_distribution_samples",
-                sendInPings = listOf("store1"),
+                sendInPings = listOf("metrics"),
+                disabled = false,
             ),
             timeUnit = TimeUnit.SECOND,
         )
@@ -235,7 +238,7 @@ class TimingDistributionMetricTypeTest {
         metric.stopAndAccumulate(timerId)
         Glean.initialize(context, true, buildInfo = GleanBuildInfo.buildInfo)
 
-        assertTrue(metric.testGetValue()!!.sum >= 0)
+        assertTrue(metric.testGetValue()!!.sum >= 0uL)
     }
 
     @Test
@@ -252,7 +255,7 @@ class TimingDistributionMetricTypeTest {
         )
 
         metric.stopAndAccumulate(GleanTimerId(1337UL))
-        assertEquals(1, metric.testGetNumRecordedErrors(ErrorType.INVALID_STATE))
+        assertEquals(1u, metric.testGetNumRecordedErrors(ErrorType.INVALID_STATE))
     }
 
     @Test
@@ -286,8 +289,8 @@ class TimingDistributionMetricTypeTest {
         // Check that data was properly recorded.
         val snapshot = metric.testGetValue()!!
         // Check the sum
-        assertTrue(snapshot.sum > 0L)
-        assertEquals(snapshot.count, 3L)
+        assertTrue(snapshot.sum > 0uL)
+        assertEquals(snapshot.count, 3uL)
         // Check that the 1L fell into the first bucket (max 1)
         // assertEquals(1L, snapshot.values[1])
         // Check that the 2L fell into the second bucket (max 2)
@@ -326,9 +329,9 @@ class TimingDistributionMetricTypeTest {
         assertEquals("Test value must match", 17, res)
 
         val snapshot = metric.testGetValue()!!
-        assertTrue("Should have stored some nanoseconds", snapshot.sum > 0L)
+        assertTrue("Should have stored some nanoseconds", snapshot.sum > 0uL)
 
-        assertEquals(snapshot.count, 1L)
+        assertEquals(snapshot.count, 1uL)
     }
 
     @Test

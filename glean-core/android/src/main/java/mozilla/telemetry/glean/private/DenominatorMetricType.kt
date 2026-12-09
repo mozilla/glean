@@ -31,7 +31,7 @@ class DenominatorMetricType(
      *
      * @param amount The amount to increase by. Should be positive.
      */
-    fun add(amount: Int) {
+    fun add(amount: UInt) {
         Dispatchers.Delayed.launch {
             inner.add(amount)
         }

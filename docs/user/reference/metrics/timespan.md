@@ -383,7 +383,7 @@ Regardless of the time unit chosen for the metric, this API expects the raw valu
 ```Kotlin
 import org.mozilla.yourApplication.GleanMetrics.Auth
 
-fun afterLogin(loginElapsedNs: Long) {
+fun afterLogin(loginElapsedNs: ULong) {
     Auth.loginTime.setRawNanos(loginElapsedNs)
     // ...
 }
@@ -494,7 +494,7 @@ in Rust where it's required. `None` or no argument will default to the first val
 ```Kotlin
 import org.mozilla.yourApplication.GleanMetrics.Auth
 
-assertTrue(Auth.loginTime.testGetValue() > 0)
+assertTrue(Auth.loginTime.testGetValue() > 0uL)
 ```
 </div>
 <div data-lang="Java" class="tab">
@@ -564,7 +564,7 @@ Gets the number of errors recorded during operations on this metric.
 import org.mozilla.yourApplication.GleanMetrics.Auth
 
 assertEquals(
-    0,
+    0u,
     Auth.loginTime.testGetNumRecordedErrors(ErrorType.INVALID_VALUE)
 )
 ```

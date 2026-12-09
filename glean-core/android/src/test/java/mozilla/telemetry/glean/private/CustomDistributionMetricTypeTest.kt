@@ -32,27 +32,27 @@ class CustomDistributionMetricTypeTest {
                 name = "custom_distribution",
                 sendInPings = listOf("store1"),
             ),
-            rangeMin = 0L,
-            rangeMax = 60000L,
-            bucketCount = 100,
+            rangeMin = 0uL,
+            rangeMax = 60000uL,
+            bucketCount = 100uL,
             histogramType = HistogramType.EXPONENTIAL,
         )
 
         // Accumulate a few values
-        for (i in 1L..3L) {
+        for (i in 1uL..3uL) {
             metric.accumulateSamples(listOf(i))
         }
 
         // Check that data was properly recorded.
         val snapshot = metric.testGetValue()!!
         // Check the sum
-        assertEquals(6L, snapshot.sum)
+        assertEquals(6uL, snapshot.sum)
         // Check that the 1L fell into the first value bucket
-        assertEquals(1L, snapshot.values[1])
+        assertEquals(1uL, snapshot.values[1uL])
         // Check that the 2L fell into the second value bucket
-        assertEquals(1L, snapshot.values[2])
+        assertEquals(1uL, snapshot.values[2uL])
         // Check that the 3L fell into the third value bucket
-        assertEquals(1L, snapshot.values[3])
+        assertEquals(1uL, snapshot.values[3uL])
     }
 
     @Test
@@ -67,14 +67,14 @@ class CustomDistributionMetricTypeTest {
                 name = "custom_distribution",
                 sendInPings = listOf("store1"),
             ),
-            rangeMin = 0L,
-            rangeMax = 60000L,
-            bucketCount = 100,
+            rangeMin = 0uL,
+            rangeMax = 60000uL,
+            bucketCount = 100uL,
             histogramType = HistogramType.EXPONENTIAL,
         )
 
         // Attempt to store to the distribution
-        metric.accumulateSamples(listOf(0L))
+        metric.accumulateSamples(listOf(0uL))
 
         // Check that nothing was recorded.
         assertNull(
@@ -94,9 +94,9 @@ class CustomDistributionMetricTypeTest {
                 name = "custom_distribution",
                 sendInPings = listOf("store1"),
             ),
-            rangeMin = 0L,
-            rangeMax = 60000L,
-            bucketCount = 100,
+            rangeMin = 0uL,
+            rangeMax = 60000uL,
+            bucketCount = 100uL,
             histogramType = HistogramType.EXPONENTIAL,
         )
         assertNull(metric.testGetValue())
@@ -113,36 +113,36 @@ class CustomDistributionMetricTypeTest {
                 name = "custom_distribution",
                 sendInPings = listOf("store1", "store2", "store3"),
             ),
-            rangeMin = 0L,
-            rangeMax = 60000L,
-            bucketCount = 100,
+            rangeMin = 0uL,
+            rangeMax = 60000uL,
+            bucketCount = 100uL,
             histogramType = HistogramType.EXPONENTIAL,
         )
 
         // Accumulate a few values
-        metric.accumulateSamples(listOf(1L, 2L, 3L))
+        metric.accumulateSamples(listOf(1uL, 2uL, 3uL))
 
         // Check that data was properly recorded in the second ping.
         val snapshot = metric.testGetValue("store2")!!
         // Check the sum
-        assertEquals(6L, snapshot.sum)
+        assertEquals(6uL, snapshot.sum)
         // Check that the 1L fell into the first bucket
-        assertEquals(1L, snapshot.values[1])
+        assertEquals(1uL, snapshot.values[1uL])
         // Check that the 2L fell into the second bucket
-        assertEquals(1L, snapshot.values[2])
+        assertEquals(1uL, snapshot.values[2uL])
         // Check that the 3L fell into the third bucket
-        assertEquals(1L, snapshot.values[3])
+        assertEquals(1uL, snapshot.values[3uL])
 
         // Check that data was properly recorded in the third ping.
         val snapshot2 = metric.testGetValue("store3")!!
         // Check the sum
-        assertEquals(6L, snapshot2.sum)
+        assertEquals(6uL, snapshot2.sum)
         // Check that the 1L fell into the first bucket
-        assertEquals(1L, snapshot2.values[1])
+        assertEquals(1uL, snapshot2.values[1uL])
         // Check that the 2L fell into the second bucket
-        assertEquals(1L, snapshot2.values[2])
+        assertEquals(1uL, snapshot2.values[2uL])
         // Check that the 3L fell into the third bucket
-        assertEquals(1L, snapshot2.values[3])
+        assertEquals(1uL, snapshot2.values[3uL])
     }
 
     @Test
@@ -156,55 +156,32 @@ class CustomDistributionMetricTypeTest {
                 name = "custom_distribution_samples",
                 sendInPings = listOf("store1"),
             ),
-            rangeMin = 0L,
-            rangeMax = 60000L,
-            bucketCount = 100,
+            rangeMin = 0uL,
+            rangeMax = 60000uL,
+            bucketCount = 100uL,
             histogramType = HistogramType.EXPONENTIAL,
         )
 
         // Accumulate a few values
-        val testSamples = (1L..3L).toList()
+        val testSamples = (1uL..3uL).toList()
         metric.accumulateSamples(testSamples)
 
         // Check that data was properly recorded in the second ping.
         val snapshot = metric.testGetValue("store1")!!
         // Check the sum
-        assertEquals(6L, snapshot.sum)
+        assertEquals(6uL, snapshot.sum)
         // Check that the 1L fell into the first bucket
-        assertEquals(1L, snapshot.values[1])
+        assertEquals(1uL, snapshot.values[1uL])
         // Check that the 2L fell into the second bucket
-        assertEquals(1L, snapshot.values[2])
+        assertEquals(1uL, snapshot.values[2uL])
         // Check that the 3L fell into the third bucket
-        assertEquals(1L, snapshot.values[3])
+        assertEquals(1uL, snapshot.values[3uL])
 
         // Check that the single sample API records correctly.
-        metric.accumulateSingleSample(4L)
+        metric.accumulateSingleSample(4uL)
 
         val snapshotTwo = metric.testGetValue("store1")!!
-        assertEquals(10L, snapshotTwo.sum)
-        assertEquals(4L, snapshotTwo.count)
-    }
-
-    @Test
-    fun `Accumulating negative values records an error`() {
-        // Define a custom distribution metric which will be stored in multiple stores
-        val metric = CustomDistributionMetricType(
-            CommonMetricData(
-                disabled = false,
-                category = "telemetry",
-                lifetime = Lifetime.PING,
-                name = "custom_distribution_samples",
-                sendInPings = listOf("store1"),
-            ),
-            rangeMin = 0L,
-            rangeMax = 60000L,
-            bucketCount = 100,
-            histogramType = HistogramType.EXPONENTIAL,
-        )
-
-        // Accumulate a few values
-        metric.accumulateSamples(listOf(-1L))
-
-        assertEquals(1, metric.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
+        assertEquals(10uL, snapshotTwo.sum)
+        assertEquals(4uL, snapshotTwo.count)
     }
 }

@@ -4,7 +4,6 @@
 
 from glean import metrics
 from glean.metrics import Lifetime, CommonMetricData
-from glean import testing
 
 
 def test_the_api_saves_to_its_storage_engine():
@@ -90,28 +89,3 @@ def test_api_saves_to_secondary_pings():
 
     # Check that the metric was properly overwritten on the second ping
     assert 10 == quantity_metric.test_get_value("store2")
-
-
-def test_negative_values_are_not_counted():
-    # Define a quantity metric, which will be stored in "store1"
-    quantity_metric = metrics.QuantityMetricType(
-        CommonMetricData(
-            disabled=False,
-            category="telemetry",
-            lifetime=Lifetime.APPLICATION,
-            name="quantity_metric",
-            send_in_pings=["store1"],
-            label=None,
-        )
-    )
-
-    quantity_metric.set(1)
-
-    # Check that the metric was properly recorded
-    assert 1 == quantity_metric.test_get_value("store1")
-
-    quantity_metric.set(-10)
-
-    # Check that the quantity was NOT recorded
-    assert 1 == quantity_metric.test_get_value("store1")
-    assert 1 == quantity_metric.test_get_num_recorded_errors(testing.ErrorType.INVALID_VALUE)

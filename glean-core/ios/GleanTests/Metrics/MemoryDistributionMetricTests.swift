@@ -25,11 +25,11 @@ class MemoryDistributionTypeTests: XCTestCase {
         )
 
         // Accumulate a few values
-        for i in Int64(1) ... 3 {
+        for i in UInt64(1) ... 3 {
             metric.accumulate(i)
         }
 
-        let kb = Int64(1024)
+        let kb = UInt64(1024)
 
         // Check that data was properly recorded.
         // We can only check the count, as we don't control the time.
@@ -108,7 +108,7 @@ class MemoryDistributionTypeTests: XCTestCase {
         )
 
         // Accumulate a few values
-        for i in Int64(1) ... 3 {
+        for i in UInt64(1) ... 3 {
             metric.accumulate(i)
         }
 

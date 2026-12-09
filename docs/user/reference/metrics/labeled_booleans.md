@@ -225,7 +225,7 @@ import org.mozilla.yourApplication.GleanMetrics.Accessibility
 
 // Did we record any invalid labels?
 assertEquals(
-    0,
+    0u,
     Accessibility.features.testGetNumRecordedErrors(ErrorType.INVALID_LABEL)
 )
 ```

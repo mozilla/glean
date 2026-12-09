@@ -33,11 +33,15 @@ pub fn delay_io_benchmark(c: &mut Criterion) {
             ping_lifetime_max_time: 0,
             max_pending_pings_count: None,
             max_pending_pings_directory_size: None,
+            max_ping_body_size: None,
+            max_recoverable_failures: None,
+            max_wait_attempts: None,
             session_mode: glean_core::SessionMode::Auto,
             session_sample_rate: 1.0,
             session_inactivity_timeout_ms: 1_800_000,
             events_ping_acceleration_factor: None,
             enable_store_submitted_pings: false,
+            flows: vec![],
         };
         let glean = Glean::new(cfg, None).unwrap();
 
@@ -82,11 +86,15 @@ pub fn delay_io_benchmark(c: &mut Criterion) {
             ping_lifetime_max_time: 0,
             max_pending_pings_count: None,
             max_pending_pings_directory_size: None,
+            max_ping_body_size: None,
+            max_recoverable_failures: None,
+            max_wait_attempts: None,
             session_mode: glean_core::SessionMode::Auto,
             session_sample_rate: 1.0,
             session_inactivity_timeout_ms: 1_800_000,
             events_ping_acceleration_factor: None,
             enable_store_submitted_pings: false,
+            flows: vec![],
         };
         let glean = Glean::new(cfg, None).unwrap();
 
@@ -131,11 +139,15 @@ pub fn delay_io_benchmark(c: &mut Criterion) {
             ping_lifetime_max_time: 0,
             max_pending_pings_count: None,
             max_pending_pings_directory_size: None,
+            max_ping_body_size: None,
+            max_recoverable_failures: None,
+            max_wait_attempts: None,
             session_mode: glean_core::SessionMode::Auto,
             session_sample_rate: 1.0,
             session_inactivity_timeout_ms: 1_800_000,
             events_ping_acceleration_factor: None,
             enable_store_submitted_pings: false,
+            flows: vec![],
         };
         let glean = Glean::new(cfg, None).unwrap();
 

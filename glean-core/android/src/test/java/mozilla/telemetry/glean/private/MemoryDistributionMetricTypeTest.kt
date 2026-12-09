@@ -34,22 +34,22 @@ class MemoryDistributionMetricTypeTest {
         )
 
         // Accumulate a few values
-        for (i in 1L..3L) {
+        for (i in 1uL..3uL) {
             metric.accumulate(i)
         }
 
-        val kb = 1024
+        val kb = 1024uL
 
         // Check that data was properly recorded.
         val snapshot = metric.testGetValue()!!
         // Check the sum
-        assertEquals(1L * kb + 2L * kb + 3L * kb, snapshot.sum)
+        assertEquals(1uL * kb + 2uL * kb + 3uL * kb, snapshot.sum)
         // Check that the 1L fell into the first value bucket
-        assertEquals(1L, snapshot.values[1023])
+        assertEquals(1uL, snapshot.values[1023uL])
         // Check that the 2L fell into the second value bucket
-        assertEquals(1L, snapshot.values[2047])
+        assertEquals(1uL, snapshot.values[2047uL])
         // Check that the 3L fell into the third value bucket
-        assertEquals(1L, snapshot.values[3024])
+        assertEquals(1uL, snapshot.values[3024uL])
     }
 
     @Test
@@ -66,16 +66,16 @@ class MemoryDistributionMetricTypeTest {
             memoryUnit = MemoryUnit.GIGABYTE,
         )
 
-        metric.accumulate(2048L)
+        metric.accumulate(2048uL)
 
         // Check that data was properly recorded.
         val snapshot = metric.testGetValue()!!
         // Check the sum
-        assertEquals(1L shl 40, snapshot.sum)
+        assertEquals(1uL shl 40, snapshot.sum)
         // Check that the 1L fell into 1TB bucket
-        assertEquals(1L, snapshot.values[((1L shl 40) - 1)])
+        assertEquals(1uL, snapshot.values[((1uL shl 40) - 1uL)])
         // Check that an error was recorded
-        assertEquals(1, metric.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
+        assertEquals(1u, metric.testGetNumRecordedErrors(ErrorType.INVALID_VALUE))
     }
 
     @Test
@@ -93,7 +93,7 @@ class MemoryDistributionMetricTypeTest {
             memoryUnit = MemoryUnit.KILOBYTE,
         )
 
-        metric.accumulate(1L)
+        metric.accumulate(1uL)
 
         // Check that nothing was recorded.
         assertNull(
@@ -133,31 +133,31 @@ class MemoryDistributionMetricTypeTest {
         )
 
         // Accumulate a few values
-        for (i in 1L..3L) {
+        for (i in 1uL..3uL) {
             metric.accumulate(i)
         }
 
         // Check that data was properly recorded in the second ping.
         val snapshot = metric.testGetValue("store2")!!
         // Check the sum
-        assertEquals(6144L, snapshot.sum)
+        assertEquals(6144uL, snapshot.sum)
         // Check that the 1L fell into the first bucket
-        assertEquals(1L, snapshot.values[1023])
+        assertEquals(1uL, snapshot.values[1023uL])
         // Check that the 2L fell into the second bucket
-        assertEquals(1L, snapshot.values[2047])
+        assertEquals(1uL, snapshot.values[2047uL])
         // Check that the 3L fell into the third bucket
-        assertEquals(1L, snapshot.values[3024])
+        assertEquals(1uL, snapshot.values[3024uL])
 
         // Check that data was properly recorded in the third ping.
         val snapshot2 = metric.testGetValue("store3")!!
         // Check the sum
-        assertEquals(6144L, snapshot2.sum)
+        assertEquals(6144uL, snapshot2.sum)
         // Check that the 1L fell into the first bucket
-        assertEquals(1L, snapshot2.values[1023])
+        assertEquals(1uL, snapshot2.values[1023uL])
         // Check that the 2L fell into the second bucket
-        assertEquals(1L, snapshot2.values[2047])
+        assertEquals(1uL, snapshot2.values[2047uL])
         // Check that the 3L fell into the third bucket
-        assertEquals(1L, snapshot2.values[3024])
+        assertEquals(1uL, snapshot2.values[3024uL])
     }
 
     @Test
@@ -175,21 +175,21 @@ class MemoryDistributionMetricTypeTest {
         )
 
         // Accumulate a few values
-        val testSamples = (1L..3L).toList()
+        val testSamples = (1uL..3uL).toList()
         metric.accumulateSamples(testSamples)
 
         // Check that data was properly recorded in the second ping.
         val snapshot = metric.testGetValue("store1")!!
         // Check the sum
-        val kb = 1024L
-        assertEquals(6L * kb, snapshot.sum)
+        val kb = 1024uL
+        assertEquals(6uL * kb, snapshot.sum)
 
         // We should get a sample in 3 buckets.
         // These numbers are a bit magic, but they correspond to
         // `hist.sample_to_bucket_minimum(i * kb)` for `i = 1..=3`,
         // which lives in the Rust code.
-        assertEquals(1L, snapshot.values[1023])
-        assertEquals(1L, snapshot.values[2047])
-        assertEquals(1L, snapshot.values[3024])
+        assertEquals(1uL, snapshot.values[1023uL])
+        assertEquals(1uL, snapshot.values[2047uL])
+        assertEquals(1uL, snapshot.values[3024uL])
     }
 }

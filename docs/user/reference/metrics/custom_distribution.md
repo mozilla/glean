@@ -23,7 +23,7 @@ Accumulate the provided samples in the metric.
 ```Kotlin
 import org.mozilla.yourApplication.GleanMetrics.Graphics
 
-Graphics.checkerboardPeak.accumulateSamples([23])
+Graphics.checkerboardPeak.accumulateSamples([23uL])
 ```
 
 </div>
@@ -94,14 +94,6 @@ Glean.graphics.checkerboardPeak.accumulateSamples([23]);
 
 {{#include ../../../shared/tab_footer.md}}
 
-#### Limits
-
-* Only non-negative values may be recorded (`>= 0`).
-
-#### Recorded errors
-
-* [`invalid_value`](../../user/metrics/error-reporting.md): If recording a negative value.
-
 ### `accumulateSingleSample`
 
 Accumulates one sample and appends it to the metric.
@@ -114,7 +106,7 @@ Accumulates one sample and appends it to the metric.
 ```Kotlin
 import org.mozilla.yourApplication.GleanMetrics.Graphics
 
-Graphics.checkerboardPeak.accumulateSingleSample(23)
+Graphics.checkerboardPeak.accumulateSingleSample(23uL)
 ```
 
 </div>
@@ -265,13 +257,13 @@ import org.mozilla.yourApplication.GleanMetrics.Graphics
 val snapshot = Graphics.checkerboardPeak.testGetValue()
 
 // Does the sum have the expected value?
-assertEquals(23, snapshot.sum)
+assertEquals(23uL, snapshot.sum)
 
 // Does the count have the expected value?
-assertEquals(1L, snapshot.count)
+assertEquals(1uL, snapshot.count)
 
 // Buckets are indexed by their lower bound.
-assertEquals(1L, snapshot.values[19])
+assertEquals(1uL, snapshot.values[19])
 ```
 
 </div>
@@ -395,7 +387,7 @@ import org.mozilla.yourApplication.GleanMetrics.Graphics
 
 /// Did the metric receive a negative value?
 assertEquals(
-    0,
+    0u,
     Graphics.checkerboardPeak.testGetNumRecordedErrors(ErrorType.INVALID_VALUE)
 )
 ```

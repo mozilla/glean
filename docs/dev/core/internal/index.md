@@ -22,3 +22,4 @@ This includes:
 * [Upload mechanism](upload.md)
 * [Implementations](implementations.md)
 * [Client ID recovery](client_id_recovery.md)
+* [Enabling and disabling flows](flows-enabling.md)

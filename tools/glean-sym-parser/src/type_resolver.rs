@@ -48,6 +48,10 @@ pub trait TypeResolver {
     fn resolve(&self) -> TokenStream;
 
     fn resolve_ffi(&self) -> TokenStream;
+
+    fn lift_fn(&self) -> TokenStream {
+        quote! { crate::util::LocalTryLift::try_lift }
+    }
 }
 
 impl TypeResolver for &weedle::types::Type<'_> {
@@ -57,6 +61,10 @@ impl TypeResolver for &weedle::types::Type<'_> {
 
     fn resolve_ffi(&self) -> TokenStream {
         (*self).resolve_ffi()
+    }
+
+    fn lift_fn(&self) -> TokenStream {
+        (*self).lift_fn()
     }
 }
 
@@ -76,6 +84,16 @@ impl TypeResolver for weedle::types::Type<'_> {
             weedle::types::Type::Single(t) => match t {
                 weedle::types::SingleType::Any(_) => panic!("no support for `any` types"),
                 weedle::types::SingleType::NonAny(t) => t.resolve_ffi(),
+            },
+            weedle::types::Type::Union(_) => panic!("no support for union types yet"),
+        }
+    }
+
+    fn lift_fn(&self) -> TokenStream {
+        match self {
+            weedle::types::Type::Single(t) => match t {
+                weedle::types::SingleType::Any(_) => panic!("no support for `any` types"),
+                weedle::types::SingleType::NonAny(t) => t.lift_fn(),
             },
             weedle::types::Type::Union(_) => panic!("no support for union types yet"),
         }
@@ -106,6 +124,18 @@ impl TypeResolver for weedle::types::NonAnyType<'_> {
             _ => panic!("no support for type {:?}", self),
         }
     }
+
+    fn lift_fn(&self) -> TokenStream {
+        match self {
+            weedle::types::NonAnyType::Boolean(t) => t.lift_fn(),
+            weedle::types::NonAnyType::Identifier(t) => t.lift_fn(),
+            weedle::types::NonAnyType::Integer(t) => t.lift_fn(),
+            weedle::types::NonAnyType::FloatingPoint(t) => t.lift_fn(),
+            weedle::types::NonAnyType::Sequence(t) => t.lift_fn(),
+            weedle::types::NonAnyType::RecordType(t) => t.lift_fn(),
+            _ => panic!("no support for type {:?}", self),
+        }
+    }
 }
 
 impl<T: TypeResolver> TypeResolver for weedle::types::MayBeNull<T> {
@@ -128,6 +158,10 @@ impl<T: TypeResolver> TypeResolver for weedle::types::MayBeNull<T> {
             }
         }
     }
+
+    fn lift_fn(&self) -> TokenStream {
+        self.type_.lift_fn()
+    }
 }
 
 impl TypeResolver for weedle::types::IntegerType {
@@ -137,6 +171,7 @@ impl TypeResolver for weedle::types::IntegerType {
             self
         )
     }
+
     fn resolve_ffi(&self) -> TokenStream {
         self.resolve()
     }
@@ -223,8 +258,20 @@ impl TypeResolver for weedle::common::Identifier<'_> {
         match resolve_builtin_type_ffi(self.0) {
             Some(type_) => type_,
             None => {
-                quote! { uniffi::RustBuffer }
+                if self.0.ends_with("Metric") {
+                    quote! { u64 }
+                } else {
+                    quote! { uniffi::RustBuffer }
+                }
             }
+        }
+    }
+
+    fn lift_fn(&self) -> TokenStream {
+        if self.0.ends_with("Metric") {
+            quote! { crate::util::LiftFromHandle::lift_from_handle }
+        } else {
+            quote! { crate::util::LocalTryLift::try_lift }
         }
     }
 }
@@ -279,4 +326,11 @@ pub fn return_type_ffi(typ: &ReturnType) -> TokenStream {
     };
     let ret = typ.resolve_ffi();
     quote! { -> #ret }
+}
+
+pub fn lift_fn(typ: &ReturnType) -> TokenStream {
+    let ReturnType::Type(typ) = typ else {
+        panic!("can't handle undefined return type")
+    };
+    typ.lift_fn()
 }

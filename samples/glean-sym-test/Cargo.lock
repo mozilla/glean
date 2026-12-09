@@ -433,7 +433,7 @@ dependencies = [
 
 [[package]]
 name = "glean"
-version = "71.2.0"
+version = "72.0.0"
 dependencies = [
  "crossbeam-channel",
  "glean-core",
@@ -446,14 +446,14 @@ dependencies = [
 
 [[package]]
 name = "glean-build"
-version = "22.1.1"
+version = "22.1.2"
 dependencies = [
  "xshell-venv",
 ]
 
 [[package]]
 name = "glean-core"
-version = "71.2.0"
+version = "72.0.0"
 dependencies = [
  "android_logger",
  "bincode",
@@ -476,7 +476,7 @@ dependencies = [
 
 [[package]]
 name = "glean-sym"
-version = "71.2.0"
+version = "72.0.0"
 dependencies = [
  "libloading",
  "once_cell",
