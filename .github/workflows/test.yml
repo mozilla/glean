@@ -189,6 +189,11 @@ jobs:
           path: "${{ runner.temp }}/${{ matrix.rust-version }}-sqlite-run-archive.zip"
           archive: false
 
+      - name: Doc tests
+        run: |
+          # nextest doesn't support doc tests, so we need cargo test to do it
+          cargo test --doc
+
       - name: Run Rust sample
         run: |
           cargo run -p sample
