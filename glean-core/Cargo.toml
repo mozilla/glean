@@ -21,7 +21,7 @@ include = [
 rust-version = "1.95"
 
 [package.metadata.glean]
-glean-parser = "22.1.2"
+glean-parser = "23.0.2"
 
 [badges]
 circle-ci = { repository = "mozilla/glean", branch = "main" }
