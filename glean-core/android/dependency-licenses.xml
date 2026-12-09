@@ -295,9 +295,6 @@ the details of which are reproduced below.
     <name>BSD 2-Clause "Simplified" License: arrayref</name>
     <url>https://github.com/droundy/arrayref</url>
   </license>  <license>
-    <name>ISC License: libloading</name>
-    <url>https://github.com/nagisa/rust_libloading/</url>
-  </license>  <license>
     <name>MIT License: nom</name>
     <url>https://github.com/Geal/nom</url>
   </license>  <license>

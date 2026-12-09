@@ -1,6 +1,10 @@
 # Unreleased changes
 
-[Full changelog](https://github.com/mozilla/glean/compare/v71.2.0...main)
+[Full changelog](https://github.com/mozilla/glean/compare/v72.0.0...main)
+
+# v72.0.0 (2026-12-09)
+
+[Full changelog](https://github.com/mozilla/glean/compare/v71.2.0...v72.0.0)
 
 * General
   * Added flows, which group the events of a bounded user task declared in `flows.yaml`. Events recorded while a flow is active carry a `flows` entry identifying the flow instance, each instance's end is reported by a new `glean.flow_end` event, and flows can be turned on or off remotely through the new `flows_enabled` Server Knob. Tests can read `glean.flow_end` with the new `testGetFlowEnds()` General API (`test_get_flow_ends()` in Python and Rust). See [Flows](https://mozilla.github.io/glean/book/user/flows/index.html) in the Glean book ([bug 2077127](https://bugzilla.mozilla.org/show_bug.cgi?id=2077127))
