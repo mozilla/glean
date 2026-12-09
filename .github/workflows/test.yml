@@ -13,7 +13,7 @@ on:
 permissions: {}
 
 env:
-  MSRV: "1.90"
+  MSRV: &msrv "1.95"
   ANDROID_NDK: "ndk;30.0.16248370"
 
 concurrency:
@@ -94,7 +94,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        rust-version: ["stable", "1.90"]
+        rust-version: ["stable", *msrv]
     steps:
       - &checkout
         uses: actions/checkout@v7.0.1

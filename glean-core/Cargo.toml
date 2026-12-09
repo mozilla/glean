@@ -18,7 +18,7 @@ include = [
   "/uniffi.toml",
   "/build.rs",
 ]
-rust-version = "1.90"
+rust-version = "1.95"
 
 [package.metadata.glean]
 glean-parser = "22.1.2"
