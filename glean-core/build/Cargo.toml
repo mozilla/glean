@@ -13,7 +13,7 @@ include = [
   "/src",
   "/Cargo.toml",
 ]
-rust-version = "1.90"
+rust-version = "1.95"
 
 [dependencies]
 xshell-venv = "2.0"
