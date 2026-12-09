@@ -8,7 +8,6 @@ the details of which are reproduced below.
 * [Mozilla Public License 2.0](#MPL-2.0)
 * [MIT License](#MIT)
 * [BSD 2-Clause "Simplified" License](#BSD-2-Clause)
-* [ISC License](#ISC)
 * [Unicode License v3](#Unicode-3.0)
 -------------
 
@@ -3483,7 +3482,7 @@ The following text applies to code linked from these dependencies:
 * [serde 1.0.228]( https://github.com/serde-rs/serde )
 * [serde_core 1.0.228]( https://github.com/serde-rs/serde )
 * [serde_derive 1.0.228]( https://github.com/serde-rs/serde )
-* [serde_json 1.0.150]( https://github.com/serde-rs/json )
+* [serde_json 1.0.157]( https://github.com/serde-rs/json )
 * [siphasher 1.0.1]( https://github.com/jedisct1/rust-siphash )
 * [syn 2.0.117]( https://github.com/dtolnay/syn )
 * [thiserror-impl 2.0.12]( https://github.com/dtolnay/thiserror )
@@ -3855,28 +3854,6 @@ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
 THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-```
-## ISC License
-<span id="ISC"></span>
-
-The following text applies to code linked from these dependencies:
-
-* [libloading 0.8.6]( https://github.com/nagisa/rust_libloading/ )
-
-```
-Copyright © 2015, Simonas Kazlauskas
-
-Permission to use, copy, modify, and/or distribute this software for any purpose with or without
-fee is hereby granted, provided that the above copyright notice and this permission notice appear
-in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS
-SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE
-AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT,
-NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
-THIS SOFTWARE.
 
 ```
 ## MIT License
@@ -4461,11 +4438,11 @@ SOFTWARE.
 
 The following text applies to code linked from these dependencies:
 
-* [glean-core 71.2.0]( https://github.com/mozilla/glean )
-* [glean-core 71.2.0]( https://github.com/mozilla/glean )
-* [glean-core 71.2.0]( https://github.com/mozilla/glean )
-* [glean-build 22.1.1]( https://github.com/mozilla/glean )
-* [glean 71.2.0]( https://github.com/mozilla/glean )
+* [glean-core 72.0.0]( https://github.com/mozilla/glean )
+* [glean-core 72.0.0]( https://github.com/mozilla/glean )
+* [glean-core 72.0.0]( https://github.com/mozilla/glean )
+* [glean-build 22.1.2]( https://github.com/mozilla/glean )
+* [glean 72.0.0]( https://github.com/mozilla/glean )
 * [zeitstempel 0.2.1]( https://github.com/badboy/zeitstempel )
 
 ```
@@ -4851,7 +4828,7 @@ The following text applies to code linked from these dependencies:
 
 * [glean-bundle 1.0.0]( https://github.com/mozilla/glean )
 * [glean-bundle-android 1.0.0]( https://github.com/mozilla/glean )
-* [glean-sym 71.2.0]( https://github.com/mozilla/glean )
+* [glean-sym 72.0.0]( https://github.com/mozilla/glean )
 * [glean-tests 0.1.0]( https://crates.io/crates/glean-tests )
 * [rapid-metrics 0.1.0]( https://crates.io/crates/rapid-metrics )
 * [sample 0.1.0]( https://crates.io/crates/sample )
