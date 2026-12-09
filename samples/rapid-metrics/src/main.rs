@@ -149,7 +149,7 @@ fn main() {
                                 glean_metrics::test_metrics::sample_boolean.set(val);
                             }
                             Action::Counter => {
-                                let val = rng.u32(0..2);
+                                let val = rng.u32(1..3);
                                 log::info!("Adding counter={val}");
                                 glean_metrics::test_metrics::sample_counter.add(val);
                             }
