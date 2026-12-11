@@ -640,8 +640,7 @@ jobs:
     needs: [decide-runs]
     if: needs.decide-runs.outputs.yaml-changed == 'true'
     steps:
-      - &checkout
-        uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           filter: blob:none
@@ -857,8 +856,8 @@ jobs:
   code-security-analysis:
     needs: [decide-runs]
     permissions:
-      security-events: write # required for uploading code scanning alerts
-    uses: mozilla/ssdlc-actions/.github/workflows/code-security-analysis-public-repo.yml@e9f3e1160146ff2bad75433503e410d71835de80 # 2026-11-20
+      security-events: write  # required for uploading code scanning alerts
+    uses: mozilla/ssdlc-actions/.github/workflows/code-security-analysis-public-repo.yml@e9f3e1160146ff2bad75433503e410d71835de80  # 2026-11-20
 
   report-result:
     runs-on: ubuntu-latest
