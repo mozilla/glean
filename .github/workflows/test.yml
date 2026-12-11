@@ -104,7 +104,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@master
         with:
           toolchain: ${{ matrix.rust-version }}
 
@@ -258,7 +258,9 @@ jobs:
     steps:
       - *checkout
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
 
       - uses: Swatinem/rust-cache@v2.9.3
         with:
@@ -328,7 +330,9 @@ jobs:
       - *checkout
 
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
 
       - uses: Swatinem/rust-cache@v2.9.3
 
@@ -368,7 +372,7 @@ jobs:
       - *checkout
 
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@master
         with:
           toolchain: "1.99"  # 1.100 fails with linker errors at the moment
 
@@ -429,7 +433,9 @@ jobs:
           echo "$HOME/.cargo/bin" >> $GITHUB_PATH
 
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
 
       - uses: Swatinem/rust-cache@v2.9.3
         with:
@@ -507,7 +513,9 @@ jobs:
       - *install-rustup
 
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
 
       - uses: Swatinem/rust-cache@v2.9.3
         with:
@@ -548,7 +556,9 @@ jobs:
       - *checkout
 
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
 
       - uses: Swatinem/rust-cache@v2.9.3
 
@@ -609,7 +619,9 @@ jobs:
       - *checkout
 
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
 
       - uses: Swatinem/rust-cache@v2.9.3
         with:
@@ -654,7 +666,9 @@ jobs:
       - *checkout
 
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
 
       - uses: Swatinem/rust-cache@v2.9.3
         with:
@@ -696,7 +710,7 @@ jobs:
       - *checkout
 
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@master
         with:
           toolchain: "${{ env.MSRV }}"
           components: clippy
@@ -718,7 +732,7 @@ jobs:
       - *checkout
 
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@master
         with:
           toolchain: "stable"
 
@@ -761,7 +775,9 @@ jobs:
       - *checkout
 
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
 
       - uses: Swatinem/rust-cache@v2.9.3
 
@@ -824,7 +840,7 @@ jobs:
       - *checkout
 
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@master
         with:
           toolchain: "${{ env.MSRV }}"
           components: rustfmt
