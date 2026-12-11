@@ -173,13 +173,16 @@ if [ -z "$PROJECT" ]; then
     exit 2
 fi
 
-VENVDIR="${SOURCE_ROOT}/.venv"
+if [ -n "$GLEAN_PYTHON_VENV_DIR" ]; then
+    VENVDIR="$GLEAN_PYTHON_VENV_DIR"
+else
+    VENVDIR="${SOURCE_ROOT}/.venv"
 
-[ -x "${VENVDIR}/bin/python" ] || python3 -m venv "${VENVDIR}"
-# We need at least pip 20.3 for Big Sur support, see https://pip.pypa.io/en/stable/news/#id48
-# Latest pip is 21.0.1
-"${VENVDIR}"/bin/pip install "pip>=20.3"
-"${VENVDIR}"/bin/pip install --upgrade "glean_parser~=$GLEAN_PARSER_VERSION"
+    [ -x "${VENVDIR}/bin/python" ] || python3 -m venv "${VENVDIR}"
+    # We need at least pip 20.3 for Big Sur support, see https://pip.pypa.io/en/stable/news/#id48
+    "${VENVDIR}"/bin/pip install "pip>=20.3"
+    "${VENVDIR}"/bin/pip install --upgrade "glean_parser~=$GLEAN_PARSER_VERSION"
+fi
 
 # Run the glinter
 # Turn its warnings into warnings visible in Xcode (but don't do for the success message)
