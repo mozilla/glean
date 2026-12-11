@@ -11,9 +11,8 @@ def test_the_api_saves_to_its_storage_engine():
     quantity_metric = metrics.QuantityMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.quantity_metric",
             lifetime=Lifetime.APPLICATION,
-            name="quantity_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -37,9 +36,8 @@ def test_disabled_quantities_must_not_record_data():
     quantity_metric = metrics.QuantityMetricType(
         CommonMetricData(
             disabled=True,
-            category="telemetry",
+            identifier="telemetry.quantity_metric",
             lifetime=Lifetime.APPLICATION,
-            name="quantity_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -56,9 +54,8 @@ def test_get_value_throws_value_error_if_nothing_is_stored():
     quantity_metric = metrics.QuantityMetricType(
         CommonMetricData(
             disabled=True,
-            category="telemetry",
+            identifier="telemetry.quantity_metric",
             lifetime=Lifetime.APPLICATION,
-            name="quantity_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -72,9 +69,8 @@ def test_api_saves_to_secondary_pings():
     quantity_metric = metrics.QuantityMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.quantity_metric",
             lifetime=Lifetime.APPLICATION,
-            name="quantity_metric",
             send_in_pings=["store1", "store2"],
             label=None,
         )

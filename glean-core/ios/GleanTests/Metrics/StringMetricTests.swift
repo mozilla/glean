@@ -16,8 +16,7 @@ class StringMetricTests: XCTestCase {
 
     func testStringSavesToStorage() {
         let stringMetric = StringMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "string_metric",
+            identifier: "telemetry.string_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -35,8 +34,7 @@ class StringMetricTests: XCTestCase {
 
     func testStringMustNotRecordIfDisabled() {
         let stringMetric = StringMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "string_metric",
+            identifier: "telemetry.string_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: true
@@ -51,8 +49,7 @@ class StringMetricTests: XCTestCase {
 
     func testStringGetValueReturnsNilIfNothingIsStored() {
         let stringMetric = StringMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "string_metric",
+            identifier: "telemetry.string_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -63,8 +60,7 @@ class StringMetricTests: XCTestCase {
 
     func testStringSavesToSecondaryPings() {
         let stringMetric = StringMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "string_metric",
+            identifier: "telemetry.string_metric",
             sendInPings: ["store1", "store2"],
             lifetime: .application,
             disabled: false
@@ -81,8 +77,7 @@ class StringMetricTests: XCTestCase {
 
     func testLongStringRecordsAnError() {
         let stringMetric = StringMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "string_metric",
+            identifier: "telemetry.string_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false

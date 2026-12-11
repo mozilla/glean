@@ -25,9 +25,8 @@ class MemoryDistributionMetricTypeTest {
         val metric = MemoryDistributionMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.memory_distribution",
                 lifetime = Lifetime.PING,
-                name = "memory_distribution",
                 sendInPings = listOf("store1"),
             ),
             memoryUnit = MemoryUnit.KILOBYTE,
@@ -58,9 +57,8 @@ class MemoryDistributionMetricTypeTest {
         val metric = MemoryDistributionMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.memory_distribution",
                 lifetime = Lifetime.PING,
-                name = "memory_distribution",
                 sendInPings = listOf("store1"),
             ),
             memoryUnit = MemoryUnit.GIGABYTE,
@@ -85,9 +83,8 @@ class MemoryDistributionMetricTypeTest {
         val metric = MemoryDistributionMetricType(
             CommonMetricData(
                 disabled = true,
-                category = "telemetry",
+                identifier = "telemetry.memory_distribution",
                 lifetime = Lifetime.PING,
-                name = "memory_distribution",
                 sendInPings = listOf("store1"),
             ),
             memoryUnit = MemoryUnit.KILOBYTE,
@@ -108,9 +105,8 @@ class MemoryDistributionMetricTypeTest {
         val metric = MemoryDistributionMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.memory_distribution",
                 lifetime = Lifetime.PING,
-                name = "memory_distribution",
                 sendInPings = listOf("store1"),
             ),
             memoryUnit = MemoryUnit.KILOBYTE,
@@ -124,9 +120,8 @@ class MemoryDistributionMetricTypeTest {
         val metric = MemoryDistributionMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.memory_distribution",
                 lifetime = Lifetime.PING,
-                name = "memory_distribution",
                 sendInPings = listOf("store1", "store2", "store3"),
             ),
             memoryUnit = MemoryUnit.KILOBYTE,
@@ -166,9 +161,8 @@ class MemoryDistributionMetricTypeTest {
         val metric = MemoryDistributionMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.memory_distribution_samples",
                 lifetime = Lifetime.PING,
-                name = "memory_distribution_samples",
                 sendInPings = listOf("store1"),
             ),
             memoryUnit = MemoryUnit.KILOBYTE,

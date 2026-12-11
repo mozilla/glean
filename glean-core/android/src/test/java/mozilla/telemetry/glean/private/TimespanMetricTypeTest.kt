@@ -31,9 +31,8 @@ class TimespanMetricTypeTest {
         val metric = TimespanMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.timespan_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "timespan_metric",
                 sendInPings = listOf("store1"),
             ),
             timeUnit = TimeUnit.MILLISECOND,
@@ -53,9 +52,8 @@ class TimespanMetricTypeTest {
         val metric = TimespanMetricType(
             CommonMetricData(
                 disabled = true,
-                category = "telemetry",
+                identifier = "telemetry.timespan_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "timespan_metric",
                 sendInPings = listOf("store1"),
             ),
             timeUnit = TimeUnit.MILLISECOND,
@@ -81,9 +79,8 @@ class TimespanMetricTypeTest {
         val metric = TimespanMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.timespan_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "timespan_metric",
                 sendInPings = listOf("store1"),
             ),
             timeUnit = TimeUnit.MILLISECOND,
@@ -107,9 +104,8 @@ class TimespanMetricTypeTest {
         val metric = TimespanMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.timespan_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "timespan_metric",
                 sendInPings = listOf("store1"),
             ),
             timeUnit = TimeUnit.MILLISECOND,
@@ -123,9 +119,8 @@ class TimespanMetricTypeTest {
         val metric = TimespanMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.timespan_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "timespan_metric",
                 sendInPings = listOf("store1", "store2"),
             ),
             timeUnit = TimeUnit.MILLISECOND,
@@ -145,9 +140,8 @@ class TimespanMetricTypeTest {
         val metric = TimespanMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.timespan_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "timespan_metric",
                 sendInPings = listOf("store1", "store2"),
             ),
             timeUnit = TimeUnit.MILLISECOND,
@@ -169,9 +163,8 @@ class TimespanMetricTypeTest {
         val metric = TimespanMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.timespan_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "timespan_metric",
                 sendInPings = listOf("store1"),
             ),
             timeUnit = TimeUnit.NANOSECOND,
@@ -195,9 +188,8 @@ class TimespanMetricTypeTest {
         val metric = TimespanMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.explicit_timespan",
                 lifetime = Lifetime.PING,
-                name = "explicit_timespan",
                 sendInPings = listOf("store1"),
             ),
             timeUnit = TimeUnit.SECOND,
@@ -214,9 +206,8 @@ class TimespanMetricTypeTest {
         val metric = TimespanMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.explicit_timespan_1",
                 lifetime = Lifetime.PING,
-                name = "explicit_timespan_1",
                 sendInPings = listOf("store1"),
             ),
             timeUnit = TimeUnit.SECOND,
@@ -237,9 +228,8 @@ class TimespanMetricTypeTest {
         val metric = TimespanMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.explicit_timespan_2",
                 lifetime = Lifetime.PING,
-                name = "explicit_timespan_2",
                 sendInPings = listOf("store1"),
             ),
             timeUnit = TimeUnit.SECOND,
@@ -261,9 +251,8 @@ class TimespanMetricTypeTest {
         val metric = TimespanMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.explicit_timespan_3",
                 lifetime = Lifetime.PING,
-                name = "explicit_timespan_3",
                 sendInPings = listOf("store1"),
             ),
             timeUnit = TimeUnit.SECOND,
@@ -284,9 +273,8 @@ class TimespanMetricTypeTest {
         val metric = TimespanMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.timespan_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "timespan_metric",
                 sendInPings = listOf("store1"),
             ),
             timeUnit = TimeUnit.MILLISECOND,
@@ -314,9 +302,8 @@ class TimespanMetricTypeTest {
         val metric = TimespanMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.inlined",
                 lifetime = Lifetime.PING,
-                name = "inlined",
                 sendInPings = listOf("store1"),
             ),
             timeUnit = TimeUnit.NANOSECOND,
@@ -347,9 +334,8 @@ class TimespanMetricTypeTest {
         val metric = TimespanMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.timespan_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "timespan_metric",
                 sendInPings = listOf("store1"),
             ),
             timeUnit = TimeUnit.MILLISECOND,

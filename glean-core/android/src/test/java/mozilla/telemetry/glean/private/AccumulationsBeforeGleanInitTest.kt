@@ -52,9 +52,8 @@ class AccumulationsBeforeGleanInitTest {
         val counterMetric = CounterMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "test.telemetry",
+                identifier = "test.telemetry.pre_init_counter",
                 lifetime = Lifetime.APPLICATION,
-                name = "pre_init_counter",
                 sendInPings = listOf("metrics"),
             ),
         )
@@ -63,9 +62,8 @@ class AccumulationsBeforeGleanInitTest {
             CommonLabeledMetricData(
                 cmd = CommonMetricData(
                     disabled = false,
-                    category = "test.telemetry",
+                    identifier = "test.telemetry.pre_init_counter",
                     lifetime = Lifetime.APPLICATION,
-                    name = "pre_init_counter",
                     sendInPings = listOf("metrics"),
                 ),
             ),

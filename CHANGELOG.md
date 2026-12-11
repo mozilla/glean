@@ -2,6 +2,10 @@
 
 [Full changelog](https://github.com/mozilla/glean/compare/v72.0.0...main)
 
+ * General
+  * Updated to `glean_parser` v23.0.0 ([#3684](https://github.com/mozilla/glean/pull/3684))
+  * BREAKING: Store a metric's identifier in full (instead of splitting it into category/name) ([#3684](https://github.com/mozilla/glean/pull/3684))
+
 # v72.0.0 (2026-12-09)
 
 [Full changelog](https://github.com/mozilla/glean/compare/v71.2.0...v72.0.0)

@@ -25,9 +25,8 @@ class UrlMetricTypeTest {
         val urlMetric = UrlMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.url_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "url_metric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -50,9 +49,8 @@ class UrlMetricTypeTest {
         val urlMetric = UrlMetricType(
             CommonMetricData(
                 disabled = true,
-                category = "telemetry",
+                identifier = "telemetry.urlMetric",
                 lifetime = Lifetime.APPLICATION,
-                name = "urlMetric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -71,9 +69,8 @@ class UrlMetricTypeTest {
         val urlMetric = UrlMetricType(
             CommonMetricData(
                 disabled = true,
-                category = "telemetry",
+                identifier = "telemetry.urlMetric",
                 lifetime = Lifetime.APPLICATION,
-                name = "urlMetric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -86,9 +83,8 @@ class UrlMetricTypeTest {
         val urlMetric = UrlMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.url_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "url_metric",
                 sendInPings = listOf("store1", "store2"),
             ),
         )
@@ -109,9 +105,8 @@ class UrlMetricTypeTest {
         val urlMetric = UrlMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.url_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "url_metric",
                 sendInPings = listOf("store1", "store2"),
             ),
         )

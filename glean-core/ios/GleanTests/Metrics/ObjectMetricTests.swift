@@ -92,8 +92,7 @@ class ObjectMetricTypeTests: XCTestCase {
 
     func testObjectSavesToStorage() {
         let metric = ObjectMetricType<BalloonsObject>(CommonMetricData(
-            category: "test",
-            name: "balloon",
+            identifier: "test.balloon",
             sendInPings: ["store1"],
             lifetime: .ping,
             disabled: false
@@ -123,8 +122,7 @@ class ObjectMetricTypeTests: XCTestCase {
 
     func testObjectMustNotRecordIfDisabled() {
         let metric = ObjectMetricType<BalloonsObject>(CommonMetricData(
-            category: "test",
-            name: "balloon",
+            identifier: "test.balloon",
             sendInPings: ["store1"],
             lifetime: .ping,
             disabled: true
@@ -140,8 +138,7 @@ class ObjectMetricTypeTests: XCTestCase {
 
     func testObjectGetValueReturnsNilIfNothingIsStored() {
         let metric = ObjectMetricType<BalloonsObject>(CommonMetricData(
-            category: "test",
-            name: "balloon",
+            identifier: "test.balloon",
             sendInPings: ["store1"],
             lifetime: .ping,
             disabled: true
@@ -152,8 +149,7 @@ class ObjectMetricTypeTests: XCTestCase {
 
     func testObjectSavesToSecondaryPings() {
         let metric = ObjectMetricType<BalloonsObject>(CommonMetricData(
-            category: "test",
-            name: "balloon",
+            identifier: "test.balloon",
             sendInPings: ["store1", "store2"],
             lifetime: .ping,
             disabled: false
@@ -187,8 +183,7 @@ class ObjectMetricTypeTests: XCTestCase {
 
      func testObjectDecodesFromSnakeCase() {
          let metric = ObjectMetricType<BalloonsObject>(CommonMetricData(
-             category: "test",
-             name: "balloon",
+             identifier: "test.balloon",
              sendInPings: ["store1"],
              lifetime: .ping,
              disabled: false
@@ -215,8 +210,7 @@ class ObjectMetricTypeTests: XCTestCase {
 
     func testObjectWithStructureOnToplevel() {
         let metric = ObjectMetricType<ToplevelObjectObject>(CommonMetricData(
-            category: "test",
-            name: "toplevel_object",
+            identifier: "test.toplevel_object",
             sendInPings: ["store1"],
             lifetime: .ping,
             disabled: false

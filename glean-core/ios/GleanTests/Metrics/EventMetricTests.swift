@@ -106,8 +106,7 @@ class EventMetricTypeTests: XCTestCase {
         // In user code only _one_ will be specified and the other will be its `NoExtra` variant,
         // thus only allowing either the old API or the new one.
         let metric = EventMetricType<ClickExtras>(CommonMetricData(
-            category: "ui",
-            name: "click",
+            identifier: "ui.click",
             sendInPings: ["store1"],
             lifetime: .ping,
             disabled: false
@@ -150,8 +149,7 @@ class EventMetricTypeTests: XCTestCase {
 
     func testEventRecordedWithEmptyCategory() {
         let metric = EventMetricType<ClickExtras>(CommonMetricData(
-            category: "",
-            name: "click",
+            identifier: "click",
             sendInPings: ["store1"],
             lifetime: .ping,
             disabled: false
@@ -176,8 +174,7 @@ class EventMetricTypeTests: XCTestCase {
 
     func testEventNotRecordedWhenDisabled() {
         let metric = EventMetricType<NoExtras>(CommonMetricData(
-            category: "ui",
-            name: "click",
+            identifier: "ui.click",
             sendInPings: ["store1"],
             lifetime: .ping,
             disabled: true
@@ -192,8 +189,7 @@ class EventMetricTypeTests: XCTestCase {
 
     func testEventGetValueReturnsNilIfNothingIsStored() {
         let metric = EventMetricType<NoExtras>(CommonMetricData(
-            category: "ui",
-            name: "click",
+            identifier: "ui.click",
             sendInPings: ["store1"],
             lifetime: .ping,
             disabled: false
@@ -204,8 +200,7 @@ class EventMetricTypeTests: XCTestCase {
 
     func testEventSavesToSecondaryPings() {
         let metric = EventMetricType<ClickExtras>(CommonMetricData(
-            category: "ui",
-            name: "click",
+            identifier: "ui.click",
             sendInPings: ["store1", "store2"],
             lifetime: .ping,
             disabled: false
@@ -233,8 +228,7 @@ class EventMetricTypeTests: XCTestCase {
 
     func testEventNotRecordWhenUploadDisabled() {
         let metric = EventMetricType<TestExtras>(CommonMetricData(
-            category: "ui",
-            name: "click",
+            identifier: "ui.click",
             sendInPings: ["store1", "store2"],
             lifetime: .ping,
             disabled: false
@@ -266,8 +260,7 @@ class EventMetricTypeTests: XCTestCase {
         expectation = expectation(description: "Completed upload")
 
         let event = EventMetricType<SomeExtras>(CommonMetricData(
-            category: "telemetry",
-            name: "test_event",
+            identifier: "telemetry.test_event",
             sendInPings: ["events"],
             lifetime: .ping,
             disabled: false
@@ -300,8 +293,7 @@ class EventMetricTypeTests: XCTestCase {
         expectation = expectation(description: "Completed upload")
 
         let event = EventMetricType<SomeExtras>(CommonMetricData(
-            category: "telemetry",
-            name: "test_event",
+            identifier: "telemetry.test_event",
             sendInPings: ["events"],
             lifetime: .ping,
             disabled: false
@@ -348,8 +340,7 @@ class EventMetricTypeTests: XCTestCase {
 
     func testEventLongExtraRecordsError() {
         let metric = EventMetricType<TestExtras>(CommonMetricData(
-            category: "ui",
-            name: "click",
+            identifier: "ui.click",
             sendInPings: ["store1", "store2"],
             lifetime: .ping,
             disabled: false
@@ -361,24 +352,21 @@ class EventMetricTypeTests: XCTestCase {
 
     func testEventListener() {
         let event1 = EventMetricType<SomeExtras>(CommonMetricData(
-            category: "telemetry",
-            name: "test_event1",
+            identifier: "telemetry.test_event1",
             sendInPings: ["events"],
             lifetime: .ping,
             disabled: false
         ), ["some_extra"])
 
         let event2 = EventMetricType<SomeExtras>(CommonMetricData(
-            category: "telemetry",
-            name: "test_event2",
+            identifier: "telemetry.test_event2",
             sendInPings: ["events"],
             lifetime: .ping,
             disabled: false
         ), ["some_extra"])
 
         let event3 = EventMetricType<SomeExtras>(CommonMetricData(
-            category: "telemetry",
-            name: "test_event3",
+            identifier: "telemetry.test_event3",
             sendInPings: ["events"],
             lifetime: .ping,
             disabled: false

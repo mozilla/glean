@@ -186,9 +186,8 @@ class CustomPingTest {
         val click = EventMetricType<NoExtras>(
             CommonMetricData(
                 disabled = false,
-                category = "ui",
+                identifier = "ui.click",
                 lifetime = Lifetime.PING,
-                name = "click",
                 sendInPings = listOf(pingName),
             ),
             allowedExtraKeys = emptyList(),

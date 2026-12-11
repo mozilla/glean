@@ -167,7 +167,7 @@ impl FlowRegistry {
         if self.index.is_empty() {
             return None;
         }
-        self.index.get(&meta.base_identifier())
+        self.index.get(meta.base_identifier())
     }
 
     /// Looks up the flows an event takes part in, by its base identifier.
@@ -562,9 +562,7 @@ pub(crate) fn close_instances(
             glean,
             &glean.flow_registry.flow(flow).name,
             seq,
-            FlowEndReason::Exit {
-                terminating_event: &terminating_event,
-            },
+            FlowEndReason::Exit { terminating_event },
             timestamp,
         );
     }
@@ -720,8 +718,7 @@ struct PersistedInstance {
 
 fn make_flow_state_metric() -> TextMetric {
     TextMetric::new(CommonMetricData {
-        name: FLOW_STATE_METRIC_NAME.into(),
-        category: String::new(),
+        identifier: FLOW_STATE_METRIC_NAME.into(),
         send_in_pings: vec![INTERNAL_STORAGE.into()],
         lifetime: Lifetime::User,
         ..Default::default()
@@ -787,8 +784,7 @@ fn clear_persisted(glean: &Glean) {
 /// every call, since a session ending can close many instances at once.
 static FLOW_END_META: Lazy<CommonMetricDataInternal> = Lazy::new(|| {
     CommonMetricData {
-        name: "flow_end".into(),
-        category: "glean".into(),
+        identifier: "glean.flow_end".into(),
         send_in_pings: vec!["events".into()],
         lifetime: Lifetime::Ping,
         ..Default::default()
@@ -1018,8 +1014,7 @@ mod test {
     fn event(category: &str, name: &str, in_session: bool) -> EventMetric {
         EventMetric::new(
             CommonMetricData {
-                category: category.into(),
-                name: name.into(),
+                identifier: format!("{category}.{name}"),
                 send_in_pings: vec!["events".into()],
                 lifetime: Lifetime::Ping,
                 in_session,
@@ -1365,8 +1360,7 @@ mod test {
 
         let disabled = EventMetric::new(
             CommonMetricData {
-                category: "onboarding".into(),
-                name: "started".into(),
+                identifier: "onboarding.started".into(),
                 send_in_pings: vec!["events".into()],
                 lifetime: Lifetime::Ping,
                 in_session: true,

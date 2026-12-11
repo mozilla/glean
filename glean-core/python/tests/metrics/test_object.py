@@ -33,8 +33,7 @@ class OtherObject(metrics.ObjectSerialize):
 def test_the_api_records_to_its_storage_engine():
     metric = metrics.ObjectMetricType[BalloonsObject](
         CommonMetricData(
-            category="test",
-            name="baloon",
+            identifier="test.baloon",
             lifetime=Lifetime.PING,
             send_in_pings=["store1"],
             label=None,
@@ -58,8 +57,7 @@ def test_the_api_records_to_its_storage_engine():
 def test_object_must_not_record_if_disabled():
     metric = metrics.ObjectMetricType[BalloonsObject](
         CommonMetricData(
-            category="test",
-            name="baloon",
+            identifier="test.baloon",
             lifetime=Lifetime.PING,
             send_in_pings=["store1"],
             label=None,
@@ -78,8 +76,7 @@ def test_object_must_not_record_if_disabled():
 def test_object_get_value_returns_nil_if_nothing_is_stored():
     metric = metrics.ObjectMetricType[BalloonsObject](
         CommonMetricData(
-            category="test",
-            name="baloon",
+            identifier="test.baloon",
             lifetime=Lifetime.PING,
             send_in_pings=["store1"],
             label=None,
@@ -94,8 +91,7 @@ def test_object_get_value_returns_nil_if_nothing_is_stored():
 def test_object_saves_to_secondary_pings():
     metric = metrics.ObjectMetricType[BalloonsObject](
         CommonMetricData(
-            category="test",
-            name="baloon",
+            identifier="test.baloon",
             lifetime=Lifetime.PING,
             send_in_pings=["store1", "store2"],
             label=None,
@@ -121,8 +117,7 @@ def test_object_saves_to_secondary_pings():
 def test_wrong_object_records_an_error():
     metric = metrics.ObjectMetricType[BalloonsObject](
         CommonMetricData(
-            category="test",
-            name="baloon",
+            identifier="test.baloon",
             lifetime=Lifetime.PING,
             send_in_pings=["store1"],
             label=None,

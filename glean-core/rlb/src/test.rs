@@ -137,8 +137,7 @@ fn disabling_upload_disables_metrics_recording() {
     let _t = new_glean(None, true);
 
     let metric = BooleanMetric::new(CommonMetricData {
-        name: "bool_metric".into(),
-        category: "test".into(),
+        identifier: "test.bool_metric".into(),
         send_in_pings: vec!["store1".into()],
         lifetime: Lifetime::Application,
         disabled: false,
@@ -265,8 +264,7 @@ fn flow_ends_are_readable_in_tests() {
 
     let event = |name: &str| -> EventMetric<traits::NoExtraKeys> {
         private::EventMetric::new(CommonMetricData {
-            name: name.into(),
-            category: "onboarding".into(),
+            identifier: format!("onboarding.{name}"),
             send_in_pings: vec!["events".into()],
             lifetime: Lifetime::Ping,
             in_session: true,
@@ -326,8 +324,7 @@ fn flows_enabled_server_knob_switches_a_disabled_flow_on_and_off() {
 
     let event = |name: &str| -> EventMetric<traits::NoExtraKeys> {
         private::EventMetric::new(CommonMetricData {
-            name: name.into(),
-            category: "sync_auth".into(),
+            identifier: format!("sync_auth.{name}"),
             send_in_pings: vec!["events".into()],
             lifetime: Lifetime::Ping,
             in_session: true,
@@ -375,8 +372,7 @@ fn sending_of_foreground_background_pings() {
     let _lock = lock_test();
 
     let click: EventMetric<traits::NoExtraKeys> = private::EventMetric::new(CommonMetricData {
-        name: "click".into(),
-        category: "ui".into(),
+        identifier: "ui.click".into(),
         send_in_pings: vec!["events".into()],
         lifetime: Lifetime::Ping,
         disabled: false,
@@ -567,8 +563,7 @@ fn queued_recorded_metrics_correctly_record_during_init() {
     destroy_glean(true, &tmpname);
 
     let metric = CounterMetric::new(CommonMetricData {
-        name: "counter_metric".into(),
-        category: "test".into(),
+        identifier: "test.counter_metric".into(),
         send_in_pings: vec!["store1".into()],
         lifetime: Lifetime::Application,
         disabled: false,
@@ -648,8 +643,7 @@ fn dont_handle_events_when_uninitialized() {
     // Ensure there's at least one event recorded,
     // otherwise the ping is not sent.
     let click: EventMetric<traits::NoExtraKeys> = private::EventMetric::new(CommonMetricData {
-        name: "click".into(),
-        category: "ui".into(),
+        identifier: "ui.click".into(),
         send_in_pings: vec!["events".into()],
         lifetime: Lifetime::Ping,
         disabled: false,
@@ -680,8 +674,7 @@ fn the_app_channel_must_be_correctly_set_if_requested() {
 
     // Internal metric, replicated here for testing.
     let app_channel = StringMetric::new(CommonMetricData {
-        name: "app_channel".into(),
-        category: "".into(),
+        identifier: "app_channel".into(),
         send_in_pings: vec!["glean_client_info".into()],
         lifetime: Lifetime::Application,
         disabled: false,
@@ -773,8 +766,7 @@ fn ping_collection_must_happen_after_concurrently_scheduled_metrics_recordings()
     let ping_name = "custom_ping_1";
     let ping = new_test_ping(ping_name);
     let metric = private::StringMetric::new(CommonMetricData {
-        name: "string_metric".into(),
-        category: "telemetry".into(),
+        identifier: "telemetry.string_metric".into(),
         send_in_pings: vec![ping_name.into()],
         lifetime: Lifetime::Ping,
         disabled: false,
@@ -802,8 +794,7 @@ fn basic_metrics_should_be_cleared_when_disabling_uploading() {
     let _t = new_glean(None, false);
 
     let metric = private::StringMetric::new(CommonMetricData {
-        name: "string_metric".into(),
-        category: "telemetry".into(),
+        identifier: "telemetry.string_metric".into(),
         send_in_pings: vec!["store1".into()],
         lifetime: Lifetime::Ping,
         disabled: false,
@@ -844,8 +835,7 @@ fn core_metrics_are_not_cleared_when_disabling_and_enabling_uploading() {
 
     // Internal metric, replicated here for testing.
     let os_version = StringMetric::new(CommonMetricData {
-        name: "os_version".into(),
-        category: "".into(),
+        identifier: "os_version".into(),
         send_in_pings: vec!["glean_client_info".into()],
         lifetime: Lifetime::Application,
         disabled: false,
@@ -1065,8 +1055,7 @@ fn test_sending_of_startup_baseline_ping_with_application_lifetime_metric() {
     glean_core::glean_set_dirty_flag(true);
 
     let metric = private::StringMetric::new(CommonMetricData {
-        name: "app_lifetime".into(),
-        category: "telemetry".into(),
+        identifier: "telemetry.app_lifetime".into(),
         send_in_pings: vec!["baseline".into()],
         lifetime: Lifetime::Application,
         disabled: false,
@@ -1289,8 +1278,7 @@ fn flipping_upload_enabled_respects_order_of_events() {
     // We create a ping and a metric before we initialize Glean
     let sample_ping = new_test_ping("sample-ping-1");
     let metric = private::StringMetric::new(CommonMetricData {
-        name: "string_metric".into(),
-        category: "telemetry".into(),
+        identifier: "telemetry.string_metric".into(),
         send_in_pings: vec!["sample-ping-1".into()],
         lifetime: Lifetime::Ping,
         disabled: false,
@@ -1390,8 +1378,7 @@ fn test_a_ping_before_submission() {
     let sample_ping = new_test_ping("custom1");
 
     let metric = CounterMetric::new(CommonMetricData {
-        name: "counter_metric".into(),
-        category: "test".into(),
+        identifier: "test.counter_metric".into(),
         send_in_pings: vec!["custom1".into()],
         lifetime: Lifetime::Application,
         disabled: false,
@@ -1421,8 +1408,7 @@ fn test_boolean_get_num_errors() {
     let _t = new_glean(None, false);
 
     let metric = BooleanMetric::new(CommonMetricData {
-        name: "counter_metric".into(),
-        category: "test".into(),
+        identifier: "test.counter_metric".into(),
         send_in_pings: vec!["custom1".into()],
         lifetime: Lifetime::Application,
         disabled: false,
@@ -1445,8 +1431,7 @@ fn test_labeled_counter_metric() {
     let metric = LabeledCounter::new(
         LabeledMetricData::Common {
             cmd: CommonMetricData {
-                name: "labeled_counter".into(),
-                category: "telemetry".into(),
+                identifier: "telemetry.labeled_counter".into(),
                 send_in_pings: vec!["store1".into()],
                 disabled: false,
                 lifetime: Lifetime::Ping,
@@ -1477,8 +1462,7 @@ fn test_dual_labeled_counter_metric() {
 
     let metric = DualLabeledCounterMetric::new(
         CommonMetricData {
-            name: "dual_labeled_counter".into(),
-            category: "telemetry".into(),
+            identifier: "telemetry.dual_labeled_counter".into(),
             send_in_pings: vec!["store1".into()],
             disabled: false,
             lifetime: Lifetime::Ping,
@@ -1508,8 +1492,7 @@ fn test_text_can_hold_long_string() {
     let _t = new_glean(None, false);
 
     let metric = TextMetric::new(CommonMetricData {
-        name: "text_metric".into(),
-        category: "test".into(),
+        identifier: "test.text_metric".into(),
         send_in_pings: vec!["custom1".into()],
         lifetime: Lifetime::Application,
         disabled: false,

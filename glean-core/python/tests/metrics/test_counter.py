@@ -11,9 +11,8 @@ def test_the_api_saves_to_its_storage_engine():
     counter_metric = metrics.CounterMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.counter_metric",
             lifetime=Lifetime.APPLICATION,
-            name="counter_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -38,9 +37,8 @@ def test_disabled_counters_must_not_record_data():
     counter_metric = metrics.CounterMetricType(
         CommonMetricData(
             disabled=True,
-            category="telemetry",
+            identifier="telemetry.counter_metric",
             lifetime=Lifetime.APPLICATION,
-            name="counter_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -57,9 +55,8 @@ def test_get_value_throws_value_error_if_nothing_is_stored():
     counter_metric = metrics.CounterMetricType(
         CommonMetricData(
             disabled=True,
-            category="telemetry",
+            identifier="telemetry.counter_metric",
             lifetime=Lifetime.APPLICATION,
-            name="counter_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -73,9 +70,8 @@ def test_api_saves_to_secondary_pings():
     counter_metric = metrics.CounterMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.counter_metric",
             lifetime=Lifetime.APPLICATION,
-            name="counter_metric",
             send_in_pings=["store1", "store2"],
             label=None,
         )

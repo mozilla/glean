@@ -16,8 +16,7 @@ class CounterMetricTypeTests: XCTestCase {
 
     func testCounterSavesToStorage() {
         let counterMetric = CounterMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "counter_metric",
+            identifier: "telemetry.counter_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -40,8 +39,7 @@ class CounterMetricTypeTests: XCTestCase {
 
     func testCounterMustNotRecordIfDisabled() {
         let counterMetric = CounterMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "counter_metric",
+            identifier: "telemetry.counter_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: true
@@ -56,8 +54,7 @@ class CounterMetricTypeTests: XCTestCase {
 
     func testCounterGetValueReturnsNilIfNothingIsStored() {
         let counterMetric = CounterMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "counter_metric",
+            identifier: "telemetry.counter_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -68,8 +65,7 @@ class CounterMetricTypeTests: XCTestCase {
 
     func testCounterSavesToSecondaryPings() {
         let counterMetric = CounterMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "counter_metric",
+            identifier: "telemetry.counter_metric",
             sendInPings: ["store1", "store2"],
             lifetime: .application,
             disabled: false

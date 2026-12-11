@@ -18,9 +18,8 @@ def test_the_api_saves_to_its_storage_engine():
     timespan_metric = metrics.TimespanMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.timespan_metric",
             lifetime=Lifetime.APPLICATION,
-            name="timespan_metric",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -37,9 +36,8 @@ def test_disabled_timespans_must_not_record_data():
     timespan_metric = metrics.TimespanMetricType(
         CommonMetricData(
             disabled=True,
-            category="telemetry",
+            identifier="telemetry.timespan_metric",
             lifetime=Lifetime.APPLICATION,
-            name="timespan_metric",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -56,9 +54,8 @@ def test_the_api_must_correctly_cancel():
     timespan_metric = metrics.TimespanMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.timespan_metric",
             lifetime=Lifetime.APPLICATION,
-            name="timespan_metric",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -77,9 +74,8 @@ def test_get_value_throws_if_nothing_is_stored():
     timespan_metric = metrics.TimespanMetricType(
         CommonMetricData(
             disabled=True,
-            category="telemetry",
+            identifier="telemetry.timespan_metric",
             lifetime=Lifetime.APPLICATION,
-            name="timespan_metric",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -93,9 +89,8 @@ def test_the_api_saves_to_secondary_pings():
     timespan_metric = metrics.TimespanMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.timespan_metric",
             lifetime=Lifetime.APPLICATION,
-            name="timespan_metric",
             send_in_pings=["store1", "store2"],
             label=None,
         ),
@@ -112,9 +107,8 @@ def test_records_an_error_if_started_twice():
     timespan_metric = metrics.TimespanMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.timespan_metric",
             lifetime=Lifetime.APPLICATION,
-            name="timespan_metric",
             send_in_pings=["store1", "store2"],
             label=None,
         ),
@@ -133,9 +127,8 @@ def test_value_unchanged_if_stopped_twice():
     timespan_metric = metrics.TimespanMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.timespan_metric",
             lifetime=Lifetime.APPLICATION,
-            name="timespan_metric",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -159,9 +152,8 @@ def test_set_raw_nanos():
     timespan_metric = metrics.TimespanMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.timespan_metric",
             lifetime=Lifetime.APPLICATION,
-            name="timespan_metric",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -178,9 +170,8 @@ def test_set_raw_nanos_followed_by_other_api():
     timespan_metric = metrics.TimespanMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.timespan_metric",
             lifetime=Lifetime.APPLICATION,
-            name="timespan_metric",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -201,9 +192,8 @@ def test_set_raw_nanos_does_not_overwrite_value():
     timespan_metric = metrics.TimespanMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.timespan_metric",
             lifetime=Lifetime.APPLICATION,
-            name="timespan_metric",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -224,9 +214,8 @@ def test_set_raw_nanos_does_nothing_when_timer_is_running():
     timespan_metric = metrics.TimespanMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.timespan_metric",
             lifetime=Lifetime.APPLICATION,
-            name="timespan_metric",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -244,9 +233,8 @@ def test_measure():
     timespan_metric = metrics.TimespanMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.timespan_metric",
             lifetime=Lifetime.APPLICATION,
-            name="timespan_metric",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -263,9 +251,8 @@ def test_measure_exception():
     timespan_metric = metrics.TimespanMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.timespan_metric",
             lifetime=Lifetime.APPLICATION,
-            name="timespan_metric",
             send_in_pings=["store1"],
             label=None,
         ),

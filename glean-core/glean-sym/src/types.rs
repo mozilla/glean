@@ -30,8 +30,7 @@ pub enum MetricLabel {
 
 #[derive(uniffi::Record, Default)]
 pub struct CommonMetricData {
-    pub category: String,
-    pub name: String,
+    pub identifier: String,
     pub send_in_pings: Vec<String>,
     pub lifetime: Lifetime,
     pub disabled: bool,

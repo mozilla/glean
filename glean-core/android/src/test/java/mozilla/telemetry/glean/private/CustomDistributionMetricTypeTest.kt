@@ -27,9 +27,8 @@ class CustomDistributionMetricTypeTest {
         val metric = CustomDistributionMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.custom_distribution",
                 lifetime = Lifetime.PING,
-                name = "custom_distribution",
                 sendInPings = listOf("store1"),
             ),
             rangeMin = 0uL,
@@ -62,9 +61,8 @@ class CustomDistributionMetricTypeTest {
         val metric = CustomDistributionMetricType(
             CommonMetricData(
                 disabled = true,
-                category = "telemetry",
+                identifier = "telemetry.custom_distribution",
                 lifetime = Lifetime.PING,
-                name = "custom_distribution",
                 sendInPings = listOf("store1"),
             ),
             rangeMin = 0uL,
@@ -89,9 +87,8 @@ class CustomDistributionMetricTypeTest {
         val metric = CustomDistributionMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.custom_distribution",
                 lifetime = Lifetime.PING,
-                name = "custom_distribution",
                 sendInPings = listOf("store1"),
             ),
             rangeMin = 0uL,
@@ -108,9 +105,8 @@ class CustomDistributionMetricTypeTest {
         val metric = CustomDistributionMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.custom_distribution",
                 lifetime = Lifetime.PING,
-                name = "custom_distribution",
                 sendInPings = listOf("store1", "store2", "store3"),
             ),
             rangeMin = 0uL,
@@ -151,9 +147,8 @@ class CustomDistributionMetricTypeTest {
         val metric = CustomDistributionMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.custom_distribution_samples",
                 lifetime = Lifetime.PING,
-                name = "custom_distribution_samples",
                 sendInPings = listOf("store1"),
             ),
             rangeMin = 0uL,

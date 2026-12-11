@@ -12,9 +12,8 @@ def test_the_api_saves_to_its_storage_engine():
     url_metric = metrics.UrlMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.url_metric",
             lifetime=Lifetime.APPLICATION,
-            name="url_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -33,9 +32,8 @@ def test_disabled_urls_must_not_record_data():
     url_metric = metrics.UrlMetricType(
         CommonMetricData(
             disabled=True,
-            category="telemetry",
+            identifier="telemetry.url_metric",
             lifetime=Lifetime.APPLICATION,
-            name="url_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -50,9 +48,8 @@ def test_the_api_saves_to_secondary_pings():
     url_metric = metrics.UrlMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.url_metric",
             lifetime=Lifetime.APPLICATION,
-            name="url_metric",
             send_in_pings=["store1", "store2"],
             label=None,
         )
@@ -71,9 +68,8 @@ def test_setting_a_long_url_records_an_error():
     url_metric = metrics.UrlMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.url_metric",
             lifetime=Lifetime.APPLICATION,
-            name="url_metric",
             send_in_pings=["store1", "store2"],
             label=None,
         )
@@ -104,9 +100,8 @@ def test_setting_a_url_as_none():
     url_metric = metrics.UrlMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.url_metric",
             lifetime=Lifetime.APPLICATION,
-            name="url_metric",
             send_in_pings=["store1", "store2"],
             label=None,
         )

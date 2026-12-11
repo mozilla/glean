@@ -16,9 +16,8 @@ def test_the_api_saves_to_its_storage_engine():
     metric = metrics.TimingDistributionMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.timing_distribution",
             lifetime=Lifetime.APPLICATION,
-            name="timing_distribution",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -38,9 +37,8 @@ def test_disabled_timing_distributions_must_not_record_data():
     metric = metrics.TimingDistributionMetricType(
         CommonMetricData(
             disabled=True,
-            category="telemetry",
+            identifier="telemetry.timing_distribution",
             lifetime=Lifetime.APPLICATION,
-            name="timing_distribution",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -57,9 +55,8 @@ def test_get_value_throws():
     metric = metrics.TimingDistributionMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.timing_distribution",
             lifetime=Lifetime.APPLICATION,
-            name="timing_distribution",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -73,9 +70,8 @@ def test_api_saves_to_secondary_pings():
     metric = metrics.TimingDistributionMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.timing_distribution",
             lifetime=Lifetime.APPLICATION,
-            name="timing_distribution",
             send_in_pings=["store1", "store2", "store3"],
             label=None,
         ),
@@ -96,9 +92,8 @@ def test_stopping_a_non_existent_timer_records_an_error():
     metric = metrics.TimingDistributionMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.timing_distribution",
             lifetime=Lifetime.APPLICATION,
-            name="timing_distribution",
             send_in_pings=["store1", "store2", "store3"],
             label=None,
         ),
@@ -116,9 +111,8 @@ def test_measure():
     metric = metrics.TimingDistributionMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.timing_distribution",
             lifetime=Lifetime.APPLICATION,
-            name="timing_distribution",
             send_in_pings=["baseline"],
             label=None,
         ),
@@ -139,9 +133,8 @@ def test_measure_exception():
     metric = metrics.TimingDistributionMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.timing_distribution",
             lifetime=Lifetime.APPLICATION,
-            name="timing_distribution",
             send_in_pings=["baseline"],
             label=None,
         ),
@@ -159,9 +152,8 @@ def test_the_accumulate_apis_record_data():
     metric = metrics.TimingDistributionMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.timing_distribution",
             lifetime=Lifetime.APPLICATION,
-            name="timing_distribution",
             send_in_pings=["store1"],
             label=None,
         ),

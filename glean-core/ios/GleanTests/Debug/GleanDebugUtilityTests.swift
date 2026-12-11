@@ -64,8 +64,7 @@ class GleanDebugUtilityTests: XCTestCase {
         // Create a dummy event and a dummy metric so that the
         // respective pings will be sent
         let event = EventMetricType<NoExtras>(CommonMetricData(
-            category: "ui",
-            name: "click",
+            identifier: "ui.click",
             sendInPings: ["events"],
             lifetime: .ping,
             disabled: false
@@ -73,8 +72,7 @@ class GleanDebugUtilityTests: XCTestCase {
         event.record()
 
         let metric = CounterMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "counter_metric",
+            identifier: "telemetry.counter_metric",
             sendInPings: ["metrics"],
             lifetime: .application,
             disabled: false

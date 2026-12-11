@@ -15,8 +15,7 @@ ROOT = Path(__file__).parent
 def test_text_smoke():
     metric = metrics.TextMetricType(
         CommonMetricData(
-            category="test",
-            name="text",
+            identifier="test.text",
             lifetime=Lifetime.PING,
             send_in_pings=["store1"],
             label=None,
@@ -33,8 +32,7 @@ def test_text_smoke():
 def test_text_truncation():
     metric = metrics.TextMetricType(
         CommonMetricData(
-            category="test",
-            name="text",
+            identifier="test.text",
             lifetime=Lifetime.PING,
             send_in_pings=["store1"],
             label=None,
