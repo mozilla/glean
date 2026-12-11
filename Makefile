@@ -114,7 +114,7 @@ lint-swift: ## Run swiftlint to lint Swift code
 	swiftlint --strict
 
 lint-yaml: ## Run yamllint to lint YAML files
-	yamllint glean-core .circleci
+	yamllint glean-core .circleci .github
 
 shellcheck: ## Run shellcheck against important shell scripts
 	shellcheck glean-core/ios/sdk_generator.sh
