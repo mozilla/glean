@@ -10,6 +10,10 @@ use tempfile::Builder;
 
 use glean::{net, ClientInfoMetrics, ConfigurationBuilder, TestGetValue};
 
+#[cfg(feature = "dhat-heap")]
+#[global_allocator]
+static ALLOC: dhat::Alloc = dhat::Alloc;
+
 #[allow(clippy::all)] // Don't lint generated code.
 pub mod glean_metrics {
     include!(concat!(env!("OUT_DIR"), "/glean_metrics.rs"));
@@ -59,6 +63,9 @@ impl net::PingUploader for MockUploader {
 }
 
 fn main() {
+    #[cfg(feature = "dhat-heap")]
+    let _profiler = dhat::Profiler::new_heap();
+
     env_logger::init();
 
     let flags = xflags::parse_or_exit! {
