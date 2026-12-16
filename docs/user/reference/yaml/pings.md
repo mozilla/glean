@@ -112,22 +112,41 @@ When `false`, omit the `client_info` and `ping_info` sections when assembling th
 
 Interaction with `include_client_id`: `include_client_id` only takes effect when `metadata.include_info_sections` is `true`.
 
-##### `follows_collection_enabled`
+##### `collection_purpose`
 
-_default: `true`_
+_default: the default purpose_
 
-Whether this ping follows the built-in collection enabled flag.
+The name of the [collection purpose](../../user/pings/collection-purposes.md) this ping belongs to.
+Must correspond to an entry specified in a [purposes file](./purposes.md).
+A ping naming no purpose belongs to the default purpose.
 
-Setting this to `false` disables the ping by default.
+The pings of the default purpose follow the built-in collection enabled flag.
+The pings of any other purpose do not.
+Such a ping is disabled by default.
 Call [`setEnabled`](../pings/index.md#setenabled) to enable the ping at runtime.
 Metrics for a ping that does not follow `collection-enabled` are not recorded while the ping is disabled.
 
 If a ping does not follow the `collection-enabled` flag additional requirements might apply:
 
 * It might need its own `deletion-request` ping or integration into an existing one
-* Whether to enable or disable this ping should be tied to a preference to allow for opt-out
+* Whether to enable or disable this ping should be tied to the control declared for its purpose, to allow for opt-out
 
 If in doubt, reach out to the Glean team before using this.
+
+##### `follows_collection_enabled`
+
+_default: `true`_
+
+{{#include ../../../shared/blockquote-warning.html}}
+
+##### Deprecated
+
+> `follows_collection_enabled` is deprecated. Name a [`collection_purpose`](#collection_purpose) instead.
+> A ping can't set both.
+> See ["Migrating from `follows_collection_enabled`"](../../user/pings/collection-purposes.md#migrating-from-follows_collection_enabled).
+
+Whether this ping follows the built-in collection enabled flag.
+Setting this to `false` behaves like naming a purpose other than the default one.
 
 #### `include_client_id`
 
