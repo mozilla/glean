@@ -16,8 +16,7 @@ class UrlMetricTypeTests: XCTestCase {
 
     func testUrlSavesToStorage() {
         let urlMetric = UrlMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "url_metric",
+            identifier: "telemetry.url_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -38,8 +37,7 @@ class UrlMetricTypeTests: XCTestCase {
 
     func testUrlMustNotRecordIfDisabled() {
         let urlMetric = UrlMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "url_metric",
+            identifier: "telemetry.url_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: true
@@ -54,8 +52,7 @@ class UrlMetricTypeTests: XCTestCase {
 
     func testUrlGetValueReturnsNilIfNothingIsStored() {
         let urlMetric = UrlMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "url_metric",
+            identifier: "telemetry.url_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -66,8 +63,7 @@ class UrlMetricTypeTests: XCTestCase {
 
     func testUrlSavesToSecondaryPings() {
         let urlMetric = UrlMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "url_metric",
+            identifier: "telemetry.url_metric",
             sendInPings: ["store1", "store2"],
             lifetime: .application,
             disabled: false
@@ -84,8 +80,7 @@ class UrlMetricTypeTests: XCTestCase {
 
     func testSettingLongURLsRecordsAnError() {
         let urlMetric = UrlMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "url_metric",
+            identifier: "telemetry.url_metric",
             sendInPings: ["store1", "store2"],
             lifetime: .application,
             disabled: false
@@ -114,8 +109,7 @@ class UrlMetricTypeTests: XCTestCase {
 
     func testSettingURLType() {
         let urlMetric = UrlMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "url_metric",
+            identifier: "telemetry.url_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false

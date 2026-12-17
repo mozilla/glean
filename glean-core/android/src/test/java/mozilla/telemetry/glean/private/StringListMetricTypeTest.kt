@@ -31,9 +31,8 @@ class StringListMetricTypeTest {
         val stringListMetric = StringListMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.string_list_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "string_list_metric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -66,9 +65,8 @@ class StringListMetricTypeTest {
         val stringListMetric = StringListMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.string_list_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "string_list_metric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -101,9 +99,8 @@ class StringListMetricTypeTest {
         val stringListMetric = StringListMetricType(
             CommonMetricData(
                 disabled = true,
-                category = "telemetry",
+                identifier = "telemetry.string_list_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "string_list_metric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -130,9 +127,8 @@ class StringListMetricTypeTest {
         val stringListMetric = StringListMetricType(
             CommonMetricData(
                 disabled = true,
-                category = "telemetry",
+                identifier = "telemetry.string_list_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "string_list_metric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -145,9 +141,8 @@ class StringListMetricTypeTest {
         val stringListMetric = StringListMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.string_list_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "string_list_metric",
                 sendInPings = listOf("store1", "store2"),
             ),
         )
@@ -180,9 +175,8 @@ class StringListMetricTypeTest {
         val stringListMetric = StringListMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.string_list_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "string_list_metric",
                 sendInPings = listOf("store1"),
             ),
         )

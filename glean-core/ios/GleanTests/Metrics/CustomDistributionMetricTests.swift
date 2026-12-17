@@ -16,8 +16,7 @@ class CustomDistributionTypeTests: XCTestCase {
 
     func testTiminingDistributionSavesToStorage() {
         let metric = CustomDistributionMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "custom_distribution",
+            identifier: "telemetry.custom_distribution",
             sendInPings: ["store1"],
             lifetime: .ping,
             disabled: false
@@ -49,8 +48,7 @@ class CustomDistributionTypeTests: XCTestCase {
 
     func testCustomDistributionMustNotRecordIfDisabled() {
         let metric = CustomDistributionMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "custom_distribution",
+            identifier: "telemetry.custom_distribution",
             sendInPings: ["store1"],
             lifetime: .ping,
             disabled: true
@@ -63,8 +61,7 @@ class CustomDistributionTypeTests: XCTestCase {
 
     func testCustomDistributionGetValueReturnsNilIfNothingIsStored() {
         let metric = CustomDistributionMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "custom_distribution",
+            identifier: "telemetry.custom_distribution",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -77,8 +74,7 @@ class CustomDistributionTypeTests: XCTestCase {
     func testCustomDistributionSavesToSecondaryPings() {
         // Define a custom distribution metric which will be stored in multiple stores
         let metric = CustomDistributionMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "custom_distribution",
+            identifier: "telemetry.custom_distribution",
             sendInPings: ["store1", "store2", "store3"],
             lifetime: .application,
             disabled: false

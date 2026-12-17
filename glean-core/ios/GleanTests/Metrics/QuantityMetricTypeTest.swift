@@ -16,8 +16,7 @@ class QuantityMetricTypeTests: XCTestCase {
 
     func testCounterSavesToStorage() {
         let quantityMetric = QuantityMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "quantity_metric",
+            identifier: "telemetry.quantity_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -37,8 +36,7 @@ class QuantityMetricTypeTests: XCTestCase {
 
     func testCounterMustNotRecordIfDisabled() {
         let quantityMetric = QuantityMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "quantity_metric",
+            identifier: "telemetry.quantity_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: true
@@ -53,8 +51,7 @@ class QuantityMetricTypeTests: XCTestCase {
 
     func testCounterGetValueReturnsNilIfNothingIsStored() {
         let quantityMetric = QuantityMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "quantity_metric",
+            identifier: "telemetry.quantity_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -65,8 +62,7 @@ class QuantityMetricTypeTests: XCTestCase {
 
     func testCounterSavesToSecondaryPings() {
         let quantityMetric = QuantityMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "quantity_metric",
+            identifier: "telemetry.quantity_metric",
             sendInPings: ["store1", "store2"],
             lifetime: .application,
             disabled: false

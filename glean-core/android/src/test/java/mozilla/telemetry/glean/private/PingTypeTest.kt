@@ -65,9 +65,8 @@ class PingTypeTest {
         val counter = CounterMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "test",
+                identifier = "test.counter",
                 lifetime = Lifetime.PING,
-                name = "counter",
                 sendInPings = listOf("custom"),
             ),
         )
@@ -136,9 +135,8 @@ class PingTypeTest {
         val counter = CounterMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "test",
+                identifier = "test.counter",
                 lifetime = Lifetime.APPLICATION,
-                name = "counter",
                 sendInPings = listOf("custom"),
             ),
         )
@@ -192,9 +190,8 @@ class PingTypeTest {
         val counter = CounterMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "test",
+                identifier = "test.counter",
                 lifetime = Lifetime.PING,
-                name = "counter",
                 sendInPings = listOf("custom_ping"),
             ),
         )
@@ -244,9 +241,8 @@ class PingTypeTest {
         val counter = CounterMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "test",
+                identifier = "test.counter",
                 lifetime = Lifetime.PING,
-                name = "counter",
                 sendInPings = listOf("custom-ping"),
             ),
         )
@@ -296,9 +292,8 @@ class PingTypeTest {
         val counter = CounterMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "test",
+                identifier = "test.counter",
                 lifetime = Lifetime.PING,
-                name = "counter",
                 sendInPings = listOf("custom"),
             ),
         )
@@ -349,9 +344,8 @@ class PingTypeTest {
         val counter = CounterMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "test",
+                identifier = "test.counter",
                 lifetime = Lifetime.PING,
-                name = "counter",
                 sendInPings = listOf("custom"),
             ),
         )
@@ -387,9 +381,8 @@ class PingTypeTest {
         val counter = CounterMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "test",
+                identifier = "test.counter",
                 lifetime = Lifetime.PING,
-                name = "counter",
                 sendInPings = listOf("unknown"),
             ),
         )

@@ -133,8 +133,7 @@ final class BaselinePingTests: XCTestCase {
         gleanSetDirtyFlag(true)
 
         let stringMetric = StringMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "app_lifetime",
+            identifier: "telemetry.app_lifetime",
             sendInPings: ["baseline"],
             lifetime: .application,
             disabled: false

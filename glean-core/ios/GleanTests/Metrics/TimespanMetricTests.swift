@@ -16,8 +16,7 @@ class TimespanMetricTypeTests: XCTestCase {
 
     func testTimespanSavesToStorage() {
         let metric = TimespanMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "timespan_metric",
+            identifier: "telemetry.timespan_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -37,8 +36,7 @@ class TimespanMetricTypeTests: XCTestCase {
 
     func testTimespanMustNotRecordIfDisabled() {
         let metric = TimespanMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "timespan_metric",
+            identifier: "telemetry.timespan_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: true
@@ -57,8 +55,7 @@ class TimespanMetricTypeTests: XCTestCase {
 
     func testTimespanMutCorrectlyCancel() {
         let metric = TimespanMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "timespan_metric",
+            identifier: "telemetry.timespan_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -75,8 +72,7 @@ class TimespanMetricTypeTests: XCTestCase {
 
     func testTimespanGetValueReturnsNilIfNothingIsStored() {
         let metric = TimespanMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "timespan_metric",
+            identifier: "telemetry.timespan_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -88,8 +84,7 @@ class TimespanMetricTypeTests: XCTestCase {
 
     func testTimespanSavesToSecondaryPings() {
         let metric = TimespanMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "timespan_metric",
+            identifier: "telemetry.timespan_metric",
             sendInPings: ["store1", "store2"],
             lifetime: .application,
             disabled: false
@@ -104,8 +99,7 @@ class TimespanMetricTypeTests: XCTestCase {
 
     func testTimespanSetRawNanos() {
         let metric = TimespanMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "timespan_metric",
+            identifier: "telemetry.timespan_metric",
             sendInPings: ["store1", "store2"],
             lifetime: .application,
             disabled: false
@@ -119,8 +113,7 @@ class TimespanMetricTypeTests: XCTestCase {
 
     func testTimespanSetRawNanosFollowedByOtherApi() {
         let metric = TimespanMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "timespan_metric",
+            identifier: "telemetry.timespan_metric",
             sendInPings: ["store1", "store2"],
             lifetime: .application,
             disabled: false
@@ -137,8 +130,7 @@ class TimespanMetricTypeTests: XCTestCase {
 
     func testTimespanSetRawNanosDoesNotOverwrite() {
         let metric = TimespanMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "timespan_metric",
+            identifier: "telemetry.timespan_metric",
             sendInPings: ["store1", "store2"],
             lifetime: .application,
             disabled: false
@@ -156,8 +148,7 @@ class TimespanMetricTypeTests: XCTestCase {
 
     func testTimespanSetRawNanosDoesNothingWhenTimerIsRunning() {
         let metric = TimespanMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "timespan_metric",
+            identifier: "telemetry.timespan_metric",
             sendInPings: ["store1", "store2"],
             lifetime: .application,
             disabled: false
@@ -173,8 +164,7 @@ class TimespanMetricTypeTests: XCTestCase {
 
     func testTimespanRecordsAnErrorIfStartedTwice() {
         let metric = TimespanMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "timespan_metric",
+            identifier: "telemetry.timespan_metric",
             sendInPings: ["store1", "store2"],
             lifetime: .application,
             disabled: false
@@ -189,8 +179,7 @@ class TimespanMetricTypeTests: XCTestCase {
 
     func testMeasureFunctionCorrectlySavesValues() {
         let metric = TimespanMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "timespan_metric",
+            identifier: "telemetry.timespan_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false
@@ -220,8 +209,7 @@ class TimespanMetricTypeTests: XCTestCase {
 
     func testMeasureFunctionThrows() {
         let metric = TimespanMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "timespan_metric",
+            identifier: "telemetry.timespan_metric",
             sendInPings: ["store1"],
             lifetime: .application,
             disabled: false

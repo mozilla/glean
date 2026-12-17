@@ -32,8 +32,7 @@ def get_upload_failure_metric():
             CommonMetricData(
                 disabled=False,
                 send_in_pings=["metrics"],
-                name="ping_upload_failure",
-                category="glean.upload",
+                identifier="glean.upload.ping_upload_failure",
                 lifetime=metrics.Lifetime.PING,
                 label=None,
             )
@@ -88,9 +87,8 @@ def test_recording_upload_errors_doesnt_clobber_database(tmpdir, safe_httpserver
     counter_metric = CounterMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.counter_metric",
             lifetime=Lifetime.PING,
-            name="counter_metric",
             send_in_pings=["baseline"],
             label=None,
         )

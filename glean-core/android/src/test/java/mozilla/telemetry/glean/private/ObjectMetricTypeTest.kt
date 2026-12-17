@@ -93,8 +93,7 @@ class ObjectMetricTypeTest {
     fun `The API records to its storage engine`() {
         val metric = ObjectMetricType<BalloonsObject>(
             CommonMetricData(
-                category = "test",
-                name = "balloon",
+                identifier = "test.balloon",
                 lifetime = Lifetime.PING,
                 sendInPings = listOf("store1"),
                 disabled = false,
@@ -124,8 +123,7 @@ class ObjectMetricTypeTest {
     fun `disabled objects must not record data`() {
         val metric = ObjectMetricType<BalloonsObject>(
             CommonMetricData(
-                category = "test",
-                name = "balloon",
+                identifier = "test.balloon",
                 lifetime = Lifetime.PING,
                 sendInPings = listOf("store1"),
                 disabled = true,
@@ -147,8 +145,7 @@ class ObjectMetricTypeTest {
     fun `testGetValue() returns null if nothing is stored`() {
         val metric = ObjectMetricType<BalloonsObject>(
             CommonMetricData(
-                category = "test",
-                name = "testballoon",
+                identifier = "test.testballoon",
                 lifetime = Lifetime.PING,
                 sendInPings = listOf("store1"),
                 disabled = false,
@@ -161,8 +158,7 @@ class ObjectMetricTypeTest {
     fun `The API records to secondary pings`() {
         val metric = ObjectMetricType<BalloonsObject>(
             CommonMetricData(
-                category = "test",
-                name = "balloon",
+                identifier = "test.balloon",
                 lifetime = Lifetime.PING,
                 sendInPings = listOf("store1", "store2"),
                 disabled = false,
@@ -197,8 +193,7 @@ class ObjectMetricTypeTest {
     fun `objects should not record when upload is disabled`() {
         val metric = ObjectMetricType<BalloonsObject>(
             CommonMetricData(
-                category = "test",
-                name = "balloon",
+                identifier = "test.balloon",
                 lifetime = Lifetime.PING,
                 sendInPings = listOf("store1"),
                 disabled = false,

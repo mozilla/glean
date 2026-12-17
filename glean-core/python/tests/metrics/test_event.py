@@ -42,9 +42,8 @@ def test_the_api_records_to_its_storage_engine():
     click = metrics.EventMetricType(
         CommonMetricData(
             disabled=False,
-            category="ui",
+            identifier="ui.click",
             lifetime=Lifetime.PING,
-            name="click",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -83,9 +82,8 @@ def test_the_api_records_to_its_storage_engine_when_category_is_empty():
     click = metrics.EventMetricType(
         CommonMetricData(
             disabled=False,
-            category="",
+            identifier="click",
             lifetime=Lifetime.PING,
-            name="click",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -116,9 +114,8 @@ def test_disabled_events_must_not_record_data():
     click = metrics.EventMetricType(
         CommonMetricData(
             disabled=True,
-            category="ui",
+            identifier="ui.click",
             lifetime=Lifetime.PING,
-            name="click",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -136,9 +133,8 @@ def test_test_get_value_throws_valueerror_if_nothing_is_stored():
     click = metrics.EventMetricType(
         CommonMetricData(
             disabled=False,
-            category="ui",
+            identifier="ui.click",
             lifetime=Lifetime.PING,
-            name="click",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -152,9 +148,8 @@ def test_the_api_records_to_secondary_pings():
     click = metrics.EventMetricType(
         CommonMetricData(
             disabled=False,
-            category="ui",
+            identifier="ui.click",
             lifetime=Lifetime.PING,
-            name="click",
             send_in_pings=["store1", "store2"],
             label=None,
         ),
@@ -190,9 +185,8 @@ def test_events_should_not_record_when_upload_is_disabled():
     event_metric = metrics.EventMetricType(
         CommonMetricData(
             disabled=False,
-            category="ui",
+            identifier="ui.click",
             lifetime=Lifetime.PING,
-            name="click",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -225,9 +219,8 @@ def test_flush_queued_events_on_startup(safe_httpserver):
     event = metrics.EventMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.test_event",
             lifetime=Lifetime.PING,
-            name="test_event",
             send_in_pings=["events"],
             label=None,
         ),
@@ -254,9 +247,8 @@ def test_long_extra_values_record_an_error():
     click = metrics.EventMetricType(
         CommonMetricData(
             disabled=False,
-            category="ui",
+            identifier="ui.click",
             lifetime=Lifetime.PING,
-            name="click",
             send_in_pings=["store1"],
             label=None,
         ),
@@ -303,9 +295,8 @@ def test_the_convenient_extrakeys_api():
     click = metrics.EventMetricType(
         CommonMetricData(
             disabled=False,
-            category="ui",
+            identifier="ui.click",
             lifetime=Lifetime.PING,
-            name="click",
             send_in_pings=["store1"],
             label=None,
         ),

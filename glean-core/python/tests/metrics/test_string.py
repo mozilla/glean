@@ -12,9 +12,8 @@ def test_the_api_saves_to_its_storage_engine():
     string_metric = metrics.StringMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.string_metric",
             lifetime=Lifetime.APPLICATION,
-            name="string_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -33,9 +32,8 @@ def test_disabled_strings_must_not_record_data():
     string_metric = metrics.StringMetricType(
         CommonMetricData(
             disabled=True,
-            category="telemetry",
+            identifier="telemetry.string_metric",
             lifetime=Lifetime.APPLICATION,
-            name="string_metric",
             send_in_pings=["store1"],
             label=None,
         )
@@ -50,9 +48,8 @@ def test_the_api_saves_to_secondary_pings():
     string_metric = metrics.StringMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.string_metric",
             lifetime=Lifetime.APPLICATION,
-            name="string_metric",
             send_in_pings=["store1", "store2"],
             label=None,
         )
@@ -71,9 +68,8 @@ def test_setting_a_long_string_records_an_error():
     string_metric = metrics.StringMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.string_metric",
             lifetime=Lifetime.APPLICATION,
-            name="string_metric",
             send_in_pings=["store1", "store2"],
             label=None,
         )
@@ -88,9 +84,8 @@ def test_setting_a_string_as_none():
     string_metric = metrics.StringMetricType(
         CommonMetricData(
             disabled=False,
-            category="telemetry",
+            identifier="telemetry.string_metric",
             lifetime=Lifetime.APPLICATION,
-            name="string_metric",
             send_in_pings=["store1", "store2"],
             label=None,
         )

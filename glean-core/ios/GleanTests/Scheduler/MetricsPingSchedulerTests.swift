@@ -151,8 +151,7 @@ class MetricsPingSchedulerTests: XCTestCase {
         // Create a metric and set its value. We expect this to be sent in the first ping
         // that gets generated the SECOND time we start Glean.
         let expectedStringMetric = StringMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "expected_metric",
+            identifier: "telemetry.expected_metric",
             sendInPings: ["metrics"],
             lifetime: Lifetime.ping,
             disabled: false
@@ -169,8 +168,7 @@ class MetricsPingSchedulerTests: XCTestCase {
         // Create data and attempt to record data before Glean is initialized.  This will
         // be queued in the dispatcher.
         let stringMetric = StringMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "canary_metric",
+            identifier: "telemetry.canary_metric",
             sendInPings: ["metrics"],
             lifetime: Lifetime.ping,
             disabled: false
@@ -239,8 +237,7 @@ class MetricsPingSchedulerTests: XCTestCase {
         // Create a metric and set its value. We expect this to be sent in the first ping
         // that gets generated the SECOND time we start Glean.
         let testMetric = StringMetricType(CommonMetricData(
-            category: "telemetry",
-            name: "test_applifetime_metric",
+            identifier: "telemetry.test_applifetime_metric",
             sendInPings: ["metrics"],
             lifetime: Lifetime.application,
             disabled: false

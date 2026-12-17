@@ -31,9 +31,8 @@ class StringMetricTypeTest {
         val stringMetric = StringMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.string_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "string_metric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -56,9 +55,8 @@ class StringMetricTypeTest {
         val stringMetric = StringMetricType(
             CommonMetricData(
                 disabled = true,
-                category = "telemetry",
+                identifier = "telemetry.stringMetric",
                 lifetime = Lifetime.APPLICATION,
-                name = "stringMetric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -77,9 +75,8 @@ class StringMetricTypeTest {
         val stringMetric = StringMetricType(
             CommonMetricData(
                 disabled = true,
-                category = "telemetry",
+                identifier = "telemetry.stringMetric",
                 lifetime = Lifetime.APPLICATION,
-                name = "stringMetric",
                 sendInPings = listOf("store1"),
             ),
         )
@@ -92,9 +89,8 @@ class StringMetricTypeTest {
         val stringMetric = StringMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.string_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "string_metric",
                 sendInPings = listOf("store1", "store2"),
             ),
         )
@@ -116,9 +112,8 @@ class StringMetricTypeTest {
         val stringMetric = StringMetricType(
             CommonMetricData(
                 disabled = false,
-                category = "telemetry",
+                identifier = "telemetry.string_metric",
                 lifetime = Lifetime.APPLICATION,
-                name = "string_metric",
                 sendInPings = listOf("store1", "store2"),
             ),
         )
