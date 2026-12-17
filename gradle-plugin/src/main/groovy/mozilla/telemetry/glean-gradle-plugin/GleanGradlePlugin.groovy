@@ -470,6 +470,13 @@ except:
         if (project.ext.has("gleanPythonEnvDir")) {
             envDir = new File(project.ext.gleanPythonEnvDir)
             isOffline = true
+            // Later parts of the Gradle build expect this to be a file, not a string,
+            // so we enforce this here.
+            project.ext.set("gleanPythonEnvDir", envDir)
+        } else if (System.getenv("GLEAN_PYTHON_VENV_DIR")) {
+            envDir = new File(System.getenv("GLEAN_PYTHON_VENV_DIR"))
+            isOffline = true
+            project.ext.set("gleanPythonEnvDir", envDir)
         } else {
             envDir = setupPythonEnvironmentTasks(project, parserVersion)
             project.ext.set("gleanPythonEnvDir", envDir)

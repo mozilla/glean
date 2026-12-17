@@ -1,4 +1,4 @@
-personal_ws-1.1 en 346 utf-8
+personal_ws-1.1 en 347 utf-8
 AAR
 AARs
 ABI
@@ -333,6 +333,7 @@ validator
 value's
 vendored
 vendoring
+venv
 virtualenv
 walkthrough
 walkthroughs
