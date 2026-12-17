@@ -39,7 +39,7 @@ You can override this to use a local `glean_parser` version using the `GLEAN_PYT
 
 For example the following commands create a new venv,
 install `glean_parser`,
-then build the Kotlin code.
+then build the Swift code.
 
 ```
 uv venv --seed .venv
