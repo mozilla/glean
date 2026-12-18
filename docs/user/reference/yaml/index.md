@@ -35,3 +35,8 @@ For a full reference on the `tags.yaml` format, refer to the
 
 For a full reference on the `flows.yaml` format, refer to the
 [Flows YAML Registry Format](flows.md) page.
+
+## `purposes.yaml` file
+
+For a full reference on the `purposes.yaml` format, refer to the
+[Purposes YAML Registry Format](purposes.md) page.
