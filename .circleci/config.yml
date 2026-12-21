@@ -16,12 +16,12 @@ definitions:
       tags:
         only: /^v.*/
   - msrv_image: &msrv-image
-      cimg/rust:1.90
+      cimg/rust:1.95
   - msrv: &msrv
-      "1.90"
+      "1.95"
   # Used when running against latest stable Rust
   - rust_image: &rust-image
-      cimg/rust:1.94.1
+      cimg/rust:1.95
 
 ##########################################################################
 # COMMANDS
