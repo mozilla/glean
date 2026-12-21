@@ -4438,11 +4438,11 @@ SOFTWARE.
 
 The following text applies to code linked from these dependencies:
 
-* [glean-core 72.0.0]( https://github.com/mozilla/glean )
-* [glean-core 72.0.0]( https://github.com/mozilla/glean )
-* [glean-core 72.0.0]( https://github.com/mozilla/glean )
-* [glean-build 22.1.2]( https://github.com/mozilla/glean )
-* [glean 72.0.0]( https://github.com/mozilla/glean )
+* [glean-core 72.1.1]( https://github.com/mozilla/glean )
+* [glean-core 72.1.1]( https://github.com/mozilla/glean )
+* [glean-core 72.1.1]( https://github.com/mozilla/glean )
+* [glean-build 22.2.0]( https://github.com/mozilla/glean )
+* [glean 72.1.1]( https://github.com/mozilla/glean )
 * [zeitstempel 0.2.1]( https://github.com/badboy/zeitstempel )
 
 ```
@@ -4828,7 +4828,7 @@ The following text applies to code linked from these dependencies:
 
 * [glean-bundle 1.0.0]( https://github.com/mozilla/glean )
 * [glean-bundle-android 1.0.0]( https://github.com/mozilla/glean )
-* [glean-sym 72.0.0]( https://github.com/mozilla/glean )
+* [glean-sym 72.1.1]( https://github.com/mozilla/glean )
 * [glean-tests 0.1.0]( https://crates.io/crates/glean-tests )
 * [rapid-metrics 0.1.0]( https://crates.io/crates/rapid-metrics )
 * [sample 0.1.0]( https://crates.io/crates/sample )
