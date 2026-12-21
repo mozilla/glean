@@ -6,7 +6,7 @@ workflows:
     '.github/workflows/bench.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
-        - 'dtolnay/rust-toolchain@stable'
+        - 'dtolnay/rust-toolchain@master'
         - 'swatinem/rust-cache@v2.9.3'
     '.github/workflows/cargo-vet.yml':
         - 'actions/cache@v6.1.0'
@@ -17,7 +17,7 @@ workflows:
         - 'actions/deploy-pages@v5.0.1'
         - 'actions/setup-python@v7.1.0'
         - 'actions/upload-pages-artifact@v5.0.0'
-        - 'dtolnay/rust-toolchain@stable'
+        - 'dtolnay/rust-toolchain@master'
         - 'swatinem/rust-cache@v2.9.3'
     '.github/workflows/test.yml':
         - 'actions/checkout@v7.0.1'
@@ -25,7 +25,7 @@ workflows:
         - 'actions/upload-artifact@v7.0.2'
         - 'android-actions/setup-android@v4.0.4'
         - 'astral-sh/setup-uv@v10.4.0'
-        - 'dtolnay/rust-toolchain@stable'
+        - 'dtolnay/rust-toolchain@master'
         - 'ruby/setup-ruby@v1.346.0'
         - 'swatinem/rust-cache@v2.9.3'
         - 'tj-actions/changed-files@v47.0.6'
@@ -82,9 +82,9 @@ dependencies:
         commit: 'sha1-1db35dd8eee11c5894872e0b383ae6c406cf738d'
         owner_id: 115962839
         repo_id: 846733598
-    'dtolnay/rust-toolchain@stable':
-        ref: 'stable'
-        commit: 'sha1-39008827e6b4319a349e9a42dfc90579dd25f1ca'
+    'dtolnay/rust-toolchain@master':
+        ref: 'master'
+        commit: 'sha1-d915a31d3cb64096b97269d1c7dd6373c82e7d31'
         owner_id: 1940490
         repo_id: 260749683
     'ruby/setup-ruby@v1.346.0':

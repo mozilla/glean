@@ -554,7 +554,7 @@ dependencies = [
 
 [[package]]
 name = "glean"
-version = "72.0.0"
+version = "72.1.0"
 dependencies = [
  "crossbeam-channel",
  "env_logger",
@@ -572,7 +572,7 @@ dependencies = [
 
 [[package]]
 name = "glean-build"
-version = "22.1.2"
+version = "22.2.0"
 dependencies = [
  "tempfile",
  "xshell-venv",
@@ -595,7 +595,7 @@ dependencies = [
 
 [[package]]
 name = "glean-core"
-version = "72.0.0"
+version = "72.1.0"
 dependencies = [
  "android_logger",
  "bincode",
@@ -629,7 +629,7 @@ dependencies = [
 
 [[package]]
 name = "glean-sym"
-version = "72.0.0"
+version = "72.1.0"
 dependencies = [
  "glean-core",
  "glean-sym-parser",

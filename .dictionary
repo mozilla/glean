@@ -1,4 +1,4 @@
-personal_ws-1.1 en 346 utf-8
+personal_ws-1.1 en 348 utf-8
 AAR
 AARs
 ABI
@@ -179,6 +179,7 @@ dexter
 distributable
 distribution's
 docstrings
+doctype
 dokka
 dropdown
 embedder
@@ -333,6 +334,7 @@ validator
 value's
 vendored
 vendoring
+venv
 virtualenv
 walkthrough
 walkthroughs

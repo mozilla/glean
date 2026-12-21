@@ -841,6 +841,23 @@ glean.upload:
       - glean-team@mozilla.com
     expires: never
 
+  pending_pings_deleted_by_type:
+    type: labeled_counter
+    description: |
+      The number of pings deleted because a pending pings quota was exceeded,
+      labeled by ping name/doctype.
+    send_in_pings:
+      - health
+    bugs:
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=2108406
+    data_reviews:
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=2108406
+    data_sensitivity:
+      - technical
+    notification_emails:
+      - glean-team@mozilla.com
+    expires: never
+
   pending_pings:
     type: counter
     description: |

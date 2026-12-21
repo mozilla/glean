@@ -4,3 +4,14 @@ rules:
   line-length:
     ignore: |
       .circleci/config.yml
+      .github/
+  document-start:
+    ignore: |
+      .github/
+  truthy:
+    ignore: |
+      .github/
+  anchors:
+    forbid-undeclared-aliases: true
+    forbid-duplicated-anchors: true
+    forbid-unused-anchors: true

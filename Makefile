@@ -114,7 +114,7 @@ lint-swift: ## Run swiftlint to lint Swift code
 	swiftlint --strict
 
 lint-yaml: ## Run yamllint to lint YAML files
-	yamllint glean-core .circleci
+	yamllint glean-core .circleci .github
 
 shellcheck: ## Run shellcheck against important shell scripts
 	shellcheck glean-core/ios/sdk_generator.sh
@@ -172,7 +172,7 @@ docs-python: build-python ## Build the Python documentation
 .PHONY: docs docs-rust docs-swift
 
 docs-metrics: setup-python ## Build the internal metrics documentation
-	$(GLEAN_PYENV)/bin/pip install glean_parser~=22.1
+	$(GLEAN_PYENV)/bin/pip install glean_parser~=22.2
 	$(GLEAN_PYENV)/bin/glean_parser translate --allow-reserved \
 		 -f markdown \
 		 -o ./docs/user/user/collected-metrics \

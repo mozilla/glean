@@ -62,7 +62,7 @@ abstract class GleanMetricsYamlTransform implements TransformAction<TransformPar
 @SuppressWarnings("GrPackage")
 class GleanPlugin implements Plugin<Project> {
     // The version of glean_parser to install from PyPI.
-    private String GLEAN_PARSER_VERSION = "22.1"
+    private String GLEAN_PARSER_VERSION = "22.2"
 
     private String TASK_NAME_PREFIX = "gleanGenerateMetrics"
 
@@ -458,7 +458,7 @@ except:
     void apply(Project project) {
         isOffline = project.gradle.startParameter.offline
 
-        project.ext.glean_version = "72.0.0"
+        project.ext.glean_version = "72.1.0"
         def parserVersion = gleanParserVersion(project)
 
         // Print the required glean_parser version to the console. This is
@@ -470,6 +470,13 @@ except:
         if (project.ext.has("gleanPythonEnvDir")) {
             envDir = new File(project.ext.gleanPythonEnvDir)
             isOffline = true
+            // Later parts of the Gradle build expect this to be a file, not a string,
+            // so we enforce this here.
+            project.ext.set("gleanPythonEnvDir", envDir)
+        } else if (System.getenv("GLEAN_PYTHON_VENV_DIR")) {
+            envDir = new File(System.getenv("GLEAN_PYTHON_VENV_DIR"))
+            isOffline = true
+            project.ext.set("gleanPythonEnvDir", envDir)
         } else {
             envDir = setupPythonEnvironmentTasks(project, parserVersion)
             project.ext.set("gleanPythonEnvDir", envDir)
