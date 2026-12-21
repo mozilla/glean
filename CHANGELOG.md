@@ -1,6 +1,10 @@
 # Unreleased changes
 
-[Full changelog](https://github.com/mozilla/glean/compare/v72.0.0...main)
+[Full changelog](https://github.com/mozilla/glean/compare/v72.1.0...main)
+
+# v72.1.0 (2026-12-21)
+
+[Full changelog](https://github.com/mozilla/glean/compare/v72.0.0...v72.1.0)
 
 * General
     * Update to glean_parser v22.2.0
