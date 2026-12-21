@@ -594,6 +594,12 @@ public final class Glean: @unchecked Sendable {
         _ clearStores: Bool = false,
         _ customDataPath: String? = nil
     ) {
+        // Wait for outstanding work on our own queue before tearing anything down.
+        // A previous `initialize` might have scheduled the lifecycle observer setup
+        // or a ping upload, both of which call into glean-core.
+        // Racing those against the reset can hit a dispatcher that's already shut down.
+        Dispatchers.shared.serialOperationQueue.waitUntilAllOperationsAreFinished()
+
         // If it was initialized this also clears the directory
         let dataPath = customDataPath ?? getGleanDirectory().relativePath
         gleanTestDestroyGlean(clearStores, dataPath)
