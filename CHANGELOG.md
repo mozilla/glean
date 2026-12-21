@@ -2,6 +2,10 @@
 
 [Full changelog](https://github.com/mozilla/glean/compare/v72.0.0...main)
 
+* General
+    * Update to glean_parser v22.2.0
+    * New `glean.upload.pending_pings_deleted_by_type` metric added to determine which pings are being deleted in addition to how many ([bug 2108406](https://bugzilla.mozilla.org/show_bug.cgi?id=2108406))
+
 # v72.0.0 (2026-12-09)
 
 [Full changelog](https://github.com/mozilla/glean/compare/v71.2.0...v72.0.0)
