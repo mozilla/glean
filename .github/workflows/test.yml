@@ -109,7 +109,7 @@ jobs:
           toolchain: ${{ matrix.rust-version }}
 
       - name: Install the latest version of uv
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: Install nextest
         run: |
@@ -212,7 +212,7 @@ jobs:
 
       - name: Install the latest version of uv
         if: matrix.rust-version == 'stable'
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: Setup development environment
         if: matrix.rust-version == 'stable'
@@ -267,7 +267,7 @@ jobs:
           cache-bin: true
 
       - name: Set up Python
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.10"
           activate-environment: "true"
@@ -337,7 +337,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2.9.3
 
       - name: Set up Python
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
           activate-environment: "true"
@@ -379,7 +379,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2.9.3
 
       - name: Set up Python
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.13"
           activate-environment: "true"
@@ -647,7 +647,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Install the latest version of uv
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: Install yamllint
         run: |
@@ -738,7 +738,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2.9.3
 
       - name: Install the latest version of uv
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: Lint Python
         run: make lint-python
@@ -751,7 +751,7 @@ jobs:
       - *checkout
 
       - name: Install the latest version of uv
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: Internal metrics docs consistency check
         run: |
