@@ -2,6 +2,9 @@
 
 [Full changelog](https://github.com/mozilla/glean/compare/v72.1.1...main)
 
+* iOS
+    * BUGFIX: The default HTTP uploader now reports a recoverable failure when a request gets no response, e.g. on a timeout or refused connection. Before, such pings were not retried until the next launch ([bug 2108851](https://bugzilla.mozilla.org/show_bug.cgi?id=2108851))
+
 # v72.1.1 (2026-12-21)
 
 [Full changelog](https://github.com/mozilla/glean/compare/v72.0.0...v72.1.1)

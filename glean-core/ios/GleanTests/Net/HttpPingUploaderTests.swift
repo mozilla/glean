@@ -79,6 +79,32 @@ class HttpPingUploaderTests: XCTestCase {
         }
     }
 
+    func testUploaderReportsRecoverableFailureWithoutHttpResponse() {
+        var testValue: UploadResult?
+        expectation = expectation(description: "Completed upload")
+
+        // Nothing listens on port 1, so the connection is refused
+        // and there is never an HTTP response.
+        HttpPingUploader().upload(
+            request: CapablePingUploadRequestBuilder().makeCapablePingUploadRequestForTests(
+                url: "http://localhost:1",
+                path: testPath,
+                data: [UInt8](testPing.utf8),
+                headers: [:],
+                capabilities: []
+            )
+        ) { result in
+            testValue = result
+            self.expectation?.fulfill()
+        }
+
+        waitForExpectations(timeout: 15.0) { error in
+            XCTAssertNil(error, "Test timed out waiting for upload: \(error!)")
+        }
+
+        XCTAssertEqual(.recoverableFailure(unused: 0), testValue)
+    }
+
     func testRequestParameters() {
         // Build a request.
         // We specify a single additional header here.
