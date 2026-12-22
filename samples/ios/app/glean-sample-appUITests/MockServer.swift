@@ -21,15 +21,23 @@ func mockServer(expectPingType: String, port: UInt16 = 0, callback: @escaping ([
         let isNew = seenDocumentIds.insert(documentId).inserted
         lock.unlock()
 
+        var data = Data(request.body)
+
+        // Swifter lowercases all headers.
+        if request.headers["content-encoding"] == "gzip" {
+            data = try! data.gunzipped()
+        }
+
+        let json = try! JSONSerialization.jsonObject(with: data, options: []) as? [String: Any]
+
+        // Log every ping, not only the expected one, to help debug timeouts.
+        let pingInfo = json?["ping_info"] as? [String: Any]
+        let reason = pingInfo?["reason"] as? String ?? "-"
+        let seq = pingInfo?["seq"] as? Int ?? -1
+        let now = Date().timeIntervalSince1970
+        print("MockServer: \(now) ping=\(pingName) id=\(documentId) reason=\(reason) seq=\(seq)")
+
         if pingName == expectPingType && isNew {
-            var data = Data(request.body)
-
-            // Swifter lowercases all headers.
-            if request.headers["content-encoding"] == "gzip" {
-                data = try! data.gunzipped()
-            }
-
-            let json = try! JSONSerialization.jsonObject(with: data, options: []) as? [String: Any]
             callback(json)
         }
         return HttpResponse.ok(.text("OK"))
