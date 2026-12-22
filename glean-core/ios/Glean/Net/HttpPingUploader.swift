@@ -61,16 +61,20 @@ public class HttpPingUploader: PingUploader {
             // server responses.
             let uploadTask = session.uploadTask(with: request, from: body) { _, response, error in
 
-                if let httpResponse = response as? HTTPURLResponse {
-                    let statusCode = Int32(httpResponse.statusCode)
+                guard let httpResponse = response as? HTTPURLResponse else {
+                    // No response at all, e.g. a timeout or a refused connection.
+                    // We still need to report back, or the ping is never retried.
+                    self.logger.error("Ping upload failed: \(String(describing: error))")
+                    callback(.recoverableFailure(unused: 0))
+                    return
+                }
 
-                    if error != nil {
-                        // Upload failed on the client-side. We should try again.
-                        callback(.recoverableFailure(unused: 0))
-                    } else {
-                        // HTTP status codes are handled on the Rust side
-                        callback(.httpStatus(code: statusCode))
-                    }
+                if error != nil {
+                    // Upload failed on the client-side. We should try again.
+                    callback(.recoverableFailure(unused: 0))
+                } else {
+                    // HTTP status codes are handled on the Rust side
+                    callback(.httpStatus(code: Int32(httpResponse.statusCode)))
                 }
             }
 
@@ -79,6 +83,9 @@ public class HttpPingUploader: PingUploader {
 
             // Start the upload task
             uploadTask.resume()
+        } else {
+            // A malformed URL will not fix itself, so don't retry.
+            callback(.unrecoverableFailure(unused: 0))
         }
     }
 
