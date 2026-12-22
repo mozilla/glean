@@ -9,10 +9,19 @@ import Swifter
 // Create a new Glean endpoint HTTP server on localhost and react only for the specified ping type
 func mockServer(expectPingType: String, port: UInt16 = 0, callback: @escaping ([String: Any]?) -> Void) -> HttpServer {
     let server = HttpServer()
+    // The SDK resends a ping when it gets no response in time, even if we did receive it.
+    // Like the real pipeline we ignore the repeats.
+    var seenDocumentIds = Set<String>()
+    let lock = NSLock()
 
     server["/submit/:appid/:ping/:schema/:pinguuid"] = { request in
         let pingName = request.params[":ping"]!
-        if pingName == expectPingType {
+        let documentId = request.params[":pinguuid"]!
+        lock.lock()
+        let isNew = seenDocumentIds.insert(documentId).inserted
+        lock.unlock()
+
+        if pingName == expectPingType && isNew {
             var data = Data(request.body)
 
             // Swifter lowercases all headers.
