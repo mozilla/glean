@@ -292,7 +292,7 @@ impl PingType {
         #[allow(clippy::manual_filter)]
         let corrected_reason = match reason {
             Some(reason) => {
-                if ping.reason_codes.contains(&reason.to_string()) {
+                if ping.reason_codes.iter().any(|code| code == reason) {
                     Some(reason)
                 } else {
                     log::error!("Invalid reason code {} for ping {}", reason, ping.name);
