@@ -123,7 +123,8 @@ and doesn't submit when `submit()` is called.
 No data is collected for disabled pings.
 Only after enabling the ping (`setEnabled(true)`) data will be recorded.
 
-This should not be called unless the ping sets [`follows_collection_enabled: false`](../yaml/pings.md#follows_collection_enabled).
+This should not be called unless the ping names a [`collection_purpose`](../yaml/pings.md#collection_purpose) other than the default one
+(or sets the deprecated [`follows_collection_enabled: false`](../yaml/pings.md#follows_collection_enabled)).
 
 If a ping does not follow the `collection-enabled` flag additional requirements might apply:
 

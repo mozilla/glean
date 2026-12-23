@@ -13,8 +13,8 @@ provide some form of user interface to allow for toggling the collection status.
 > Prior to Glean v63.0.0 this API was called `setUploadEnabled`.
 > `setUploadEnabled` is now deprecated and replaced by `setCollectionEnabled`.
 > It behaves the same way with respect to built-in pings and custom pings,
-> unless those are marked with `follows_collection_enabled: false`.
-> See [documentation on `follows_collection_enabled` for details](../yaml/pings.md#follows_collection_enabled).
+> unless those name a purpose other than the default one.
+> See [documentation on `collection_purpose` for details](../yaml/pings.md#collection_purpose).
 
 ## Disabling collection
 
