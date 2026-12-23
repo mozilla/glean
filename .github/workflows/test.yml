@@ -857,7 +857,7 @@ jobs:
     needs: [decide-runs]
     permissions:
       security-events: write  # required for uploading code scanning alerts
-    uses: mozilla/ssdlc-actions/.github/workflows/code-security-analysis-public-repo.yml@e9f3e1160146ff2bad75433503e410d71835de80  # 2026-11-20
+    uses: mozilla/ssdlc-actions/.github/workflows/code-security-analysis-public-repo.yml@6b054c77d84f18fe235251d4cbf00342eb215af0  # 2026-11-20
 
   report-result:
     runs-on: ubuntu-latest
